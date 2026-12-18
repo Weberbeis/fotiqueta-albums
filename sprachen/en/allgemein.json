@@ -1,0 +1,61 @@
+{
+  "_info": "Shared texts. sprache = name of the language in itself; zahl_tausender/zahl_dezimal = number signs.",
+  "sprache": "English",
+  "zahl_tausender": ",",
+  "zahl_dezimal": ".",
+  "datum_zeit": "{tag}/{monat}/{jahr} {stunde}:{minute}",
+  "album_zweig": "Album",
+  "titel": "Fotiqueta Albums",
+  "name_unter": "Albums",
+  "abbrechen": "Cancel",
+  "schliessen": "Close",
+  "durchsuchen": "Browse …",
+  "bereit": "Ready",
+  "fertig": "Done",
+  "gestoppt": "Stopped",
+  "stoppen": "■  Stop",
+  "wird_gestoppt": "Stopping …",
+  "von": "{text}: {i} of {n}",
+  "zu_lang": "Not pasted: the copied text is too long ({zeichen} characters, {grenze} allowed).",
+  "woerter": {
+    "foto": {
+      "eins": "1 photo",
+      "mehr": "{anzahl} photos"
+    },
+    "album": {
+      "eins": "1 album",
+      "mehr": "{anzahl} albums"
+    },
+    "album_tag": {
+      "eins": "1 album tag",
+      "mehr": "{anzahl} album tags"
+    },
+    "eintrag": {
+      "eins": "1 entry",
+      "mehr": "{anzahl} entries"
+    },
+    "ordner": {
+      "eins": "1 folder",
+      "mehr": "{anzahl} folders"
+    },
+    "lauf": {
+      "eins": "1 run",
+      "mehr": "{anzahl} runs"
+    },
+    "sicherung": {
+      "eins": "1 backup",
+      "mehr": "{anzahl} backups"
+    }
+  },
+  "groesse": {
+    "Bytes": "{zahl} bytes",
+    "KB": "{zahl} KB",
+    "MB": "{zahl} MB",
+    "GB": "{zahl} GB"
+  },
+  "dauer": {
+    "kurz": "< 1 min",
+    "min": "~ {m} min",
+    "h": "~ {h} h {m} min"
+  }
+}

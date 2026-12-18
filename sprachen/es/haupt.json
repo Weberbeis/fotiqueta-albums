@@ -1,0 +1,63 @@
+{
+  "_info": "Ventana principal: cabecera, menú, enlaces, mensajes del inicio de sesión",
+  "gruppen": {
+    "abgleich": "SINCRONIZAR",
+    "werkzeuge": "HERRAMIENTAS",
+    "system": "SISTEMA"
+  },
+  "seiten": {
+    "hin": "Fotos → Nextcloud",
+    "zurueck": "Nextcloud → Fotos",
+    "alben": "Álbumes",
+    "sicherungen": "Copias de seguridad",
+    "verbindungen": "Conexiones",
+    "system": "Técnica y sistema"
+  },
+  "fotoordner": "Carpeta de imágenes",
+  "nextcloud": "Nextcloud",
+  "verwalten": "Gestionar …",
+  "keine_verbindung_liste": "aún no hay conexión",
+  "links": {
+    "anleitung": "Manual",
+    "anleitung_hinweis": "Abre el manual (también con F1).",
+    "neuigkeiten": "Novedades",
+    "neuigkeiten_hinweis": "Abre las notas de la versión: ¿qué hay de nuevo?",
+    "updates": "Buscar actualizaciones",
+    "updates_hinweis": "Pregunta a GitHub por la versión más reciente. Solo se envía el nombre del programa, nada sobre sus fotos."
+  },
+  "updates": {
+    "nicht_erreichbar": "No se puede acceder a GitHub",
+    "nicht_erreichbar_text": "Compruebe la conexión a internet y vuelva a buscar más tarde. Versión instalada: {version}.",
+    "keine": "Aún no hay publicación",
+    "keine_text": "En GitHub aún no hay ninguna publicación. Versión instalada: {version}.",
+    "unlesbar": "Versión no reconocible",
+    "unlesbar_text": "La publicación más reciente en GitHub no tiene un número de versión legible. Versión instalada: {version}.",
+    "neu": "Ya está disponible la versión {neu}",
+    "neu_text": "Versión instalada: {version}. Descargue la nueva versión en la página de publicaciones.",
+    "aktuell": "Tiene la versión más reciente",
+    "aktuell_text": "Versión instalada: {version}.",
+    "oeffnen": "Abrir página de publicaciones"
+  },
+  "ordner_waehlen": "Elegir carpeta con fotos",
+  "ordner_gewaehlt": "Carpeta elegida.",
+  "alben_geaendert": "Los álbumes han cambiado.",
+  "sicherung_waehlen": "Elegir carpeta de copias",
+  "sicherung_im_fotoordner": "Esta carpeta está dentro de la carpeta de imágenes. Elija otra, por favor.",
+  "sicherung_in_nextcloud": "Esta carpeta está dentro de la carpeta de Nextcloud. Las copias acabarían en Nextcloud como fotos. Elija otra, por favor.",
+  "nicht_gespeichert": "Windows no ha guardado el ajuste.",
+  "verbindung_name": "Conexión «{name}».",
+  "keine_verbindung": "Sin conexión.",
+  "schild": {
+    "verbunden": "Nextcloud {version} conectado",
+    "fehler": "sin conexión",
+    "noch_nicht": "aún no conectado",
+    "passwort_fehlt": "falta la contraseña de aplicación",
+    "nicht_eingerichtet": "no configurado",
+    "verbindet": "conectando …",
+    "exiftool_pruefen": "comprobando ExifTool …",
+    "exiftool": "ExifTool {version}",
+    "exiftool_fehlt": "falta ExifTool"
+  },
+  "exiftool_fehlt": "Falta ExifTool. Sin ExifTool no se pueden leer las etiquetas de álbum. Elíjalo arriba con «Examinar …».",
+  "programmfehler": "Error del programa ({art}, {datei} línea {zeile}). Envíe una imagen de este mensaje en el chat, por favor."
+}

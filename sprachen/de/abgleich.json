@@ -1,0 +1,57 @@
+{
+  "_info": "Meldungen beim Prüfen, Übertragen, Schreiben und Umbenennen (uebertragung.py)",
+  "ordner_fehlt": "Den Ordner gibt es nicht.",
+  "nicht_in_nextcloud": "Dieser Ordner liegt nicht im Nextcloud-Ordner. Bitte einen Ordner darin wählen.",
+  "melden": {
+    "anmeldung": "Anmeldung wird geprüft …",
+    "suchen": "Fotos werden gesucht …",
+    "lesen": "Album-Tags werden gelesen",
+    "ordner": "Ordner in Nextcloud werden verglichen",
+    "alben": "Alben in Nextcloud werden verglichen",
+    "nachzaehlen": "{album} wird nachgezählt",
+    "alben_lesen": "Alben in Nextcloud werden gelesen",
+    "zuordnen": "Fotos am PC werden zugeordnet",
+    "schreiben": "Album-Tags werden geschrieben",
+    "kontrolle": "Geschriebene Fotos werden kontrolliert …",
+    "umbenennen": "Album in Nextcloud wird umbenannt …"
+  },
+  "grund": {
+    "noch_nicht": "noch nicht in Nextcloud",
+    "fremd": "gehört einem anderen Benutzer",
+    "nicht_im_album": "Nextcloud meldet Erfolg, das Foto steht aber nicht im Album",
+    "weg": "seit dem Prüfen umbenannt, verschoben oder gelöscht",
+    "nicht_lesbar": "nicht lesbar",
+    "nicht_im_ordner": "nicht im gewählten Ordner",
+    "video": "Video oder andere Dateiart, bekommt keinen Tag",
+    "online": "nur online, nicht am PC",
+    "dateiart": "Dateiart wird nicht unterstützt oder nicht lesbar",
+    "gesperrt": "Datei gesperrt oder nicht erreichbar ({art})",
+    "gesichert": ", Sicherung ist vorhanden",
+    "kontrolle": "Kontrolle: Die Tags stehen nicht wie geplant im Foto",
+    "keine_kontrolle": "geschrieben, aber die Kontrolle war nicht möglich ({grund})",
+    "online_ungelesen": "nur online, Album-Tag nicht gelesen"
+  },
+  "name": {
+    "leer": "Bitte einen Namen eingeben.",
+    "zeichen": "Die Zeichen / \\ | › sind in Albumnamen nicht möglich.",
+    "zu_lang": "Der Name ist zu lang ({zeichen} Zeichen, erlaubt sind {grenze}).",
+    "unklar": "Verschiedene Album-Tags ergeben diesen Namen. Bitte benennen Sie sie in Fotiqueta um.",
+    "unteralben": "Dieses Album hat Unteralben. Bitte benennen Sie es in Fotiqueta um.",
+    "gleich": "So heißt das Album schon.",
+    "gross_klein": "Nur Groß- und Kleinschreibung zu ändern geht nicht.",
+    "gibt_es": "„{name}“ gibt es schon. Bitte einen anderen Namen wählen.",
+    "kommen_dazu": "„{name}“ gibt es schon, die Fotos kommen dort dazu."
+  },
+  "zurueck": {
+    "pw_fehlt": "Dafür wird die Nextcloud gebraucht, aber das App-Passwort fehlt. Bitte zuerst unter „Verbindungen“ eingeben.",
+    "andere": "Das Album gehört zu einer anderen Nextcloud. Bitte zuerst oben die passende Verbindung wählen.",
+    "weg": "Das Album „{name}“ gibt es in Nextcloud nicht mehr.",
+    "wieder_da": "In Nextcloud gibt es „{alt}“ schon wieder, darum heißt das Album dort weiter „{neu}“.",
+    "nicht_zurueck": "Album „{name}“ nicht zurückbenannt: {fehler}"
+  },
+  "nc": {
+    "weg": "Das Album gibt es in Nextcloud nicht mehr. Bitte neu einlesen.",
+    "schon_da": "Ein Album mit diesem Namen gibt es in Nextcloud schon.",
+    "nicht_umbenannt": "Nextcloud hat das Album nicht umbenannt."
+  }
+}

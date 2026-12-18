@@ -1,0 +1,94 @@
+{
+  "_info": "Seite „Sicherungen“ und Meldungen beim Sichern und Zurücknehmen",
+  "hilfe": "Ein Klick markiert einen Lauf, ein zweiter hebt die Markierung auf. „Rückgängig machen“ stellt alle Fotos eines Laufs genau so wieder her, wie sie vorher waren. Gezeigt werden nur Läufe dieses Programms. Die von Fotiqueta holen Sie dort zurück. Ein Umbenennen nehmen Sie bitte nur hier zurück: Fotiqueta setzt dabei weder die Ordner-Angaben noch das Album in Nextcloud zurück, und der neue Name käme beim nächsten Lauf wieder in die Fotos.",
+  "titel": "Sicherungen",
+  "unter": "Änderungen an Ihren Fotos rückgängig machen.",
+  "einstellungen": "Sicherungs-Einstellungen",
+  "immer": "Originale werden immer gesichert",
+  "ordner": "Sicherungsordner:",
+  "standard": "Standard",
+  "karte": "Was dieses Programm in Fotos geändert hat",
+  "zurueck": "Rückgängig machen …",
+  "loeschen": "Löschen …",
+  "alle": "Alle markieren",
+  "keine": "Auswahl aufheben",
+  "neu": "Liste aktualisieren",
+  "oeffnen": "Sicherungsordner öffnen",
+  "spalten": {
+    "zeit": "Lauf vom",
+    "vorgang": "Vorgang",
+    "ordner": "Bilderordner",
+    "fotos": "Fotos",
+    "groesse": "Größe",
+    "stand": "Status"
+  },
+  "info": "Markieren Sie einen oder mehrere Läufe. „Rückgängig machen …“ stellt die Fotos so wieder her, wie sie vorher waren.",
+  "stand": {
+    "zurueckgenommen": "zurückgenommen {zeit}",
+    "zuerst": "zuerst neueren Lauf",
+    "zuerst_fotiqueta": "zuerst neueren Lauf in Fotiqueta",
+    "moeglich": "rückgängig möglich"
+  },
+  "vorgang": {
+    "zurueck": "Nextcloud → Fotos",
+    "umbenannt": "„{alt}“ in „{neu}“ umbenannt"
+  },
+  "art": {
+    "eigen": "Fotiqueta Albums",
+    "unlesbar": "gerade nicht lesbar"
+  },
+  "belegt": "{laeufe}: {groesse} belegt",
+  "frei": ", {groesse} frei auf dem Laufwerk",
+  "im_ordner": " - Sicherungsordner {ordner}",
+  "gibt_es_nicht": "Den Ordner {ordner} gibt es noch nicht. Er entsteht bei der ersten Sicherung.",
+  "neuer_ordner": "Neuer Sicherungsordner. Alte Sicherungen bleiben im bisherigen Ordner und erscheinen wieder, wenn Sie ihn einstellen. In Fotiqueta stellen Sie den Ordner eigens ein.",
+  "zuerst_neuere": "Dieselben Fotos wurden danach noch einmal geändert. Bitte zuerst zurücknehmen: {laeufe}.",
+  "frage": {
+    "kopf": "{fotos} auf den Stand davor zurücksetzen?",
+    "andere": "Änderungen, die andere Programme seitdem in diese Fotos geschrieben haben, gehen dabei verloren.",
+    "nextcloud": "In Nextcloud wird zurückbenannt: {namen}.",
+    "paar": "„{neu}“ in „{alt}“",
+    "nextcloud_bleibt": "Die Alben in Nextcloud bleiben, wie sie jetzt sind.",
+    "hochladen": "Danach lädt der Nextcloud-Client die Fotos neu hoch.",
+    "ja": "Rückgängig machen"
+  },
+  "nichts_geaendert": "Es wurde nichts geändert.",
+  "nc_fehlt": "Die Fotos sind zurückgesetzt. {grund}. Bitte später noch einmal „Rückgängig machen“.",
+  "teilweise": "{fotos} zurückgesetzt, {fehl} nicht. {datei}: {grund}. Sie können es gefahrlos noch einmal versuchen.",
+  "fertig": {
+    "eins": "Fertig: 1 Foto ist wieder wie vorher.",
+    "mehr": "Fertig: {anzahl} Fotos sind wieder wie vorher."
+  },
+  "loeschen_frage": {
+    "zusammen": "Zusammen {groesse}. Die Sicherungen kommen in den Papierkorb, Ihre Fotos bleiben, wie sie sind.",
+    "offen": {
+      "eins": "1 Lauf lässt sich danach nicht mehr rückgängig machen.",
+      "mehr": "{anzahl} Läufe lassen sich danach nicht mehr rückgängig machen."
+    },
+    "kopf": "{sicherungen} löschen?",
+    "ja": "Löschen"
+  },
+  "teils_geloescht": "{n} von {von} gelöscht. Der Rest ließ sich nicht in den Papierkorb legen und ist noch da.",
+  "geloescht": {
+    "eins": "1 Sicherung liegt im Papierkorb.",
+    "mehr": "{anzahl} Sicherungen liegen im Papierkorb."
+  },
+  "platz": {
+    "braucht": "Die Sicherung braucht {groesse}.",
+    "braucht_frei": "Die Sicherung braucht {groesse}, frei sind {frei}.",
+    "reicht_nicht": "Das reicht nicht: {reserve} bleiben immer frei. Das Programm hört dann vorher auf."
+  },
+  "fehler": {
+    "kein_platz": "Kein sicherer Platz für die Sicherung.",
+    "zu_wenig": "Für die Sicherung ist zu wenig Platz frei.",
+    "nicht_moeglich": "Sicherung nicht möglich ({art}), deshalb nicht geschrieben",
+    "unlesbar": "Diese Sicherung ist gerade nicht lesbar. Bitte gleich noch einmal versuchen.",
+    "weg": "Diese Sicherung gibt es nicht mehr.",
+    "schon": "Dieser Lauf wurde schon zurückgenommen.",
+    "spaeter": "Dieselben Fotos wurden danach noch einmal geändert ({arten}). Nehmen Sie zuerst den neueren Lauf zurück.",
+    "nicht_am_platz": "liegt nicht mehr an seinem Platz",
+    "gesperrt": "gesperrt oder nicht erreichbar ({art})",
+    "vermerk": "Vermerk nicht möglich ({art})"
+  },
+  "melden_zuruecksetzen": "Fotos werden zurückgesetzt"
+}

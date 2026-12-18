@@ -1,0 +1,62 @@
+{
+  "_info": "Page “Connections”",
+  "hilfe": "You create the app password in Nextcloud under Settings › Security. The user name is the one Nextcloud shows there with the app password. Your normal Nextcloud password is never needed here.",
+  "hilfe_merken": "Windows stores the app password encrypted in its Credential Manager, bound to your Windows account. Without the tick it only applies until you close the program.",
+  "titel": "Nextcloud connections",
+  "unter": "Set up which Nextcloud the program works with. Several are possible.",
+  "gespeichert_karte": "Saved connections",
+  "spalten": {
+    "name": "Name",
+    "server": "Server",
+    "benutzer": "User name",
+    "passwort": "App password"
+  },
+  "verwenden": "Use",
+  "neu": "New connection",
+  "entfernen": "Remove …",
+  "bearbeiten": "Edit connection",
+  "neue": "New connection",
+  "felder": {
+    "name": "Name:",
+    "server": "Server:",
+    "benutzer": "User name:",
+    "passwort": "App password:"
+  },
+  "feld_hilfe": {
+    "name": "any name, e.g. “Home”",
+    "server": "starts with https://",
+    "benutzer": "as Nextcloud shows it with the app password",
+    "passwort": "from Nextcloud › Settings › Security"
+  },
+  "merken": "Remember app password",
+  "verschluesselt": "stored encrypted in Windows",
+  "speichern": "Check and save",
+  "verwerfen": "Discard changes",
+  "pw": {
+    "gemerkt": "remembered, encrypted",
+    "bis_schliessen": "until closing",
+    "fehlt": "missing"
+  },
+  "pw_fehlt": "The app password is missing. Please enter it and click “Check and save”.",
+  "erst_nach_pruefen": "Nothing is saved until the sign-in to Nextcloud has worked.",
+  "arbeitet_mit": "The program now works with “{name}”.",
+  "doppelt": "This connection already exists, it is called “{name}”.",
+  "zu_lang": "The name is too long ({zeichen} characters, {grenze} allowed).",
+  "name_da": "This name already exists. Please choose another one.",
+  "prueft": "Checking sign-in …",
+  "nichts_gespeichert": "Nothing was saved.",
+  "gespeichert": "Saved. Nextcloud {version}, {alben} available.",
+  "windows_nicht": "But Windows did not save the app password or the settings: please enter it again at the next start.",
+  "pw_verschluesselt": "The app password is stored encrypted in Windows.",
+  "pw_bis": "The app password only applies until you close the program.",
+  "mit_verwenden": "With “Use” the program works with it.",
+  "frage": {
+    "kopf": "Remove connection “{name}”?",
+    "nur_hier": "Only the details in this program are removed, including the remembered app password.",
+    "bleiben": "Your albums and photos in Nextcloud stay as they are.",
+    "selbst": "If needed, delete the app password itself in Nextcloud under Settings › Security.",
+    "ja": "Remove"
+  },
+  "entfernt": "Connection removed.",
+  "entfernt_pw": "Removed, but Windows could not delete the remembered app password."
+}

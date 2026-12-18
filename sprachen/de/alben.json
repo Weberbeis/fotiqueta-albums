@@ -1,0 +1,116 @@
+{
+  "_info": "Seiten „Fotos → Nextcloud“ (hin) und „Nextcloud → Fotos“ (zurueck)",
+  "alle": "Alle markieren",
+  "keine": "Auswahl aufheben",
+  "hilfe": {
+    "hin": "Der Albumname ist die letzte Ebene des Album-Tags: „Venezuela › Venezuela 2019“ wird zu „Venezuela 2019“. Nextcloud verknüpft die Fotos nur mit dem Album, es entstehen keine Kopien. Wird ein Tag später entfernt, bleibt das Foto trotzdem im Nextcloud-Album.",
+    "zurueck": "Für Alben, die Sie in Nextcloud oder am Handy angelegt haben: Das Programm schreibt den Album-Tag „Album/Name“ in die Fotos am PC, genau wie Fotiqueta. Es kommen nur Tags dazu, keine fallen weg, und das Dateidatum bleibt."
+  },
+  "hin": {
+    "titel": "Fotos → Nextcloud",
+    "start": "▶  Übertragen",
+    "stand": "In Nextcloud",
+    "da": "schon drin",
+    "unter": "Legt aus den Album-Tags Ihrer Fotos Alben in Nextcloud an. Ihre Fotos bleiben unverändert."
+  },
+  "zurueck": {
+    "titel": "Nextcloud → Fotos",
+    "start": "▶  In die Fotos schreiben …",
+    "stand": "Album-Tag",
+    "da": "schon mit Tag",
+    "unter": "Schreibt Alben aus Nextcloud als Album-Tag in Ihre Fotos. Jedes Foto wird vorher gesichert."
+  },
+  "info": "Weiter mit „Prüfen“. Beim Prüfen wird nur gelesen.",
+  "karte": "Alben",
+  "spalten": {
+    "album": "Album",
+    "pc": "Fotos",
+    "neu": "neu",
+    "fehlt": "ausgelassen"
+  },
+  "ausgelassene": "Ausgelassene ansehen …",
+  "bericht": "Bericht kopieren",
+  "kopiert": "Kopiert ✓",
+  "pruefen": "Prüfen",
+  "werte": {
+    "alben": "Alben",
+    "fotos": "Fotos in Alben",
+    "noch": "noch zu tun",
+    "aus": "ausgelassen",
+    "rest": "Restzeit",
+    "fotos_hinweis": "Nur Fotos mit Album. Ein Foto in zwei Alben zählt zweimal.",
+    "aus_hinweis": "Fotos, die sich nicht übertragen lassen, und Fotos aus abgewählten Alben."
+  },
+  "zeile": {
+    "geht_nicht": "Name geht nicht als Tag",
+    "leer": "Album ist leer",
+    "fertig": "✓ fertig, {tag}",
+    "unklar": "Name nicht eindeutig",
+    "wird": "wird übertragen …",
+    "fertig_fotos": "✓ fertig, {fotos}",
+    "gibt_es": "gibt es, {fotos}",
+    "neu": "wird neu angelegt"
+  },
+  "phase_uebertragen": "übertragen",
+  "wird_geprueft": "Wird geprüft. Dabei wird nur gelesen.",
+  "pruefen_gestoppt": "Prüfen gestoppt. Es wurde nichts geändert.",
+  "nichts_geaendert": "Es wurde nichts geändert.",
+  "plan": {
+    "keine_alben": "In Nextcloud gibt es keine Alben.",
+    "zurueck_neu": "Geprüft, noch nichts geändert. „In die Fotos schreiben …“ setzt {tags} für {alben}.",
+    "zurueck_offen": "Geprüft, noch nichts geändert. Bei {alben} fehlt Fotos der Album-Tag. Ein Klick auf eine Zeile wählt ein Album aus.",
+    "zurueck_nichts": "Nichts zu schreiben. Alle gefundenen Fotos haben ihren Album-Tag schon.",
+    "ausgelassen": {
+      "eins": "1 Foto wird ausgelassen, siehe „Ausgelassene ansehen“.",
+      "mehr": "{anzahl} Fotos werden ausgelassen, siehe „Ausgelassene ansehen“."
+    },
+    "keine_fotos": "In diesem Ordner sind keine Fotos.",
+    "ohne_tag": "{fotos} gelesen, aber keines hat einen Album-Tag.",
+    "mit_tag": "Geprüft, noch nichts geändert: {mit} von {fotos} haben einen Album-Tag.",
+    "nimmt": "„Übertragen“ nimmt {fotos} in {alben} auf. Ein Klick auf eine Zeile wählt ein Album ab oder aus.",
+    "keins_gewaehlt": "Kein Album ausgewählt. Ein Klick auf eine Zeile wählt es aus.",
+    "nichts": "Nichts zu übertragen.",
+    "alles_da": "Alles schon in Nextcloud. Es gibt nichts zu übertragen.",
+    "nicht": {
+      "eins": "1 Foto lässt sich nicht übertragen, siehe „Ausgelassene ansehen“.",
+      "mehr": "{anzahl} Fotos lassen sich nicht übertragen, siehe „Ausgelassene ansehen“."
+    },
+    "ungelesen": {
+      "eins": "1 Foto war nur online oder nicht lesbar, Album-Tag unbekannt.",
+      "mehr": "{anzahl} Fotos waren nur online oder nicht lesbar, Album-Tag unbekannt."
+    },
+    "lang": "Gleicher Albumname unter verschiedenen Oberalben, deshalb mit langem Namen: {namen}."
+  },
+  "schreibt": "Album-Tags werden geschrieben. Sie können jederzeit stoppen und später weitermachen.",
+  "uebertraegt": "Wird übertragen. Sie können jederzeit stoppen und später weitermachen.",
+  "frage": {
+    "kopf": "Album-Tag in {fotos} schreiben?",
+    "alben": "Alben: {namen}",
+    "sicherung": "Jedes Foto wird vorher gesichert. Rückgängig geht auf der Seite „Sicherungen“.",
+    "fotiqueta": "Fotiqueta sollte währenddessen nicht schreiben. Danach lädt der Nextcloud-Client die Fotos neu hoch.",
+    "ja": "In die Fotos schreiben"
+  },
+  "geschrieben": "{tags} geschrieben und kontrolliert.",
+  "rueckgaengig": "Rückgängig auf der Seite „Sicherungen“.",
+  "uebrige": "Die übrigen Fotos wurden nicht geändert.",
+  "aufgenommen": "{fotos} in {alben} aufgenommen und in Nextcloud nachgezählt.",
+  "nicht_fertig": "Die Übertragung ist nicht fertig. „Prüfen“ zeigt, was noch fehlt; nichts kommt doppelt.",
+  "abgebrochen": "Abgebrochen",
+  "gestoppt_text": "Gestoppt. {text} Derselbe Knopf macht mit dem Rest weiter.",
+  "fehl": "{fotos} nicht, siehe „Ausgelassene ansehen“.",
+  "fertig_text": "Fertig: {text}",
+  "ausgelassen_wurden": {
+    "eins": "1 Foto wurde ausgelassen, siehe „Ausgelassene ansehen“.",
+    "mehr": "{anzahl} Fotos wurden ausgelassen, siehe „Ausgelassene ansehen“."
+  },
+  "liste": {
+    "titel": "Ausgelassene Fotos – {ordner}",
+    "kopf": "Ausgelassene Fotos",
+    "karte": "{eintraege} nicht übertragen",
+    "zurueck": "„Nicht im gewählten Ordner“: Wählen Sie als Bilderordner den Ordner, der alle Fotos enthält.",
+    "hin": "Ist ein Foto noch nicht in Nextcloud, warten Sie das Hochladen ab und prüfen Sie dann noch einmal.",
+    "foto": "Foto (im gewählten Ordner)",
+    "album": "Album",
+    "grund": "Grund"
+  }
+}
