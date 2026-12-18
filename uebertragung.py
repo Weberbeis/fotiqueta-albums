@@ -1,5 +1,4 @@
 """Nextcloud-Alben: Prüfen (nur lesen) und Übertragen (nur hinzufügen). Keine Oberfläche."""
-import filecmp
 import hashlib
 import os
 import sys
@@ -290,8 +289,17 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
 def _inhalt_gleich(foto, sicherung):
     """Ist das Foto Byte für Byte gleich seiner Sicherung? Datum und Größe reichen nicht: Das Datum bleibt beim Schreiben (-P)
     immer gleich, und ein gleich langer neuer Name ändert die Größe nicht. Im Zweifel False - dann bleibt die Sicherung."""
+    # Nicht filecmp.cmp: Es merkt sich Ergebnisse nach Größe und Datum - bei gleichem Datum (-P) käme ein altes "gleich" zurück.
     try:
-        return filecmp.cmp(si.lang_pfad(foto), si.lang_pfad(sicherung), shallow=False)
+        with open(si.lang_pfad(foto), "rb") as x, open(si.lang_pfad(sicherung), "rb") as y:
+            if os.fstat(x.fileno()).st_size != os.fstat(y.fileno()).st_size:
+                return False
+            while True:
+                tx, ty = x.read(1 << 20), y.read(1 << 20)
+                if tx != ty:
+                    return False
+                if not tx:
+                    return True
     except (OSError, si.SicherungFehler):
         return False
 

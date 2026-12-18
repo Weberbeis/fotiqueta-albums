@@ -37,12 +37,13 @@ if exist "Anleitung\" robocopy "Anleitung" "dist\Anleitung" *.pdf *.txt /MIR /R:
 if exist "LICENSE" copy /y "LICENSE" "dist\LICENSE" >nul
 
 echo [3/4] ExifTool dazulegen ...
-rem Reihenfolge: Ordner "exiftool" hier, dann der von Fotiqueta daneben, dann ein installiertes ExifTool
+rem Reihenfolge wie Fotiqueta: Ordner "exiftool" hier, dann installiertes ExifTool (winget), zuletzt der von Fotiqueta daneben
+rem Aktualisieren: "winget upgrade OliverBetz.ExifTool" ausfuehren und die EXE neu bauen.
 set "ETDIR="
 if exist "exiftool\exiftool.exe" if exist "exiftool\exiftool_files\" set "ETDIR=%CD%\exiftool\"
-if not defined ETDIR if exist "..\Fotiqueta\dist\exiftool\exiftool.exe" if exist "..\Fotiqueta\dist\exiftool\exiftool_files\" set "ETDIR=%CD%\..\Fotiqueta\dist\exiftool\"
 if not defined ETDIR for /f "delims=" %%i in ('where exiftool 2^>nul') do if not defined ETDIR if exist "%%~dpiexiftool_files\" set "ETDIR=%%~dpi"
 if not defined ETDIR if exist "%LOCALAPPDATA%\Programs\ExifTool\exiftool_files\" set "ETDIR=%LOCALAPPDATA%\Programs\ExifTool\"
+if not defined ETDIR if exist "..\Fotiqueta\dist\exiftool\exiftool.exe" if exist "..\Fotiqueta\dist\exiftool\exiftool_files\" set "ETDIR=%CD%\..\Fotiqueta\dist\exiftool\"
 if not defined ETDIR (echo HINWEIS: Kein ExifTool gefunden - das Programm fragt dann danach. & goto verknuepfen)
 rem robocopy: Rueckgabewert 0-7 = in Ordnung, ab 8 = Fehler
 robocopy "%ETDIR%exiftool_files" "dist\exiftool\exiftool_files" /MIR /R:2 /W:1 /NJH /NJS /NFL /NDL /NP >nul
