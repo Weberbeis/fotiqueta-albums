@@ -55,9 +55,9 @@ def inline(t):
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", t)
     t = re.sub(r"\[([^\]]+)\]\(#[^)]*\)", r"\1", t)            # interne Links -> Text
-    t = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', t)      # Schritt 455: Projektseiten
+    t = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', t)      # Links auf Projektseiten
     # Links zwischen den Teilen: x.md -> x.pdf (danach in relative PDF-Links umgeschrieben, siehe links_relativ)
-    # Schritt 251: auch über Ordner hinweg („en/00_Uebersicht.md“, „../00_Uebersicht.md“)
+    # auch über Ordner hinweg („en/00_Uebersicht.md“, „../00_Uebersicht.md“)
     t = re.sub(r"\[([^\]]+)\]\(((?:\.\./|[\w-]+/)*[\w.-]+)\.md\)", r'<a href="\2.pdf">\1</a>', t)
     return t
 
@@ -158,7 +158,7 @@ def md_zu_html(text, mit_bildern, bilder=None):
 def links_relativ(pfad, wurzel=None, html_ordner=None):
     """Edge schreibt Links als absolute „file:///…/x.pdf“ (mit dem Temp-Pfad dieses Rechners). Umschreiben in
     relative Verweise auf das Nachbar-PDF (GoToR, Seite 1) - funktioniert in jedem Ordner, verrät keinen Pfad.
-    Seit Schritt 251 auch über Sprachordner hinweg („../00_Uebersicht.pdf“, „en/00_Uebersicht.pdf“): das HTML liegt
+    Auch über Sprachordner hinweg („../00_Uebersicht.pdf“, „en/00_Uebersicht.pdf“): das HTML liegt
     dafür im Temp-Ordner unter demselben Unterordner wie das Markdown (wurzel/en/doku.html).
     Danach die Querverweistabelle (xref) neu berechnen, weil sich die Längen ändern."""
     from urllib.parse import unquote

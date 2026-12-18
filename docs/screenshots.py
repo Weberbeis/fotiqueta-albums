@@ -35,6 +35,7 @@ ZAHLEN = ((214, 214), (86, 86), (341, 120), (58, 0), (173, 173), (42, 40))
 n.ue.verbinden = lambda *a: (None, "34.0.6", [])
 n.at.version = lambda: "13.66"
 n.sicherung.ordner_finden = lambda standard=False: SICHERUNG
+n.sicherung.anderer_als_fotiqueta = lambda: None          # kein Hinweis mit echtem Pfad des PCs in den Bildern
 n.sicherung.laeufe = lambda basis: []
 
 
@@ -207,7 +208,7 @@ def eine_sprache(code):
     t.version.pack_forget()                          # keine Versionsnummer in Bildern (Doku-Regel wie Fotiqueta)
     t.knoepfe()
     aufnehmen(root, "seite_technik")
-    root.destroy()
+    app._zerstoeren()
 
 
 def main():
