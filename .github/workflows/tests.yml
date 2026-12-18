@@ -1,0 +1,52 @@
+# Automatische Tests für Fotiqueta Albums (wie bei Fotiqueta, aber kleiner)
+#
+# Läuft bei jedem Hochladen auf GitHub (auch über den Browser) und auf Knopfdruck (Reiter "Actions" > "Tests" >
+# "Run workflow"). Startet dieselben Tests wie auf dem eigenen PC:
+#     py -3.14 -B -m unittest discover -s tests
+# auf einem frischen Windows-Rechner von GitHub. Einen echten Nextcloud-Server braucht es nicht: Die Tests bringen einen
+# nachgestellten mit (tests\nachgestellter_server.py, braucht openssl für das Testzertifikat).
+#
+# Ergebnis: grüner Haken bzw. rotes Kreuz neben dem Hochladen und im Reiter "Actions". Es zählt nur der Lauf auf dem
+# letzten Hochladen - Zwischenstände beim Browser-Upload in mehreren Runden sind oft rot.
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: ExifTool installieren
+        shell: pwsh
+        run: |
+          choco install exiftool -y --no-progress
+          exiftool -ver
+
+      - name: Python 3.14 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Werkzeuge anzeigen
+        shell: pwsh
+        run: |
+          python --version
+          openssl version
+
+      - name: Tests ausführen
+        shell: pwsh
+        run: python -B -m unittest discover -s tests -v
