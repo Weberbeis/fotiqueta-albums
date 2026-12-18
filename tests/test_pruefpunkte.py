@@ -188,8 +188,10 @@ class Kleinigkeiten(unittest.TestCase):
                 with open(p, "wb") as f:
                     f.write(inhalt)
             self.assertTrue(ue._inhalt_gleich(a, b))
+            zeit = os.stat(b).st_mtime_ns
             with open(b, "wb") as f:
                 f.write(b"y" * 10)                                         # gleich groß, anderer Inhalt
+            os.utime(b, ns=(zeit, zeit))                                   # gleiches Datum wie beim Schreiben mit -P
             self.assertFalse(ue._inhalt_gleich(a, b))
             self.assertFalse(ue._inhalt_gleich(a, os.path.join(t, "fehlt.png")))
 
