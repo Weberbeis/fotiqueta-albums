@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in Fotiqueta Albums does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! English, German or Spanish – whatever suits you best.
+        **This issue is public:** please do not attach private photos, real names, server addresses, user names or
+        personal folder paths (e.g. replace `C:\Users\YourName\...` with `C:\Users\...`). **Never post your app password.**
+  - type: input
+    id: version
+    attributes:
+      label: Fotiqueta Albums version
+      description: Shown under "Technology & system", e.g. 26.12.18
+      placeholder: "26.12.18"
+    validations:
+      required: true
+  - type: dropdown
+    id: sprache
+    attributes:
+      label: Program language
+      options:
+        - Deutsch
+        - English
+        - Español
+    validations:
+      required: true
+  - type: input
+    id: nextcloud
+    attributes:
+      label: Nextcloud version
+      description: Shown at the top of the window after connecting, e.g. "Nextcloud 34.0.7"
+      placeholder: e.g. 34.0.7
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 24H2
+  - type: dropdown
+    id: start
+    attributes:
+      label: How do you run Fotiqueta Albums?
+      options:
+        - Fotiqueta-Albums.exe from the release ZIP
+        - From source (Python)
+  - type: textarea
+    id: ablauf
+    attributes:
+      label: What did you do?
+      description: Page and steps, e.g. "Photos → Nextcloud → Check → Transfer"
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: ausgabe
+    attributes:
+      label: Report (optional)
+      description: The button "Copy report" puts a report without server, user and password on the clipboard. Please check it for personal names before pasting.
+      render: text
