@@ -112,9 +112,9 @@ Before every change to photos the program makes a backup. Without a backup it do
 
 | Element | Effect |
 |---|---|
-| **Undo …** | Restores all photos of the run as they were before. After a renaming, the album in Nextcloud also gets its old name back. |
+| **Undo …** | Restores all photos of the run as they were before. After a renaming, the album in Nextcloud also gets its old name back. At the end, a window shows everything that is as it was before. |
 | **Delete …** | Moves the backup to the Recycle Bin. The photos stay; the run can then no longer be undone. |
-| **Backup folder** | The folder must not be inside the picture folder or inside the Nextcloud folder. |
+| **Backup folder** | Unless you choose one, the same as in Fotiqueta. The folder must not be inside the picture folder or inside the Nextcloud folder. If Fotiqueta uses a different one, a yellow note appears at the top. |
 
 - Changes that other programs have written into these photos since then are lost when undoing.
 - Please undo a renaming only here, not in Fotiqueta.

@@ -15,7 +15,7 @@ Das Wichtigste in Kürze
 - Alben umbenennen: Ein neuer Name gilt in Nextcloud, in den Fotos und in den Ordner-Angaben von
   Fotiqueta zugleich.
 - Sicherungen: Vor jeder Änderung an Fotos wird gesichert. Jeder Lauf lässt sich rückgängig machen,
-  ein Umbenennen auch in Nextcloud.
+  ein Umbenennen auch in Nextcloud. Am Ende zeigt ein Fenster, was wieder wie vorher ist.
 
 Außerdem
 --------
@@ -29,6 +29,9 @@ Außerdem
   nichts doppelt.
 - Verknüpfungen: Desktop und Startmenü per Knopf unter „Technik & System“.
 - Hilfe im Programm: Anleitung, Neuigkeiten und „Nach Updates suchen“ stehen oben rechts.
+- Ein Fenster: Das Programm läuft nur einmal. Ein zweiter Start holt das offene Fenster nach vorn.
+- Gemeinsame Sicherungen: Ohne eigene Wahl nimmt das Programm den Sicherungsordner von Fotiqueta. So
+  sieht jedes Programm die Läufe des anderen.
 - Drei Sprachen: Deutsch, Englisch und Spanisch wie in Fotiqueta. Beim ersten Start gilt die Sprache
   von Fotiqueta, sonst die von Windows.
 

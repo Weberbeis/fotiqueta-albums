@@ -115,9 +115,9 @@ Vor jeder Änderung an Fotos legt das Programm eine Sicherung an. Ohne Sicherung
 
 | Element | Wirkung |
 |---|---|
-| **Rückgängig machen …** | Stellt alle Fotos des Laufs so wieder her, wie sie vorher waren. Nach einem Umbenennen bekommt auch das Album in Nextcloud den alten Namen zurück. |
+| **Rückgängig machen …** | Stellt alle Fotos des Laufs so wieder her, wie sie vorher waren. Nach einem Umbenennen bekommt auch das Album in Nextcloud den alten Namen zurück. Am Ende zeigt ein Fenster, was alles wieder wie vorher ist. |
 | **Löschen …** | Legt die Sicherung in den Papierkorb. Die Fotos bleiben, der Lauf lässt sich dann nicht mehr zurücknehmen. |
-| **Sicherungsordner** | Der Ordner darf nicht im Bilderordner und nicht im Nextcloud-Ordner liegen. |
+| **Sicherungsordner** | Ohne eigene Wahl derselbe wie in Fotiqueta. Der Ordner darf nicht im Bilderordner und nicht im Nextcloud-Ordner liegen. Nimmt Fotiqueta einen anderen, steht oben ein gelber Hinweis. |
 
 - Änderungen, die andere Programme seitdem in diese Fotos geschrieben haben, gehen beim Zurücknehmen verloren.
 - Ein Umbenennen bitte nur hier zurücknehmen, nicht in Fotiqueta.

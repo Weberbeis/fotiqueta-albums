@@ -116,9 +116,9 @@ Antes de cada cambio en las fotos, el programa hace una copia. Sin copia no escr
 
 | Elemento | Efecto |
 |---|---|
-| **Deshacer …** | Restaura todas las fotos de la pasada tal como estaban antes. Tras un cambio de nombre, el álbum de Nextcloud también recupera su nombre antiguo. |
+| **Deshacer …** | Restaura todas las fotos de la pasada tal como estaban antes. Tras un cambio de nombre, el álbum de Nextcloud también recupera su nombre antiguo. Al final, una ventana muestra todo lo que está como antes. |
 | **Eliminar …** | Mueve la copia a la papelera de reciclaje. Las fotos se quedan; la pasada ya no se podrá deshacer. |
-| **Carpeta de copias** | La carpeta no puede estar dentro de la carpeta de imágenes ni dentro de la carpeta de Nextcloud. |
+| **Carpeta de copias** | Si no elige otra, la misma que en Fotiqueta. La carpeta no puede estar dentro de la carpeta de imágenes ni dentro de la carpeta de Nextcloud. Si Fotiqueta usa otra, arriba aparece un aviso amarillo. |
 
 - Al deshacer se pierden los cambios que otros programas hayan escrito desde entonces en estas fotos.
 - Deshaga un cambio de nombre solo aquí, no en Fotiqueta.

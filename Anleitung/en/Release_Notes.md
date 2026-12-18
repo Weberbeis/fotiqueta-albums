@@ -9,7 +9,7 @@
 - **Nextcloud → Photos:** albums you created in Nextcloud or on your phone come into the photos as album tags, just as
   Fotiqueta writes them.
 - **Rename albums:** a new name applies in Nextcloud, in the photos and in Fotiqueta's folder details at the same time.
-- **Backups:** every photo is backed up before each change. Every run can be undone, a renaming also in Nextcloud.
+- **Backups:** every photo is backed up before each change. Every run can be undone, a renaming also in Nextcloud. At the end, a window shows what is as it was before.
 
 ### Also
 
@@ -19,6 +19,9 @@
 - **Stop and continue:** a transfer can be stopped at any time. Next time nothing is added twice.
 - **Shortcuts:** desktop and Start menu at the click of a button under “Technology & system”.
 - **Help in the program:** Manual, What's new and “Check for updates” are at the top right.
+- **One window:** the program runs only once. Starting it again brings the open window to the front.
+- **Shared backups:** unless you choose one, the program uses Fotiqueta's backup folder. So each program sees the runs of
+  the other.
 - **Three languages:** German, English and Spanish as in Fotiqueta. At the first start Fotiqueta's language applies, otherwise
   the Windows language.
 

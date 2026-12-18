@@ -15,7 +15,8 @@ Lo más importante
 - Cambiar el nombre de álbumes: un nombre nuevo vale a la vez en Nextcloud, en las fotos y en los
   datos de carpeta de Fotiqueta.
 - Copias de seguridad: antes de cada cambio se hace una copia de cada foto. Cada pasada se puede
-  deshacer, un cambio de nombre también en Nextcloud.
+  deshacer, un cambio de nombre también en Nextcloud. Al final, una ventana muestra lo que está como
+  antes.
 
 Además
 ------
@@ -29,6 +30,10 @@ Además
   añade dos veces.
 - Accesos directos: escritorio y menú Inicio con un botón en «Técnica y sistema».
 - Ayuda en el programa: Manual, Novedades y «Buscar actualizaciones» están arriba a la derecha.
+- Una ventana: el programa se abre una sola vez. Al iniciarlo otra vez, la ventana abierta pasa al
+  frente.
+- Copias compartidas: si no elige otra, el programa usa la carpeta de copias de Fotiqueta. Así cada
+  programa ve las pasadas del otro.
 - Tres idiomas: alemán, inglés y español como en Fotiqueta. En el primer inicio vale el idioma de
   Fotiqueta y, si no, el de Windows.
 
