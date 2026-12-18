@@ -18,7 +18,7 @@ class Basis(unittest.TestCase):
         self.w = Wolke(self.tmp)
         self.addCleanup(self.w.schliessen)
         os.environ["SSL_CERT_FILE"] = self.w.cert
-        os.environ["no_proxy"] = "localhost"
+        os.environ["no_proxy"] = "127.0.0.1"
         self.wurzel = os.path.join(self.tmp, "NextCloud")
         self.ordner = os.path.join(self.wurzel, "Fotos+Videos", "Fotos", "Año & 100% #1")
         os.makedirs(self.ordner)

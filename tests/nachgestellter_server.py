@@ -21,7 +21,7 @@ class Wolke:
         self.luegen = False                      # COPY meldet Erfolg, tut aber nichts
         self.cert = ordner + "/cert.pem"
         subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost",
-                        "-addext", "subjectAltName=DNS:localhost", "-keyout", ordner + "/key.pem", "-out", self.cert],
+                        "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", ordner + "/key.pem", "-out", self.cert],
                        check=True, capture_output=True)
         wolke = self
 
@@ -126,11 +126,11 @@ class Wolke:
 
             do_GET = do_PROPFIND = do_MKCOL = do_COPY = do_DELETE = do_PUT = do_MOVE = alles
 
-        self.srv = ThreadingHTTPServer(("localhost", 0), H)
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), H)     # fest IPv4: "localhost" kostet unter Windows je Anfrage ~2 s
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         ctx.load_cert_chain(self.cert, ordner + "/key.pem")
         self.srv.socket = ctx.wrap_socket(self.srv.socket, server_side=True)
-        self.adresse = f"https://localhost:{self.srv.server_address[1]}{unterordner}"
+        self.adresse = f"https://127.0.0.1:{self.srv.server_address[1]}{unterordner}"
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
 
     def schliessen(self):

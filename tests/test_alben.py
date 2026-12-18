@@ -110,7 +110,7 @@ class Ablauf(Basis):
         self.assertEqual(next(x["gesamt"] for x in s["alben"] if x["name"] == "karin"), 4)
         self.assertEqual(self.je(self.p()), self.je(s))                             # zweites Prüfen: nichts mehr neu
         self.assertLessEqual({p[0] for p in self.w.protokoll}, {"GET", "PROPFIND", "MKCOL", "COPY"})
-        for geheim in (PASSWORT, self.w.login, self.w.uid, "localhost"):
+        for geheim in (PASSWORT, self.w.login, self.w.uid, "127.0.0.1"):
             self.assertNotIn(geheim, ue.bericht(s, "ok"))
 
     def test_abgewaehlt_und_leer(self):
