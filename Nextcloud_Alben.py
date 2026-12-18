@@ -1,0 +1,425 @@
+"""Nextcloud-Alben: gleicht Alben zwischen den Album-Tags der Fotos (von Fotiqueta) und Nextcloud ab.
+
+Hauptfenster nach dem Aufbau von Fotiqueta: oben Fotoordner und Nextcloud-Verbindung, links das Menü, rechts die Seite.
+Die Seiten stehen in seite_*.py, die Arbeit in uebertragung.py, album_tags.py, album_schreiben.py und nc_schnittstelle.py."""
+import os
+import queue
+import sys
+import threading
+import tkinter as tk
+import traceback
+from tkinter import filedialog, ttk
+
+import aktualisierung
+import album_tags as at
+import merker
+import nc_schnittstelle as nc
+import sicherung
+import sprache
+import stil as S
+import uebertragung as ue
+import verknuepfung
+from seite_alben import AlbenSeite
+from seite_sicherungen import SicherungenSeite
+from seite_system import SystemSeite
+from seite_umbenennen import UmbenennenSeite
+from seite_verbindungen import VerbindungenSeite
+from verbindungen import Verbindungen
+
+NAME = "Fotiqueta"                                     # wie im Kopf von Fotiqueta (Wunsch des Nutzers, 17.12.2026)
+T = sprache.bereich("haupt")
+EXE = os.path.abspath(sys.executable) if getattr(sys, "frozen", False) else None
+SEITEN = (("hin", "hoch", "abgleich"), ("zurueck", "runter", "abgleich"), ("alben", "album", "werkzeuge"),
+          ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "wolke", "system"), ("system", "zahnrad", "system"))
+
+
+def unter():
+    return sprache.text("allgemein", "name_unter")
+
+
+class App:
+    def __init__(self, root, konten=None):
+        self.root, self.post, self.exe = root, queue.Queue(), EXE
+        self.laeuft, self.arbeitet, self.schliesst, self.version = False, None, False, None
+        self.stopp, self._probe, self.schreibt, self._sucht = threading.Event(), 0, False, False
+        self.konten = nc.client_konten() if konten is None else konten
+        self.verbindungen = Verbindungen(self.konten)
+        gemerkt = merker.lesen().get("exiftool")
+        if isinstance(gemerkt, str) and os.path.isfile(gemerkt):
+            at.EXIFTOOL = [gemerkt]
+        S.einrichten(root)
+        px = S.px
+        root.title(sprache.text("allgemein", "titel"))
+        breit, hoch = min(px(1232), root.winfo_screenwidth() - px(40)), min(px(860), root.winfo_screenheight() - px(90))
+        # Größe wie das Fenster von Fotiqueta; mittig und ganz über der Taskleiste (Titelleiste und Taskleiste brauchen zusammen rund 80 Punkte)
+        root.geometry(f"{breit}x{hoch}+{(root.winfo_screenwidth() - breit) // 2}+{max(0, (root.winfo_screenheight() - hoch - px(80)) // 2)}")
+        root.minsize(min(px(1000), root.winfo_screenwidth() - px(40)), px(600))
+        root.protocol("WM_DELETE_WINDOW", self.schliessen)
+        self.ordner = tk.StringVar(root)
+        self._kopf()
+        mitte = tk.Frame(root, bg=S.BG)
+        mitte.pack(fill="both", expand=True)
+        self.menue = S.Menue(mitte, [(k, s, T("seiten", k), g) for k, s, g in SEITEN], self.zeige)
+        self.menue.pack(side="left", fill="y")
+        self.flaeche = tk.Frame(mitte, bg=S.BG)
+        self.flaeche.pack(side="left", fill="both", expand=True)
+        self.seiten = {"hin": AlbenSeite(self.flaeche, self, False), "zurueck": AlbenSeite(self.flaeche, self, True)}
+        for klasse in (UmbenennenSeite, SicherungenSeite, VerbindungenSeite, SystemSeite):
+            self.seiten[klasse.schluessel] = klasse(self.flaeche, self)
+        self.seite = None
+        self._ordner_laden()
+        self.exiftool_pruefen()
+        self.verbunden(None)
+        self.auffrischen()
+        self.zeige("hin" if self.verbindungen.aktiv and self.verbindungen.passwort(self.verbindungen.aktiv_id) else "verbindungen")
+        self.verbindung_proben()
+        self.seiten["sicherungen"].einlesen()        # Zahl im Menü
+        # im Explorer gelöschte Verknüpfung, neuer Lauf in Fotiqueta: beim Zurückkommen stimmt die Anzeige wieder
+        root.bind("<FocusIn>", lambda e: e.widget is root and not self.laeuft and self.seite in ("system",)
+                  and self.seiten[self.seite].knoepfe(), add="+")
+        root.after(80, self._post_holen)
+
+    def _kopf(self):
+        px = S.px
+        k = tk.Frame(self.root, bg=S.KARTE, highlightthickness=1, highlightbackground=S.RAND, highlightcolor=S.RAND)
+        k.pack(fill="x")
+        links = tk.Frame(k, bg=S.KARTE, width=px(S.MENUE_BREITE))        # so breit wie das Menü, wie in Fotiqueta
+        links.pack(side="left", fill="y")
+        links.pack_propagate(False)
+        S.marke(links, NAME, unter(), gleich_breit=True).pack(side="left", padx=(px(14), px(4)), pady=px(8))
+        m = tk.Frame(k, bg=S.KARTE)
+        m.pack(side="left", fill="x", expand=True, padx=(px(24), px(16)), pady=px(8))
+        m.columnconfigure(1, weight=1, minsize=px(240))
+        m.columnconfigure(4, weight=1)
+        ttk.Label(m, text=T("fotoordner")).grid(row=0, column=0, sticky="w", pady=3)
+        ttk.Entry(m, textvariable=self.ordner, font=(S.SCHRIFT, 9), state="readonly").grid(row=0, column=1, sticky="ew", padx=6)
+        self.k_ordner = ttk.Button(m, text=sprache.text("allgemein", "durchsuchen"), command=self.ordner_waehlen)
+        self.k_ordner.grid(row=0, column=2, sticky="ew", pady=3)
+        ttk.Label(m, text=T("nextcloud")).grid(row=1, column=0, sticky="w", pady=3)
+        self.auswahl = ttk.Combobox(m, state="readonly", font=(S.SCHRIFT, 9))
+        self.auswahl.grid(row=1, column=1, sticky="ew", padx=6)
+        self.auswahl.bind("<<ComboboxSelected>>", self._aus_liste)
+        for rad in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            self.auswahl.bind(rad, lambda e: "break")        # das Mausrad soll nicht versehentlich die Nextcloud wechseln
+        self.k_verwalten = ttk.Button(m, text=T("verwalten"), command=lambda: self.zeige("verbindungen"))
+        self.k_verwalten.grid(row=1, column=2, sticky="ew", pady=3)
+        self.et_schild, self.nc_schild = tk.Label(m), tk.Label(m)
+        self.et_schild.grid(row=0, column=3, sticky="w", padx=(px(12), 0))
+        self.nc_schild.grid(row=1, column=3, sticky="w", padx=(px(12), 0))
+        z = tk.Frame(m, bg=S.KARTE)
+        z.grid(row=0, column=4, sticky="e", padx=(px(12), 0))
+        for schl, befehl in (("anleitung", lambda: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.anleitung()))),
+                             ("neuigkeiten", lambda: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.neuigkeiten()))),
+                             ("updates", self.nach_updates_suchen)):
+            S.link(z, T("links", schl), befehl, T("links", schl + "_hinweis")).pack(side="left", padx=(px(12), 0))
+        self.root.bind("<F1>", lambda e: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.anleitung())))
+
+    def nach_updates_suchen(self):
+        if self._sucht:
+            return
+        self._sucht = True
+
+        def suchen():
+            try:
+                return aktualisierung.neueste_version()
+            except (OSError, ValueError):
+                return None
+        self.nebenbei(suchen, lambda erg: self.root.after(1, lambda: self._update_zeigen(erg)))
+
+    def _update_zeigen(self, erg):
+        self._sucht = False
+        if erg is None:
+            return S.rueckfrage(self.root, T("updates", "nicht_erreichbar"), [
+                ("text", T("updates", "nicht_erreichbar_text", version=aktualisierung.VERSION))], None, sprache.text("allgemein", "schliessen"),
+                stufe="gelb")
+        neuer, kopf, text = aktualisierung.update_meldung(erg[0])
+        if S.rueckfrage(self.root, kopf, [("text", text)], T("updates", "oeffnen") if neuer else None, sprache.text("allgemein", "schliessen"),
+                        stufe="info" if neuer or erg[0] is None else "gruen"):
+            aktualisierung.oeffnen(erg[1])
+        return None
+
+    # ---- Seiten und Anzeige ------------------------------------------------------------------------------------------
+    def zeige(self, schluessel):
+        if self.seite:
+            self.seiten[self.seite].pack_forget()
+        self.seite = schluessel
+        s = self.seiten[schluessel]
+        s.pack(fill="both", expand=True)
+        self.menue.waehlen(schluessel)
+        if hasattr(s, "sichtbar") and self.arbeitet is not s:
+            s.sichtbar()
+
+    def auffrischen(self):
+        """Nach jeder Änderung: Kopf, alle Seiten und die Schilder im Menü."""
+        v = self.verbindungen
+        self.auswahl.configure(values=v.namen())
+        self.auswahl.set(v.aktiv["name"] if v.aktiv else T("keine_verbindung_liste"))
+        self.auswahl.configure(state="readonly" if v.liste and not self.laeuft else "disabled")
+        S.an(self.k_ordner, not self.laeuft)
+        for s in self.seiten.values():
+            s.auffrischen()
+        self._schilder()
+
+    def _schilder(self):
+        for k in ("hin", "zurueck"):
+            self.menue.schild(k, *self.seiten[k].schild())
+        v = self.verbindungen
+        fehlt = not v.aktiv or not v.passwort(v.aktiv_id)
+        self.menue.schild("verbindungen", *(("!", "hinweis") if fehlt else (None, None)))
+        if self.arbeitet:
+            self.menue.schild(self.arbeitet.schluessel, "…", "arbeit")
+        elif not self.laeuft:
+            self.menue.schild("alben")
+            self.menue.schild("sicherungen", *self.seiten["sicherungen"].schild())
+
+    # ---- Fotoordner (gehört zur Verbindung) --------------------------------------------------------------------------
+    def _ordner_laden(self):
+        v = self.verbindungen.aktiv
+        self.ordner.set(v["ordner"] if v and os.path.isdir(v["ordner"]) else "")
+
+    def ordner_waehlen(self):
+        client = [am_pc for k in self.konten for am_pc, _dort in k["ordner"]]
+        start = self.ordner.get() or next((o for o in client if os.path.isdir(o)), None)
+        o = filedialog.askdirectory(parent=self.root, title=T("ordner_waehlen"), initialdir=start, mustexist=True)
+        if o:
+            self.ordner.set(os.path.normpath(o))
+            if self.verbindungen.aktiv:
+                self.verbindungen.aktiv["ordner"] = self.ordner.get()
+                self.verbindungen.speichern()
+            self._alles_veraltet(T("ordner_gewaehlt"))
+
+    def _alles_veraltet(self, grund=None):
+        for k in ("hin", "zurueck", "alben"):
+            self.seiten[k].veraltet(grund)
+        self.auffrischen()
+
+    def fotos_geaendert(self, ausser=None):
+        """Fotos oder Alben haben sich geändert: Die Prüfungen der anderen Seiten gelten nicht mehr."""
+        for k in ("hin", "zurueck", "alben"):
+            if self.seiten[k] is not ausser and self.seiten[k].stand:
+                self.seiten[k].veraltet(T("alben_geaendert"))
+        self.seiten["sicherungen"].einlesen()        # Zahl im Menü
+
+    # ---- Sicherungsordner ----------------------------------------------------------------------------------------------
+    def vorbereiten(self, seite, aufgabe, danach):
+        """Vor einer Rückfrage im Hintergrund nachsehen (Netzlaufwerk!), dann danach(Ergebnis) im Hauptthread."""
+        def fertig(erg, fehler):
+            if fehler:
+                return seite.meldung.setzen("hinweis", sprache.text("allgemein", "gestoppt") + "." if fehler == "gestoppt" else fehler)
+            return self.root.after(1, lambda: danach(erg))       # erst, wenn die Warteschlange wieder läuft
+        self.arbeiten(seite, lambda melden, stopp: aufgabe(), fertig)
+
+    @staticmethod
+    def platz_zeile(fotos):
+        reicht, satz = sicherung.platz_satz(fotos, sicherung.ordner_finden())
+        return "klein" if reicht else "hinweis", satz
+
+    def sicherungsordner_waehlen(self):
+        """-> Fehlertext, "" = gewählt, None = abgebrochen"""
+        o = filedialog.askdirectory(parent=self.root, title=T("sicherung_waehlen"), mustexist=True,
+                                    initialdir=next((x for x in (sicherung.ordner_finden(), os.path.expanduser("~")) if os.path.isdir(x)), None))
+        if not o:
+            return None
+        o = os.path.normpath(o)
+        for fotos in {self.ordner.get(), *(v["ordner"] for v in self.verbindungen.liste)} - {""}:
+            if (os.path.normcase(o) + os.sep).startswith(os.path.normcase(fotos).rstrip("\\/") + os.sep):
+                return T("sicherung_im_fotoordner")
+        if ue.asch.im_abgleich(os.path.join(o, "x")):
+            return T("sicherung_in_nextcloud")
+        return "" if merker.merken("sicherungsordner", o) else T("nicht_gespeichert")
+
+    # ---- Verbindung --------------------------------------------------------------------------------------------------
+    def _aus_liste(self, _e=None):
+        self.auswahl.selection_clear()
+        v = next((v for v in self.verbindungen.liste if v["name"] == self.auswahl.get()), None)
+        if v and v["id"] != self.verbindungen.aktiv_id:
+            self.verbindung_waehlen(v["id"])
+
+    def verbindung_waehlen(self, kennung):
+        self.verbindungen.aktiv_id = kennung
+        self.verbindungen.speichern()
+        self.verbindung_geaendert()
+
+    def verbindung_geaendert(self, version=None):
+        """Andere oder geänderte Verbindung: alte Prüfungen gelten nicht mehr. version = gerade schon erfolgreich angemeldet"""
+        self._probe += 1                             # eine noch laufende Probe gilt der alten Verbindung
+        ordner = self.ordner.get()
+        if self.verbindungen.aktiv and not self.verbindungen.aktiv["ordner"] and version and ordner:
+            self.verbindungen.aktiv["ordner"] = ordner       # zuerst Ordner gewählt, dann erst die Verbindung angelegt
+            self.verbindungen.speichern()
+        self._ordner_laden()
+        self.verbunden(version)
+        v = self.verbindungen.aktiv
+        self._alles_veraltet(T("verbindung_name", name=v["name"]) if v else T("keine_verbindung"))
+        if version is None:
+            self.verbindung_proben()
+
+    def verbunden(self, version, fehler=False):
+        """Schild im Kopf: gilt für die gewählte Verbindung."""
+        self.version = version
+        v = self.verbindungen
+        if version:
+            S.schild(self.nc_schild, T("schild", "verbunden", version=version), "ok")
+        elif fehler:
+            S.schild(self.nc_schild, T("schild", "fehler"), "fehler")
+        elif v.aktiv and v.passwort(v.aktiv_id):
+            S.schild(self.nc_schild, T("schild", "noch_nicht"), "grau")
+        else:
+            S.schild(self.nc_schild, T("schild", "passwort_fehlt" if v.aktiv else "nicht_eingerichtet"), "hinweis")
+
+    def verbunden_melden(self, version):
+        """Aus dem Hintergrund, sobald die Anmeldung geklappt hat"""
+        self.post.put(("verbunden", version))
+
+    def verbindung_proben(self):
+        """Beim Start und beim Wechsel im Hintergrund anmelden, damit das Schild stimmt. Ein Wechsel macht ältere Proben ungültig."""
+        self._probe += 1
+        zugang, nr = self.zugangsdaten(), self._probe
+        if not zugang:
+            return
+        S.schild(self.nc_schild, T("schild", "verbindet"), "grau")
+
+        def lauf():
+            try:
+                self.post.put(("probe", nr, ue.verbinden(*zugang)[1]))
+            except Exception:                        # die genaue Meldung kommt beim Prüfen
+                self.post.put(("probe", nr, None))
+        threading.Thread(target=lauf, daemon=True).start()
+
+    def zugangsdaten(self):
+        v = self.verbindungen.aktiv
+        pw = self.verbindungen.passwort(v["id"]) if v else ""
+        return (v["server"], v["benutzer"], pw) if pw else None
+
+    def zugang(self):
+        """(Server, Benutzer, App-Passwort) oder None; dann steht auf der passenden Seite, was fehlt."""
+        if not (at.EXIFTOOL or at.exiftool_finden()):
+            self.zeige("system")
+            self.seiten["system"].hinweis.configure(text=T("exiftool_fehlt"), fg=S.ROT)
+            return None
+        zugang = self.zugangsdaten()
+        if not zugang:
+            self.zeige("verbindungen")
+            self.seiten["verbindungen"].passwort_fehlt()
+        return zugang
+
+    def exiftool_pruefen(self):
+        S.schild(self.et_schild, T("schild", "exiftool_pruefen"), "grau")
+        threading.Thread(target=lambda: self.post.put(("exiftool", at.version())), daemon=True).start()
+
+    def nebenbei(self, aufgabe, danach):
+        """Kurzes Lesen im Hintergrund, ohne die Knöpfe zu sperren; danach(ergebnis) im Hauptthread"""
+        def lauf():
+            try:
+                erg = aufgabe()
+            except Exception:
+                erg = None
+            self.post.put(("nebenbei", danach, erg))
+        threading.Thread(target=lauf, daemon=True).start()
+
+    # ---- Arbeit im Hintergrund: der Thread legt nur etwas in die Warteschlange, gezeichnet wird im Hauptthread ---------
+    def arbeiten(self, seite, aufgabe, fertig, schreibt=False):
+        """aufgabe(melden, stopp) läuft im Hintergrund, danach fertig(ergebnis, fehler). Es läuft immer nur eine.
+        schreibt=True: ändert Fotos, darf auch beim Schließen nicht mittendrin enden."""
+        if self.laeuft:
+            return
+        self.laeuft, self.arbeitet, self.schreibt = True, seite, schreibt
+        self.stopp.clear()
+        if hasattr(seite, "beginnt"):
+            seite.beginnt()
+        self.auffrischen()
+
+        def lauf():
+            erg, fehler = None, None
+            try:
+                erg = aufgabe(lambda text, i=0, n=0: self.post.put(("stand", text, i, n)), self.stopp.is_set)
+            except at.Gestoppt:
+                fehler = "gestoppt"
+            except (nc.NcFehler, at.TagFehler, sicherung.SicherungFehler, ue.oa.AngabenFehler) as e:
+                fehler = str(e)
+            except Exception as e:                   # Programmfehler: ohne Einzelheiten, die Daten enthalten könnten
+                ort = traceback.extract_tb(e.__traceback__)[-1]
+                fehler = ue.Programmfehler(T("programmfehler", art=type(e).__name__, datei=os.path.basename(ort.filename),
+                                                       zeile=str(ort.lineno)))
+            self.post.put(("fertig", fertig, erg, fehler))
+        threading.Thread(target=lauf, daemon=True).start()
+
+    def _post_holen(self):
+        self._letzter = None
+        while True:
+            try:
+                p = self.post.get_nowait()
+            except queue.Empty:
+                break
+            try:
+                if self._zustellen(p) == "zu":
+                    return self.root.destroy()
+            except Exception:                        # ein Anzeigefehler darf das Fenster nicht lahmlegen
+                self.root.report_callback_exception(*sys.exc_info())
+        if self._letzter and not self.stopp.is_set() and hasattr(self.arbeitet, "fortschritt_zeigen"):
+            self.arbeitet.fortschritt_zeigen(*self._letzter)
+        self.root.after(80, self._post_holen)
+
+    def _zustellen(self, p):
+        """Eine Nachricht aus dem Hintergrund. -> „zu“, wenn das Fenster jetzt schließen soll"""
+        if p[0] == "stand":
+            self._letzter = p[1:]
+        elif p[0] == "verbunden":
+            self.verbunden(p[1])
+        elif p[0] == "probe":
+            if p[1] == self._probe and (p[2] or not self.version):
+                self.verbunden(p[2], not p[2])
+        elif p[0] == "nebenbei":
+            p[1](p[2])
+        elif p[0] == "exiftool":
+            S.schild(self.et_schild, T("schild", "exiftool", version=p[1]) if p[1] else T("schild", "exiftool_fehlt"), "ok" if p[1] else "fehler")
+        else:
+            self._letzter, self.laeuft = None, False
+            if self.schliesst:
+                return "zu"
+            self.arbeitet = None
+            try:
+                p[1](p[2], p[3])
+            finally:
+                self.auffrischen()
+        return None
+
+    def stoppen(self):
+        self.stopp.set()
+        if hasattr(self.arbeitet, "wird_gestoppt"):
+            self.arbeitet.wird_gestoppt()
+        self.auffrischen()
+
+    def schliessen(self):
+        """Läuft noch etwas, erst sauber stoppen, dann schließen."""
+        if not self.laeuft or self.schliesst and not self.schreibt:
+            return self.root.destroy()
+        self.schliesst = True
+        self.stoppen()
+
+
+def main():
+    if EXE and sys.argv[1:] == ["--verknuepfungen"]:            # ruft EXE_erstellen.bat nach dem Bauen auf
+        gut = verknuepfung.nach_dem_bau(EXE, not merker.lesen().get("verknuepfungen"))
+        merker.merken("verknuepfungen", True)
+        sys.exit(0 if gut else 1)
+    if os.name == "nt":
+        import ctypes
+        aufrufe = [lambda: ctypes.windll.shcore.SetProcessDpiAwareness(1)]                 # scharfe Schrift bei 125/150 %
+        if not EXE:                                  # ohne EXE zeigte die Taskleiste sonst das Python-Symbol
+            aufrufe.append(lambda: ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Nextcloud-Alben"))
+        for aufruf in aufrufe:
+            try:
+                aufruf()
+            except (OSError, AttributeError):
+                pass
+    sprache.beim_start(merker.lesen().get(sprache.EINSTELLUNG))
+    if EXE:
+        verknuepfung.alte_ersetzen(EXE)              # „Fotiqueta Alben“ heißt seit 18.12.2026 „Fotiqueta Albums“
+    root = tk.Tk()
+    App(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
