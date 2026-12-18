@@ -22,13 +22,13 @@ permissions:
 jobs:
   tests:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: "1"
     steps:
       - name: Code holen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: ExifTool installieren
         shell: pwsh
@@ -37,7 +37,7 @@ jobs:
           exiftool -ver
 
       - name: Python 3.14 einrichten
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.14"
 
