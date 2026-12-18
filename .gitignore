@@ -1,0 +1,16 @@
+# Build-Ergebnisse (die EXE kommt als ZIP unter "Releases")
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+
+# Persönliche Arbeitsnotizen, fremder Code
+CLAUDE.md
+Referenz/
+docs/screenshots_protokoll*
+*Name clash*
+docs/pdf_protokoll*
+_Veroeffentlichung/
+freigabe_*.txt
+Freigabe_ZIP.bat
