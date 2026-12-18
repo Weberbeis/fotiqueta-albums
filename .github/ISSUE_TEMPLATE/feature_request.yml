@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an idea or improvement for Fotiqueta Albums
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your idea! English, German or Spanish – whatever suits you best.
+        **This issue is public:** please do not attach private photos, real names or personal folder paths.
+        For general questions, the [Discussions](https://github.com/Weberbeis/fotiqueta-albums/discussions) are the better place.
+  - type: input
+    id: version
+    attributes:
+      label: Fotiqueta Albums version
+      placeholder: "26.12.18"
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation or problem, e.g. "I keep my albums in several Nextcloud accounts …"
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Your suggestion
+      description: How could Fotiqueta Albums help? Where in the program would you expect it?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: How do you handle it today? (optional)
