@@ -53,7 +53,7 @@ def lesen(fotos, stopp=lambda: False):
         paket = fotos[i:i + at.PAKET]
         aus, _ = at._exiftool(["-j", "-api", "StructFormat=JSONQ", *LESEFELDER, *paket], stopp)
         try:
-            daten = json.loads(aus) if aus.strip() else []
+            daten = json.loads(aus, parse_float=str, parse_int=str) if aus.strip() else []    # „24.10“ bleibt Text, auch mit älterem ExifTool
         except ValueError:
             raise at.TagFehler(T("exiftool", "unvollstaendig")) from None
         je = {os.path.normcase(os.path.normpath(d.get("SourceFile", ""))): d for d in daten}
@@ -164,7 +164,7 @@ def im_abgleich(pfad):
 
 def schreiben(pfad, felder):
     """Schreibt die geplanten Felder. Das Dateidatum bleibt (-P). Nur wenn auch die Größe gleich bliebe, rückt es um eine
-    Sekunde, sonst lüde der Nextcloud-Client die Änderung nicht hoch (Fotiqueta, Schritt 380)."""
+    Sekunde, sonst lüde der Nextcloud-Client die Änderung nicht hoch, wie in Fotiqueta."""
     lp = si.lang_pfad(pfad)
     vorher = os.stat(lp).st_size
     args = ["-P", "-m", "-charset", "iptc=UTF8", "-codedcharacterset=utf8", "-overwrite_original"]

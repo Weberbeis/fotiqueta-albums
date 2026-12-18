@@ -58,7 +58,7 @@ def text_fuer_feld(text, hoechstens):
 
 
 def feld_einfuegen(e):
-    """Ersetzt das Einfügen in allen Eingabefeldern (Fotiqueta, Schritte 435 bis 439): Ein versehentlich kopierter langer Text
+    """Ersetzt das Einfügen in allen Eingabefeldern (wie in Fotiqueta): Ein versehentlich kopierter langer Text
     sperrte dort das Fenster. Feld.hoechstens = Grenze, Feld.melden(Text) zeigt den Hinweis auf der Seite."""
     w = e.widget
     try:
@@ -430,13 +430,21 @@ class Statuswerte(tk.Frame):
 
 
 def nach_vorne(fenster):
-    """Neue Fenster nie hinter dem Hauptfenster: Windows holt es manchmal kurz danach noch einmal vor (Fotiqueta, Schritt 443)"""
+    """Neue Fenster nie hinter dem Hauptfenster: Windows holt es manchmal kurz danach noch einmal vor (wie in Fotiqueta)"""
     def holen():
         if fenster.winfo_exists():
             fenster.lift()
+
+    def abmelden(e):
+        if e.widget is fenster:                      # beim Schließen: sonst „invalid command name …holen“
+            for i in ids:
+                try:
+                    fenster.after_cancel(i)
+                except tk.TclError:
+                    pass
     holen()
-    for ms in (80, 300):
-        fenster.after(ms, holen)
+    ids = [fenster.after(ms, holen) for ms in (80, 300)]
+    fenster.bind("<Destroy>", abmelden, add="+")
 
 
 def ordner_kurz(pfad, teile=2):

@@ -42,7 +42,8 @@ def _alben(d, feld="alben"):
 
 
 def betroffen(wurzel, album):
-    """Dateien mit diesem Album: in den Ordnern über wurzel, in wurzel selbst und darunter"""
+    """Dateien mit diesem Album: in den Ordnern über wurzel, in wurzel selbst und darunter. Angaben über wurzel gelten auch
+    für Nachbarordner; dort nimmt Fotiqueta beim nächsten Lauf den alten Namen heraus („alben_entfernt“, siehe umbenennen)."""
     pfade, o = [], os.path.dirname(os.path.abspath(wurzel))
     while True:
         pfade.append(os.path.join(o, DATEI))
@@ -97,11 +98,20 @@ def umbenennen(pfade, alt, neu):
                     liste.append(a)
             if liste == _alben(d):
                 continue
+            # Wie Fotiqueta (ordner_angaben_speichern): Der alte Name kommt nach „alben_entfernt“, damit Fotiqueta ihn beim
+            # nächsten Lauf auch aus den Fotos anderer Ordner nimmt, für die diese Angaben gelten. Der neue Name darf dort nicht
+            # stehen, sonst nähme Fotiqueta ihn wieder heraus. Das Zurücknehmen (neu -> alt) stimmt damit von selbst.
+            neu_klein = set(map(_klein, liste))
+            weg = _alben(d, "alben_entfernt") + [a for a in _alben(d) if _klein(a) not in neu_klein]
+            entfernt = []
+            for a in weg:
+                if _klein(a) not in neu_klein and _klein(a) not in map(_klein, entfernt):
+                    entfernt.append(a)
             d["alben"] = liste
-            if "alben_entfernt" in d:                # sonst nähme Fotiqueta das Album wieder aus den Fotos
-                d["alben_entfernt"] = [a for a in _alben(d, "alben_entfernt") if _klein(a) != _klein(neu)]
-                if not d["alben_entfernt"]:
-                    del d["alben_entfernt"]
+            if entfernt:
+                d["alben_entfernt"] = entfernt
+            else:
+                d.pop("alben_entfernt", None)
             _schreiben(p, json.dumps(d, ensure_ascii=False, indent=1).encode("utf-8"))
             vorher.append((p, roh))
         except OSError as e:

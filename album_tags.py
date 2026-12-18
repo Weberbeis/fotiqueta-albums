@@ -157,7 +157,7 @@ def alben_lesen(fotos, melden=lambda i, n: None, stopp=lambda: False):
             aus, fehler = _exiftool(["-j", *schnell, "-XMP:TagsList", "-XMP-lr:HierarchicalSubject",
                                      "-XMP-microsoft:LastKeywordXMP", "-XMP-mediapro:CatalogSets", "-MIMEType", *paket], stopp)
             try:
-                daten = json.loads(aus) if aus.strip() else []
+                daten = json.loads(aus, parse_float=str, parse_int=str) if aus.strip() else []    # „24.10“ bleibt Text
             except ValueError:
                 raise TagFehler(T("exiftool", "unvollstaendig")) from None
             if not daten and len(paket) > 1:

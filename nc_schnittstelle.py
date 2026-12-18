@@ -1,6 +1,6 @@
 """Nextcloud-Alben: Verbindung zur Nextcloud (WebDAV), ohne Oberfläche.
 
-Sicherheitsregeln (siehe CLAUDE.md) - hier an EINER Stelle erzwungen, in Nextcloud._anfrage():
+Sicherheitsregeln - hier an EINER Stelle erzwungen, in Nextcloud._anfrage():
 - nur lesen (GET, PROPFIND), Album anlegen (MKCOL), verknüpfen (COPY) und ein Album umbenennen (MOVE). Kein DELETE, PUT,
   PROPPATCH.
 - MKCOL, das Ziel von COPY und beide Seiten von MOVE müssen unter /photos/<uid>/albums/ liegen, sonst wird NICHTS gesendet. MOVE
@@ -70,6 +70,8 @@ def server_adresse(text):
     if not host or teile.username or teile.password or re.search(r"\s", teile.netloc):
         raise NcFehler(T("nc", "adresse_ungueltig"))
     pfad = re.split(r"/(?:index\.php|apps|remote\.php|login|settings|s|f)(?:/|$)", teile.path + "/")[0].rstrip("/")
+    if ":" in host:                                  # IPv6: „https://[::1]“, ohne Klammern wäre es keine Adresse
+        host = f"[{host}]"
     return "https://" + host + (f":{port}" if port and port != 443 else "") + pfad
 
 
@@ -368,7 +370,9 @@ def _teile(pfad):
 
 def pfad_in_nextcloud(foto, konten=()):
     """Pfadteile eines Fotos in Nextcloud, oder None, wenn es in keinem Nextcloud-Ordner liegt.
-    Zuerst nach den Einstellungen des Clients, sonst nach seinem Journal (.sync_*.db) in der Wurzel."""
+    Zuerst nach den Einstellungen des Clients, sonst nach seinem Journal (.sync_*.db) in der Wurzel. Im zweiten Fall ist nicht
+    sicher, dass der Ordner der Wurzel in Nextcloud entspricht (er kann auf einen Unterordner abgebildet sein). Deshalb
+    vergleicht der Abgleich zusätzlich die Größe jeder Datei mit Nextcloud (uebertragung._gleich_gross)."""
     foto = os.path.abspath(foto)
     gleich = os.path.normcase
     treffer = None

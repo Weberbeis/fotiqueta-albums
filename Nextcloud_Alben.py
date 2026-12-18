@@ -77,7 +77,7 @@ class App:
         # im Explorer gelöschte Verknüpfung, neuer Lauf in Fotiqueta: beim Zurückkommen stimmt die Anzeige wieder
         root.bind("<FocusIn>", lambda e: e.widget is root and not self.laeuft and self.seite in ("system",)
                   and self.seiten[self.seite].knoepfe(), add="+")
-        root.after(80, self._post_holen)
+        self._post_id = root.after(80, self._post_holen)
 
     def _kopf(self):
         px = S.px
@@ -353,12 +353,12 @@ class App:
                 break
             try:
                 if self._zustellen(p) == "zu":
-                    return self.root.destroy()
+                    return self._zerstoeren()
             except Exception:                        # ein Anzeigefehler darf das Fenster nicht lahmlegen
                 self.root.report_callback_exception(*sys.exc_info())
         if self._letzter and not self.stopp.is_set() and hasattr(self.arbeitet, "fortschritt_zeigen"):
             self.arbeitet.fortschritt_zeigen(*self._letzter)
-        self.root.after(80, self._post_holen)
+        self._post_id = self.root.after(80, self._post_holen)
 
     def _zustellen(self, p):
         """Eine Nachricht aus dem Hintergrund. -> „zu“, wenn das Fenster jetzt schließen soll"""
@@ -393,9 +393,55 @@ class App:
     def schliessen(self):
         """Läuft noch etwas, erst sauber stoppen, dann schließen."""
         if not self.laeuft or self.schliesst and not self.schreibt:
-            return self.root.destroy()
+            return self._zerstoeren()
         self.schliesst = True
         self.stoppen()
+
+    def _zerstoeren(self):
+        """Die wiederkehrende Abfrage abmelden, sonst meldet Tk beim Schließen „invalid command name …_post_holen“"""
+        try:
+            self.root.after_cancel(self._post_id)
+        except (tk.TclError, AttributeError, ValueError):
+            pass
+        self.root.destroy()
+
+
+MUTEX = "Local\\Fotiqueta-Albums.Nextcloud-Alben"    # gilt für EXE und Start aus dem Quellcode
+_SPERRE = []                                         # Griff des Mutex: offen halten, solange das Programm läuft
+
+
+def schon_offen(name=MUTEX):
+    """Läuft das Programm schon? Zwei Fenster könnten dieselben Fotos zugleich schreiben. Benanntes Windows-Mutex: Windows
+    gibt es frei, sobald der Prozess endet - auch nach einem Absturz. Außerhalb von Windows: False."""
+    if os.name != "nt":
+        return False
+    import ctypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateMutexW.restype = ctypes.c_void_p
+    h = k32.CreateMutexW(None, False, name)
+    if not h:
+        return False                                 # im Zweifel starten
+    if ctypes.get_last_error() == 183:               # ERROR_ALREADY_EXISTS
+        k32.CloseHandle(ctypes.c_void_p(h))
+        return True
+    _SPERRE.append(h)
+    return False
+
+
+def vorhandenes_fenster_zeigen(titel):
+    """Das schon offene Fenster nach vorn holen (wie Fotiqueta). True, wenn gefunden."""
+    try:
+        import ctypes
+        u32 = ctypes.windll.user32
+        h = u32.FindWindowW(None, titel)
+        if not h:
+            return False
+        if u32.IsIconic(h):
+            u32.ShowWindow(h, 9)                     # SW_RESTORE
+        u32.SetForegroundWindow(h)
+        return True
+    except (OSError, AttributeError):
+        return False
 
 
 def main():
@@ -414,6 +460,12 @@ def main():
             except (OSError, AttributeError):
                 pass
     sprache.beim_start(merker.lesen().get(sprache.EINSTELLUNG))
+    if schon_offen():
+        if not vorhandenes_fenster_zeigen(sprache.text("allgemein", "titel")) and os.name == "nt":
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None, sprache.text("allgemein", "laeuft_schon"), sprache.text("allgemein", "titel"),
+                                             0x40 | 0x10000 | 0x40000)       # Info, Vordergrund, oben (wie Fotiqueta)
+        sys.exit(0)
     if EXE:
         verknuepfung.alte_ersetzen(EXE)              # „Fotiqueta Alben“ heißt seit 18.12.2026 „Fotiqueta Albums“
     root = tk.Tk()

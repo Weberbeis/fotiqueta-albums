@@ -1,4 +1,5 @@
 """Nextcloud-Alben: Prüfen (nur lesen) und Übertragen (nur hinzufügen). Keine Oberfläche."""
+import filecmp
 import hashlib
 import os
 import sys
@@ -17,7 +18,7 @@ T = sprache.bereich("abgleich")
 
 WARTEN = (2, 5, 15)                                  # Sekunden vor dem nächsten Versuch bei Verbindungsfehlern
 NOCHMAL = (None, 502, 503, 504)
-NAME_HOECHSTENS = 100                                # wie Fotiqueta (Schritt 439)
+NAME_HOECHSTENS = 100                                # wie Fotiqueta
 
 
 def tausend(n):
@@ -78,6 +79,18 @@ def verbinden(server, benutzer, passwort):
 VERSION = "Nextcloud-Alben " + aktualisierung.VERSION
 
 
+def _gleich_gross(foto, dort):
+    """Gleich groß wie die Datei in Nextcloud? Sonst ist sie entweder noch nicht (in diesem Stand) hochgeladen, oder der
+    Ordner am PC entspricht einem anderen Ordner in Nextcloud (Client ohne lesbare Einstellungen, siehe pfad_in_nextcloud) -
+    dann lieber „noch nicht in Nextcloud“ als eine gleichnamige fremde Datei verknüpfen."""
+    if dort.get("groesse") is None:
+        return True
+    try:
+        return os.path.getsize(si.lang_pfad(foto)) == dort["groesse"]
+    except OSError:
+        return False
+
+
 def _ordner_pruefen(ordner, konten, server, benutzer):
     """-> (voller Pfad, passendes Konto des Clients)"""
     ordner = os.path.abspath(ordner)
@@ -116,7 +129,7 @@ def pruefen(server, benutzer, passwort, ordner, konten, melden=lambda text, i=0,
         klein = {n.lower(): n for n in dort}
         for f in liste:
             name = _dort_finden(os.path.basename(f), dort, klein)
-            if name is None:
+            if name is None or not _gleich_gross(f, dort[name]):
                 gefunden[f] = (None, T("grund", "noch_nicht"))
             elif not dort[name]["eigene"]:
                 gefunden[f] = (None, T("grund", "fremd"))
@@ -242,7 +255,7 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
         klein = {n.lower(): n for n in dort}
         for f in fotos:
             n = _dort_finden(name_von(f), dort, klein)
-            if n and dort[n]["id"] in gesucht:
+            if n and dort[n]["id"] in gesucht and (f in online or _gleich_gross(f, dort[n])):
                 je_id[dort[n]["id"]] = f
     lesbar = [f for f in dict.fromkeys(je_id.values()) if f not in online and f.lower().endswith(asch.ENDUNGEN)]
     tags, unlesbar = at.alben_lesen(lesbar, lambda i, n: melden(T("melden", "lesen"), i, n), stopp)
@@ -274,12 +287,22 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
             "online": [], "unlesbar": [], "ohne": 0, "mit": len(lesbar)}
 
 
-def _tags_schreiben(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz=None):
+def _inhalt_gleich(foto, sicherung):
+    """Ist das Foto Byte für Byte gleich seiner Sicherung? Datum und Größe reichen nicht: Das Datum bleibt beim Schreiben (-P)
+    immer gleich, und ein gleich langer neuer Name ändert die Größe nicht. Im Zweifel False - dann bleibt die Sicherung."""
+    try:
+        return filecmp.cmp(si.lang_pfad(foto), si.lang_pfad(sicherung), shallow=False)
+    except (OSError, si.SicherungFehler):
+        return False
+
+
+def _tags_schreiben(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz=None, lauf=None):
     """auftraege = [(Foto, Alben dazu, Alben weg, Gewicht für den Fortschritt)]. Je Foto: frisch lesen, sichern, schreiben. Am
     Ende werden alle geschriebenen Fotos noch einmal gelesen und mit dem Plan verglichen.
     -> (Ordner der Sicherung oder None, {erledigte Fotos}, {Foto: Fehler}, gestoppt, Abbruch-Fehler oder None)"""
     n, i, gestoppt, abbruch = sum(x[3] for x in auftraege), 0, False, None
-    lauf, soll, fehler = si.Lauf(sicherung_ordner, bild_ordner, VERSION, vorgang, zusatz), {}, {}
+    lauf = lauf or si.Lauf(sicherung_ordner, bild_ordner, VERSION, vorgang, zusatz)
+    soll, fehler = {}, {}
     try:
         for f, dazu, weg, gewicht in sorted(auftraege, key=lambda x: x[0].lower()):
             if stopp():
@@ -294,13 +317,11 @@ def _tags_schreiben(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, s
                 if felder:
                     lauf.sichern(f)
                     gesichert = True
-                    vorher = os.stat(si.lang_pfad(f))
                     try:
                         asch.schreiben(f, felder)
                     except asch.SchreibFehler:
-                        jetzt = os.stat(si.lang_pfad(f))
-                        if (jetzt.st_size, jetzt.st_mtime_ns) == (vorher.st_size, vorher.st_mtime_ns):
-                            lauf.verwerfen(f)        # unverändert, die Sicherung wird nicht gebraucht
+                        if _inhalt_gleich(f, si.ziel(f, lauf.ordner)):
+                            lauf.verwerfen(f)        # Inhalt unverändert, die Sicherung wird nicht gebraucht
                         raise
                 soll[f] = felder
             except si.PlatzFehlt as e:
@@ -393,26 +414,57 @@ def neuer_name(stand, album, eingabe):
 
 def umbenennen(stand, album, name, schluessel, sicherung_ordner, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
     """Album umbenennen: zuerst die Ordner-Angaben von Fotiqueta und Nextcloud (zusammen ganz oder gar nicht), dann die Tags in
-    den Fotos. -> {nextcloud, fotos, angaben, fehler: [(Foto, Grund)], rest, abbruch}. NcFehler, AngabenFehler: nichts geändert."""
+    den Fotos. -> {nextcloud, fotos, angaben, fehler: [(Foto, Grund)], rest, abbruch}. NcFehler, AngabenFehler: nichts geändert.
+    Der Lauf (mit „angaben“ und „nextcloud“ im Kopf) entsteht VOR jeder Änderung - auch ohne Fotos lässt sich unter
+    „Sicherungen“ alles zurücknehmen. Steht „nextcloud“ im Kopf, das Umbenennen dort aber nicht geklappt hat, wird es wieder
+    entfernt; bricht das Programm dazwischen ab, merkt das Zurücknehmen, dass es den neuen Namen in Nextcloud nicht gibt."""
     dateien = oa.betroffen(stand["ordner"], album["schluessel"]) if schluessel else []
     angaben = {"alt": album["schluessel"], "neu": schluessel, "dateien": dateien} if dateien else None
     erg = {"nextcloud": False, "fotos": 0, "angaben": len(dateien), "fehler": [], "rest": 0, "abbruch": ""}
-    zurueck = oa.umbenennen(dateien, album["schluessel"], schluessel) if dateien else lambda: None
+    zusatz = {"angaben": angaben} if angaben else {}
+    if album["gesamt"] is not None:
+        zusatz["nextcloud"] = {"alt": album["name"], "neu": name, "konto": _konto(stand["wolke"])}
+    lauf = si.Lauf(sicherung_ordner, stand["ordner"], VERSION, f"„{album['name']}“ in „{name}“ umbenannt", zusatz)  # bleibt deutsch (Format der Läufe)
+    if zusatz:
+        try:
+            lauf.anlegen()
+        except OSError as e:
+            raise si.SicherungFehler(si.T("fehler", "nicht_moeglich", art=type(e).__name__)) from None
+    try:
+        zurueck = oa.umbenennen(dateien, album["schluessel"], schluessel) if dateien else lambda: None
+    except Exception:
+        _leeren_lauf_weg(lauf)
+        raise
     try:
         erg["nextcloud"] = _in_nextcloud_umbenennen(stand["wolke"], album, name, melden)
     except Exception:
         zurueck()
+        _leeren_lauf_weg(lauf)
         raise
-    zusatz = {"angaben": angaben} if angaben else {}
-    if erg["nextcloud"]:
-        zusatz["nextcloud"] = {"alt": album["name"], "neu": name, "konto": _konto(stand["wolke"])}
+    if not erg["nextcloud"] and "nextcloud" in lauf.kopf:
+        del lauf.kopf["nextcloud"]
+        lauf.beenden()
     if album["fotos"]:
         _ordner, erledigt, fehler, gestoppt, abbruch = _tags_schreiben(
             [(f, (schluessel,), (album["schluessel"],), 1) for f in album["fotos"]], sicherung_ordner, stand["ordner"],
-            f"„{album['name']}“ in „{name}“ umbenannt", melden, stopp, zusatz)      # bleibt deutsch (Format der Läufe)
+            lauf.kopf["vorgang"], melden, stopp, lauf=lauf)
         erg.update(fotos=len(erledigt), fehler=sorted(fehler.items()), rest=len(album["fotos"]) - len(erledigt),
                    abbruch=str(abbruch) if abbruch else "gestoppt" if gestoppt else "")
+    else:
+        lauf.beenden()
     return erg
+
+
+def _leeren_lauf_weg(lauf):
+    """Den eben angelegten Lauf wieder entfernen, solange er noch keine Fotos hat - es wurde ja nichts geändert"""
+    if lauf.angelegt and not lauf.anzahl:
+        for n in ("lauf.json", "lauf.json.tmp"):
+            si._weg(os.path.join(lauf.ordner, n))
+        try:
+            os.rmdir(lauf.ordner)
+        except OSError:
+            pass
+        lauf.angelegt = False
 
 
 def _konto(wolke):
@@ -426,10 +478,13 @@ def umbenannte_alben(laeufe):
     return [(str(n["neu"]), str(n["alt"])) for n in w if isinstance(n, dict) and n.get("neu") and n.get("alt")]
 
 
-def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None):
+def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, bericht=None):
     """Läufe zurücknehmen: Fotos, Ordner-Angaben und den Albumnamen in Nextcloud. Ist die richtige Nextcloud nicht erreichbar,
-    wird gar nichts geändert. -> (Läufe, {Fotos}, [(Foto, Grund)], [Hinweise])"""
+    wird gar nichts geändert. -> (Läufe, {Fotos}, [(Foto, Grund)], [Hinweise]). bericht (dict) bekommt fürs Abschlussfenster
+    „alben“ [(jetziger Name, alter Name)] - in Nextcloud zurückbenannt - und „angaben“ (Zahl der Dateien)."""
     hinweise, wolke = [], None
+    bericht = {} if bericht is None else bericht
+    bericht.update(alben=[], angaben=0)
     laeufe = [x for x in si.laeufe(basis) if x["id"] in kennungen]
     if umbenannte_alben(laeufe):
         if not zugang:
@@ -440,6 +495,9 @@ def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None):
             raise at.TagFehler(T("zurueck", "andere"))
 
     def danach(kopf):
+        a = kopf.get("angaben")
+        if isinstance(a, dict):                      # sind hier schon zurückgesetzt (si.zuruecknehmen)
+            bericht["angaben"] += sum(isinstance(p, str) and os.path.isfile(p) for p in a.get("dateien", []))
         for neu, alt in umbenannte_alben([{"kopf": kopf}]):
             try:
                 namen = _geduldig(wolke.alben, lambda: False)
@@ -449,6 +507,7 @@ def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None):
                     hinweise.append(T("zurueck", "wieder_da", alt=alt, neu=neu))
                 else:
                     _in_nextcloud_umbenennen(wolke, {"name": neu, "gesamt": 0}, alt, melden)
+                    bericht["alben"].append((neu, alt))
             except nc.NcFehler as e:
                 return T("zurueck", "nicht_zurueck", name=neu, fehler=e)
         return ""

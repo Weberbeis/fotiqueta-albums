@@ -29,14 +29,40 @@ class PlatzFehlt(SicherungFehler):
     """Kein Platz mehr - der ganze Vorgang hört auf."""
 
 
+def fotiqueta_ordner():
+    """Sicherungsordner, der in Fotiqueta eingestellt ist (nur lesen: %APPDATA%\\Fotiqueta\\gui_einstellungen.json,
+    „SICHERUNG_ORDNER“), sonst None"""
+    basis = os.environ.get("APPDATA") or os.path.join(os.path.expanduser("~"), ".config")
+    try:
+        with open(os.path.join(basis, "Fotiqueta", "gui_einstellungen.json"), encoding="utf-8-sig") as f:
+            wert = json.load(f).get("SICHERUNG_ORDNER")
+    except (OSError, ValueError, AttributeError, RecursionError):
+        return None
+    if not isinstance(wert, str) or not wert.strip():
+        return None
+    return os.path.normpath(os.path.expandvars(os.path.expanduser(wert.strip())))
+
+
 def ordner_finden(standard=False):
-    """Der vom Nutzer gewählte Ordner, sonst der übliche von Fotiqueta, wenn es ihn gibt, sonst ein eigener."""
+    """Der hier gewählte Ordner, sonst der von Fotiqueta (eingestellt oder üblich), sonst ein eigener. Beide Programme sollen
+    denselben nehmen: Nur dann sehen sie die Läufe des anderen, und das Zurücknehmen überschreibt keine späteren Änderungen."""
     gewaehlt = merker.lesen().get("sicherungsordner")
     if not standard and isinstance(gewaehlt, str) and gewaehlt:
         return gewaehlt
+    eingestellt = fotiqueta_ordner()
+    if eingestellt:
+        return eingestellt
     heim = os.path.expanduser("~")
     fotiqueta = os.path.join(heim, "Fotiqueta_Sicherung")
     return fotiqueta if os.path.isdir(fotiqueta) else os.path.join(heim, "Nextcloud-Alben_Sicherung")
+
+
+def anderer_als_fotiqueta():
+    """Ordner von Fotiqueta, wenn hier ein anderer gewählt ist (dann sieht keines die Läufe des anderen), sonst None"""
+    f = fotiqueta_ordner() or os.path.join(os.path.expanduser("~"), "Fotiqueta_Sicherung")
+    if not (fotiqueta_ordner() or os.path.isdir(f)):
+        return None                                  # Fotiqueta ist hier nicht im Spiel
+    return f if os.path.normcase(os.path.abspath(ordner_finden())) != os.path.normcase(os.path.abspath(f)) else None
 
 
 def freier_platz(ordner):
@@ -146,6 +172,7 @@ class Lauf:
         self.basis, self.anzahl, self.angelegt = os.path.abspath(basis), 0, False
         jetzt = datetime.now()
         kennung, n = jetzt.strftime("%Y-%m-%d_%H-%M-%S"), 1
+        self._kennung, self._eigener_ordner = kennung, False
         self.ordner = os.path.join(self.basis, "Laeufe", kennung)
         while os.path.exists(self.ordner):
             n += 1
@@ -154,6 +181,25 @@ class Lauf:
                      "bild_ordner": bild_ordner, "modell": ART, "art": ART, "version": version, "vorgang": vorgang, "zurueckgenommen": None}
         # was beim Umbenennen sonst noch geändert wurde: "angaben" {alt, neu, dateien}, "nextcloud" {alt, neu, konto}
         self.kopf.update(zusatz or {})
+
+    def anlegen(self):
+        """Lauf-Ordner mit Kopf anlegen (einmal). Nie einen vorhandenen Ordner mitbenutzen: Hat Fotiqueta in derselben Sekunde
+        seinen Lauf angelegt, bekommt dieser hier „_2“, „_3“ … (wie Fotiqueta). OSError, wenn es nicht geht."""
+        if self.angelegt:
+            return
+        n = 1
+        while not self._eigener_ordner:              # schon angelegt, nur der Kopf scheiterte: denselben nehmen
+            try:
+                os.makedirs(self.ordner)
+                self._eigener_ordner = True
+            except FileExistsError:
+                n += 1
+                if n > 999:
+                    raise
+                self.ordner = os.path.join(self.basis, "Laeufe", f"{self._kennung}_{n}")
+        self.kopf["id"] = os.path.basename(self.ordner)
+        self._kopf_speichern()
+        self.angelegt = True
 
     def _kopf_speichern(self):
         p = os.path.join(self.ordner, "lauf.json")
@@ -174,10 +220,7 @@ class Lauf:
         try:
             if frei is not None and frei - os.path.getsize(lp) < PLATZ_RESERVE:
                 raise PlatzFehlt(T("fehler", "zu_wenig"))
-            if not self.angelegt:
-                os.makedirs(self.ordner, exist_ok=True)
-                self._kopf_speichern()
-                self.angelegt = True
+            self.anlegen()
             z = ziel(foto, self.ordner)
             lz = lang_pfad(z)
             os.makedirs(os.path.dirname(lz), exist_ok=True)
@@ -253,7 +296,7 @@ def _text_lesen(pfad, **wie):
 
 def _lauf_lesen(ordner):
     """-> (Kopf, {normierter Pfad: Eintrag}). Ist eine Datei da, aber nicht lesbar, steht der Grund in Kopf["_unlesbar"]
-    (Fotiqueta, Schritt 453) - sonst überschriebe ein leerer Kopf später alle Angaben."""
+    (wie in Fotiqueta) - sonst überschriebe ein leerer Kopf später alle Angaben."""
     kopf, fotos, unlesbar = {}, {}, None
     try:
         kopf = json.loads(_text_lesen(os.path.join(ordner, "lauf.json"), encoding="utf-8-sig") or "{}")
@@ -294,7 +337,9 @@ def laeufe(basis):
     alle = [(n, *_lauf_lesen(os.path.join(ordner, n))) for n in namen]
     erg = []
     for nr, (n, kopf, fotos) in enumerate(alle):
-        if kopf.get("art") != ART or not fotos or kopf.get("_unlesbar"):
+        # Ein Umbenennen ohne Fotos (nur Nextcloud und Ordner-Angaben) zählt auch - es lässt sich ebenso zurücknehmen.
+        # Fotiqueta zeigt solche Läufe nicht an (lauf.jsonl fehlt), das stört dort nicht.
+        if kopf.get("art") != ART or kopf.get("_unlesbar") or not (fotos or kopf.get("angaben") or kopf.get("nextcloud")):
             continue
         groesse = 0
         for d in fotos.values():
@@ -373,7 +418,12 @@ def mehrere_zuruecknehmen(basis, kennungen, melden=lambda text, i=0, n=0: None, 
     laeufe_, fotos = 0, set()
     je_lauf = {x["id"]: x for x in laeufe(basis)}
     for k in sorted(kennungen, reverse=True):
-        _n, fehler = zuruecknehmen(basis, k, melden, danach)
+        try:
+            _n, fehler = zuruecknehmen(basis, k, melden, danach)
+        except SicherungFehler as e:
+            if not laeufe_:
+                raise                                # noch nichts geändert
+            return laeufe_, fotos, [("Lauf", str(e))]
         fotos |= {os.path.normcase(d["original"]) for d in je_lauf[k]["fotos"]} - {os.path.normcase(f) for f, _g in fehler}
         if fehler:
             return laeufe_, fotos, fehler

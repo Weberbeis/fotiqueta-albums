@@ -89,8 +89,15 @@ class SicherungenSeite(tk.Frame):
 
     # ---- Liste -----------------------------------------------------------------------------------------------------
     def sichtbar(self):
-        self.meldung.setzen("info", T("info"))
+        self._ordner_hinweis() or self.meldung.setzen("info", T("info"))
         self.einlesen()
+
+    def _ordner_hinweis(self):
+        """Gelb, wenn Fotiqueta einen anderen Sicherungsordner nimmt: Dann sieht keines die Läufe des anderen."""
+        anderer = sicherung.anderer_als_fotiqueta()
+        if anderer:
+            self.meldung.setzen("hinweis", T("anderer_ordner", ordner=anderer))
+        return bool(anderer)
 
     def einlesen(self):
         """Im Hintergrund, denn der Ordner kann auf einem Netzlaufwerk liegen. Nur die letzte Anfrage zählt."""
@@ -107,7 +114,10 @@ class SicherungenSeite(tk.Frame):
             if x["zurueckgenommen"]:
                 stand, art = T("stand", "zurueckgenommen", zeit=zeit_text(x["zurueckgenommen"])), "weg"
             elif x["spaeter"]:
-                stand, art = T("stand", "zuerst" if set(x["spaeter"].values()) == {sicherung.ART} else "zuerst_fotiqueta"), "hinweis"
+                arten = set(x["spaeter"].values())
+                stand = T("stand", "zuerst" if arten == {sicherung.ART} else "zuerst_unlesbar" if arten == {sicherung.UNLESBAR}
+                          else "zuerst_fotiqueta")
+                art = "hinweis"
             else:
                 stand, art = T("stand", "moeglich"), ""
             self.liste.insert("", "end", iid=x["id"], tags=(art,), values=(
@@ -168,7 +178,8 @@ class SicherungenSeite(tk.Frame):
             return
         self.einlesen()
         self.knoepfe()
-        self.meldung.setzen("fehler" if fehler else "fertig", fehler or T("neuer_ordner"))
+        if fehler or not self._ordner_hinweis():
+            self.meldung.setzen("fehler" if fehler else "fertig", fehler or T("neuer_ordner"))
 
     # ---- Aktionen --------------------------------------------------------------------------------------------------
     def zuruecknehmen(self):
@@ -187,22 +198,44 @@ class SicherungenSeite(tk.Frame):
                                                            + (" …" if len(namen) > 5 else "")) if namen else T("frage", "nextcloud_bleibt"))
                  + " " + T("frage", "hochladen"))], T("frage", "ja")):
             return
-        basis, zugang = sicherung.ordner_finden(), self.app.zugangsdaten()
-        self.app.arbeiten(self, lambda melden, stopp: ue.zuruecknehmen(basis, ids, zugang, melden), self._zurueckgenommen,
-                          schreibt=True)
+        basis, zugang, bericht = sicherung.ordner_finden(), self.app.zugangsdaten(), {}
+        self.app.arbeiten(self, lambda melden, stopp: ue.zuruecknehmen(basis, ids, zugang, melden, bericht),
+                          lambda erg, fehler: self._zurueckgenommen(erg, fehler, bericht), schreibt=True)
 
-    def _zurueckgenommen(self, erg, fehler):
+    def _zurueckgenommen(self, erg, fehler, bericht=None):
         self.app.fotos_geaendert()
         self.einlesen()
         if fehler:
-            return self.meldung.setzen("fehler", fehler + ("" if isinstance(fehler, ue.Programmfehler) else " " + T("nichts_geaendert")))
-        _n, fotos, fehl, hinweise = erg
-        if fehl and fehl[0][0] == "Nextcloud":
-            return self.meldung.setzen("fehler", T("nc_fehlt", grund=str(fehl[0][1]).rstrip(".")))
-        if fehl:
-            return self.meldung.setzen("fehler", T("teilweise", fotos=W("foto", len(fotos)), fehl=len(fehl), datei=os.path.basename(fehl[0][0]),
-                                                   grund=str(fehl[0][1]).rstrip(".")))
-        self.meldung.setzen("hinweis" if hinweise else "fertig", " ".join([T("fertig", anzahl=len(fotos)), *hinweise]))
+            text = fehler + ("" if isinstance(fehler, ue.Programmfehler) else " " + T("nichts_geaendert"))
+            self.meldung.setzen("fehler", text)
+            return self.abschluss(T("ende", "kopf_fehler"), "rot", [("fehler", text)])
+        n, fotos, fehl, hinweise = erg
+        bericht = bericht or {}
+        if fehl and fehl[0][0] == "Lauf":            # ein späterer markierter Lauf ging nicht, frühere sind schon zurück
+            text, art = T("teils_laeufe", n=n, grund=str(fehl[0][1]).rstrip(".")), "fehler"
+        elif fehl and fehl[0][0] == "Nextcloud":
+            text, art = T("nc_fehlt", grund=str(fehl[0][1]).rstrip(".")), "fehler"
+        elif fehl:
+            text, art = T("teilweise", fotos=W("foto", len(fotos)), fehl=len(fehl), datei=os.path.basename(fehl[0][0]),
+                          grund=str(fehl[0][1]).rstrip(".")), "fehler"
+        else:
+            text, art = " ".join([T("fertig", anzahl=len(fotos)), *hinweise]), "hinweis" if hinweise else "fertig"
+        self.meldung.setzen(art, text)
+        # Abschlussfenster wie in Fotiqueta: grün = fertig, gelb = mit Hinweis, rot = nicht alles ging
+        punkte = [(True, T("ende", "fotos", anzahl=len(fotos))) if fotos else (False, T("ende", "keine_fotos"))]
+        punkte += [(True, T("ende", "album", neu=neu, alt=alt)) for neu, alt in bericht.get("alben", [])]
+        if bericht.get("angaben"):
+            punkte.append((True, T("ende", "angaben", anzahl=bericht["angaben"])))
+        abschnitte = [("punkte", punkte)]
+        if art == "fehler":
+            abschnitte.append(("fehler", text))
+        elif hinweise:
+            abschnitte.append(("hinweis", " ".join(hinweise)))
+        abschnitte.append(("klein", T("ende", "laeufe", anzahl=n) + (" " + T("frage", "hochladen") if fotos else "")))
+        self.abschluss(T("ende", "kopf_teil" if art == "fehler" else "kopf"), {"fehler": "rot", "hinweis": "gelb"}.get(art, "gruen"), abschnitte)
+
+    def abschluss(self, kopf, stufe, abschnitte):
+        S.rueckfrage(self.app.root, kopf, abschnitte, None, sprache.text("allgemein", "schliessen"), stufe=stufe)
 
     def loeschen(self):
         wahl = self._wahl()
