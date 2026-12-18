@@ -1,0 +1,41 @@
+﻿======================================
+Fotiqueta Albums – Notas de la versión
+======================================
+
+Versión 26.12.18 (primera publicación)
+======================================
+
+Lo más importante
+-----------------
+
+- Fotos → Nextcloud: las etiquetas de álbum de sus fotos se convierten en álbumes de Nextcloud. Allí
+  las fotos solo se vinculan, no se copian, y en el PC no cambian.
+- Nextcloud → Fotos: los álbumes que creó en Nextcloud o en el móvil llegan a las fotos como
+  etiqueta de álbum, igual que las escribe Fotiqueta.
+- Cambiar el nombre de álbumes: un nombre nuevo vale a la vez en Nextcloud, en las fotos y en los
+  datos de carpeta de Fotiqueta.
+- Copias de seguridad: antes de cada cambio se hace una copia de cada foto. Cada pasada se puede
+  deshacer, un cambio de nombre también en Nextcloud.
+
+Además
+------
+
+- Varias conexiones: cada Nextcloud tiene su propia carpeta de imágenes. Se cambia arriba en la
+  cabecera.
+- Contraseña de aplicación: si lo desea, Windows la recuerda cifrada. No está en ningún archivo del
+  programa.
+- Primero comprobar: «Comprobar» muestra antes de cada transferencia lo que pasaría. Solo se lee.
+- Detener y seguir: una transferencia se puede detener en cualquier momento. La próxima vez nada se
+  añade dos veces.
+- Accesos directos: escritorio y menú Inicio con un botón en «Técnica y sistema».
+- Ayuda en el programa: Manual, Novedades y «Buscar actualizaciones» están arriba a la derecha.
+- Tres idiomas: alemán, inglés y español como en Fotiqueta. En el primer inicio vale el idioma de
+  Fotiqueta y, si no, el de Windows.
+
+Límites conocidos
+-----------------
+
+- Versión de Nextcloud: probado con Nextcloud 34. La interfaz de álbumes no está documentada
+  oficialmente y puede cambiar con una actualización.
+- Etiqueta quitada: si una foto pierde la etiqueta de álbum, sigue en el álbum de Nextcloud.
+- Primer inicio: el EXE no está firmado. Windows puede avisar en el primer inicio.

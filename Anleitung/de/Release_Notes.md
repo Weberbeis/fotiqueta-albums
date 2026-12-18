@@ -1,0 +1,31 @@
+# Fotiqueta Albums – Release-Notes
+
+## Version 26.12.18 (erste Freigabe)
+
+### Das Wichtigste in Kürze
+
+- **Fotos → Nextcloud:** Aus den Album-Tags Ihrer Fotos werden Alben in Nextcloud. Die Fotos werden dort nur verknüpft, nicht
+  kopiert, und bleiben am PC unverändert.
+- **Nextcloud → Fotos:** Alben, die Sie in Nextcloud oder am Handy angelegt haben, kommen als Album-Tag in die Fotos, so wie
+  Fotiqueta sie schreibt.
+- **Alben umbenennen:** Ein neuer Name gilt in Nextcloud, in den Fotos und in den Ordner-Angaben von Fotiqueta zugleich.
+- **Sicherungen:** Vor jeder Änderung an Fotos wird gesichert. Jeder Lauf lässt sich rückgängig machen, ein Umbenennen auch in
+  Nextcloud.
+
+### Außerdem
+
+- **Mehrere Verbindungen:** Jede Nextcloud bekommt ihren eigenen Bilderordner. Gewechselt wird oben im Kopf.
+- **App-Passwort:** Auf Wunsch merkt es sich Windows, verschlüsselt. Es steht in keiner Datei des Programms.
+- **Erst prüfen:** „Prüfen“ zeigt vor jeder Übertragung, was passieren würde. Dabei wird nur gelesen.
+- **Stoppen und weitermachen:** Eine Übertragung lässt sich jederzeit stoppen. Beim nächsten Mal kommt nichts doppelt.
+- **Verknüpfungen:** Desktop und Startmenü per Knopf unter „Technik & System“.
+- **Hilfe im Programm:** Anleitung, Neuigkeiten und „Nach Updates suchen“ stehen oben rechts.
+- **Drei Sprachen:** Deutsch, Englisch und Spanisch wie in Fotiqueta. Beim ersten Start gilt die Sprache von Fotiqueta, sonst die
+  von Windows.
+
+### Bekannte Grenzen
+
+- **Nextcloud-Version:** Getestet mit Nextcloud 34. Die Alben-Schnittstelle ist nicht offiziell dokumentiert und kann sich mit
+  einem Update ändern.
+- **Tag entfernt:** Nimmt man einem Foto den Album-Tag, bleibt es im Nextcloud-Album.
+- **Erster Start:** Die EXE ist nicht signiert. Windows kann beim ersten Start warnen.
