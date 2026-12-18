@@ -1,0 +1,62 @@
+{
+  "_info": "Gemeinsame Texte. sprache = Name der Sprache in ihr selbst; zahl_tausender/zahl_dezimal = Zahlzeichen.",
+  "sprache": "Deutsch",
+  "zahl_tausender": ".",
+  "zahl_dezimal": ",",
+  "datum_zeit": "{tag}.{monat}.{jahr} {stunde}:{minute}",
+  "album_zweig": "Album",
+  "titel": "Fotiqueta Albums",
+  "laeuft_schon": "Fotiqueta Albums ist schon geöffnet.",
+  "name_unter": "Albums",
+  "abbrechen": "Abbrechen",
+  "schliessen": "Schließen",
+  "durchsuchen": "Durchsuchen …",
+  "bereit": "Bereit",
+  "fertig": "Fertig",
+  "gestoppt": "Gestoppt",
+  "stoppen": "■  Stoppen",
+  "wird_gestoppt": "Wird gestoppt …",
+  "von": "{text}: {i} von {n}",
+  "zu_lang": "Nicht eingefügt: Der kopierte Text ist zu lang ({zeichen} Zeichen, erlaubt sind {grenze}).",
+  "woerter": {
+    "foto": {
+      "eins": "1 Foto",
+      "mehr": "{anzahl} Fotos"
+    },
+    "album": {
+      "eins": "1 Album",
+      "mehr": "{anzahl} Alben"
+    },
+    "album_tag": {
+      "eins": "1 Album-Tag",
+      "mehr": "{anzahl} Album-Tags"
+    },
+    "eintrag": {
+      "eins": "1 Eintrag",
+      "mehr": "{anzahl} Einträge"
+    },
+    "ordner": {
+      "eins": "1 Ordner",
+      "mehr": "{anzahl} Ordnern"
+    },
+    "lauf": {
+      "eins": "1 Lauf",
+      "mehr": "{anzahl} Läufe"
+    },
+    "sicherung": {
+      "eins": "1 Sicherung",
+      "mehr": "{anzahl} Sicherungen"
+    }
+  },
+  "groesse": {
+    "Bytes": "{zahl} Bytes",
+    "KB": "{zahl} KB",
+    "MB": "{zahl} MB",
+    "GB": "{zahl} GB"
+  },
+  "dauer": {
+    "kurz": "< 1 min",
+    "min": "~ {m} min",
+    "h": "~ {h} h {m} min"
+  }
+}

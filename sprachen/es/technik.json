@@ -1,0 +1,48 @@
+{
+  "_info": "Mensajes de la interfaz de Nextcloud, de ExifTool, de los datos de carpeta y de los accesos directos",
+  "nc": {
+    "adresse_fehlt": "Escriba la dirección del servidor, por favor.",
+    "adresse_ungueltig": "La dirección del servidor no es válida.",
+    "nur_https": "La dirección del servidor debe empezar por https://. Sin https no se envía nada.",
+    "401": "Inicio de sesión rechazado. Compruebe el usuario y la contraseña de aplicación.",
+    "403": "Nextcloud no lo permite (403).",
+    "404": "No encontrado (404).",
+    "423": "El archivo está bloqueado ahora en Nextcloud (423). Inténtelo más tarde.",
+    "429": "Demasiados intentos (429). Espere unos minutos, por favor.",
+    "503": "Nextcloud está en modo de mantenimiento o sobrecargado (503). Inténtelo más tarde.",
+    "umleitung": "El servidor quiere redirigir a otra dirección ({status}). Por seguridad no se sigue. Compruebe la dirección del servidor.",
+    "unerwartet": "Respuesta inesperada de Nextcloud ({status}).",
+    "benutzer_fehlt": "Escriba el nombre de usuario, por favor.",
+    "pw_fehlt": "Escriba la contraseña de aplicación, por favor.",
+    "zeit": "El servidor no responde (tiempo agotado).",
+    "zertifikat": "El certificado de seguridad del servidor no es válido. No se ha enviado nada.",
+    "nicht_gefunden": "Servidor no encontrado. Compruebe la dirección y la conexión a internet.",
+    "keine_verbindung": "Sin conexión con el servidor ({art}).",
+    "unterbrochen": "La conexión se ha interrumpido ({art}).",
+    "verbindungsfehler": "Error de conexión inesperado ({art}).",
+    "adresse_falsch": "Respuesta inesperada de Nextcloud ({status}). ¿Es correcta la dirección del servidor?",
+    "unlesbar": "La respuesta de Nextcloud no era legible.",
+    "keine_nextcloud": "En esta dirección no responde ningún Nextcloud.",
+    "keine_kennung": "Nextcloud no ha devuelto ningún identificador de usuario.",
+    "keine_fotos_app": "Falta la interfaz de álbumes. ¿Está activada la aplicación «Fotos» en Nextcloud?",
+    "keine_id": "Nextcloud no ha devuelto ningún identificador de archivo.",
+    "album_da": "En Nextcloud ya existe un álbum con este nombre.",
+    "anderer_ordner": "La carpeta de imágenes pertenece a {server}, no a la conexión elegida. Cambie la carpeta o la conexión, por favor."
+  },
+  "exiftool": {
+    "ordner": "La carpeta no se puede leer.",
+    "fehlt": "No se ha encontrado ExifTool.",
+    "start": "ExifTool no se puede iniciar ({art}).",
+    "zeit": "ExifTool no ha respondido a tiempo.",
+    "unvollstaendig": "La respuesta de ExifTool estaba incompleta.",
+    "lesen": "ExifTool no pudo leer las fotos: {zeile}",
+    "keine_ausgabe": "sin salida",
+    "schreiben": "ExifTool no pudo escribir",
+    "schreiben_grund": "ExifTool no pudo escribir: {zeile}"
+  },
+  "angaben": {
+    "unlesbar": "Los datos de carpeta de «{ordner}» no se pueden leer ahora ({art}).",
+    "nicht_geaendert": "No se pudieron cambiar los datos de carpeta de «{ordner}» ({art})."
+  },
+  "verknuepfung": "Sincronizar las etiquetas de álbum de las fotos con los álbumes de Nextcloud"
+}

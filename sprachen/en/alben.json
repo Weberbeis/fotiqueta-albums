@@ -1,0 +1,116 @@
+{
+  "_info": "Pages “Photos → Nextcloud” (hin) and “Nextcloud → Photos” (zurueck)",
+  "alle": "Select all",
+  "keine": "Clear selection",
+  "hilfe": {
+    "hin": "The album name is the last level of the album tag: “Venezuela › Venezuela 2019” becomes “Venezuela 2019”. Nextcloud only links the photos to the album, no copies are made. If a tag is removed later, the photo still stays in the Nextcloud album.",
+    "zurueck": "For albums you created in Nextcloud or on your phone: the program writes the album tag “Album/Name” into the photos on your PC, just like Fotiqueta. Tags are only added, none are removed, and the file date stays the same."
+  },
+  "hin": {
+    "titel": "Photos → Nextcloud",
+    "start": "▶  Transfer",
+    "stand": "In Nextcloud",
+    "da": "already in",
+    "unter": "Creates albums in Nextcloud from the album tags of your photos. Your photos stay unchanged."
+  },
+  "zurueck": {
+    "titel": "Nextcloud → Photos",
+    "start": "▶  Write into photos …",
+    "stand": "Album tag",
+    "da": "already tagged",
+    "unter": "Writes albums from Nextcloud as album tags into your photos. Every photo is backed up first."
+  },
+  "info": "Continue with “Check”. Checking only reads.",
+  "karte": "Albums",
+  "spalten": {
+    "album": "Album",
+    "pc": "Photos",
+    "neu": "new",
+    "fehlt": "skipped"
+  },
+  "ausgelassene": "Show skipped …",
+  "bericht": "Copy report",
+  "kopiert": "Copied ✓",
+  "pruefen": "Check",
+  "werte": {
+    "alben": "albums",
+    "fotos": "photos in albums",
+    "noch": "still to do",
+    "aus": "skipped",
+    "rest": "time left",
+    "fotos_hinweis": "Only photos with an album. A photo in two albums counts twice.",
+    "aus_hinweis": "Photos that cannot be transferred, and photos from deselected albums."
+  },
+  "zeile": {
+    "geht_nicht": "name does not work as a tag",
+    "leer": "album is empty",
+    "fertig": "✓ done, {tag}",
+    "unklar": "name not unique",
+    "wird": "transferring …",
+    "fertig_fotos": "✓ done, {fotos}",
+    "gibt_es": "exists, {fotos}",
+    "neu": "will be created"
+  },
+  "phase_uebertragen": "transfer",
+  "wird_geprueft": "Checking. This only reads.",
+  "pruefen_gestoppt": "Check stopped. Nothing was changed.",
+  "nichts_geaendert": "Nothing was changed.",
+  "plan": {
+    "keine_alben": "There are no albums in Nextcloud.",
+    "zurueck_neu": "Checked, nothing changed yet. “Write into photos …” sets {tags} for {alben}.",
+    "zurueck_offen": "Checked, nothing changed yet. In {alben}, photos are missing the album tag. Click a row to select an album.",
+    "zurueck_nichts": "Nothing to write. All photos found already have their album tag.",
+    "ausgelassen": {
+      "eins": "1 photo is skipped, see “Show skipped”.",
+      "mehr": "{anzahl} photos are skipped, see “Show skipped”."
+    },
+    "keine_fotos": "There are no photos in this folder.",
+    "ohne_tag": "{fotos} read, but none has an album tag.",
+    "mit_tag": "Checked, nothing changed yet: {mit} of {fotos} have an album tag.",
+    "nimmt": "“Transfer” adds {fotos} to {alben}. Click a row to deselect or select an album.",
+    "keins_gewaehlt": "No album selected. Click a row to select it.",
+    "nichts": "Nothing to transfer.",
+    "alles_da": "Everything is already in Nextcloud. There is nothing to transfer.",
+    "nicht": {
+      "eins": "1 photo cannot be transferred, see “Show skipped”.",
+      "mehr": "{anzahl} photos cannot be transferred, see “Show skipped”."
+    },
+    "ungelesen": {
+      "eins": "1 photo was online-only or unreadable, album tag unknown.",
+      "mehr": "{anzahl} photos were online-only or unreadable, album tag unknown."
+    },
+    "lang": "Same album name under different parent albums, so the long name is used: {namen}."
+  },
+  "schreibt": "Writing album tags. You can stop at any time and continue later.",
+  "uebertraegt": "Transferring. You can stop at any time and continue later.",
+  "frage": {
+    "kopf": "Write album tag into {fotos}?",
+    "alben": "Albums: {namen}",
+    "sicherung": "Every photo is backed up first. You can undo it on the “Backups” page.",
+    "fotiqueta": "Fotiqueta should not write at the same time. Afterwards the Nextcloud client uploads the photos again.",
+    "ja": "Write into photos"
+  },
+  "geschrieben": "{tags} written and verified.",
+  "rueckgaengig": "Undo on the “Backups” page.",
+  "uebrige": "The other photos were not changed.",
+  "aufgenommen": "{fotos} added to {alben} and counted again in Nextcloud.",
+  "nicht_fertig": "The transfer is not finished. “Check” shows what is still missing; nothing is added twice.",
+  "abgebrochen": "Cancelled",
+  "gestoppt_text": "Stopped. {text} The same button continues with the rest.",
+  "fehl": "{fotos} not, see “Show skipped”.",
+  "fertig_text": "Done: {text}",
+  "ausgelassen_wurden": {
+    "eins": "1 photo was skipped, see “Show skipped”.",
+    "mehr": "{anzahl} photos were skipped, see “Show skipped”."
+  },
+  "liste": {
+    "titel": "Skipped photos – {ordner}",
+    "kopf": "Skipped photos",
+    "karte": "{eintraege} not transferred",
+    "zurueck": "“Not in the chosen folder”: choose the folder that contains all photos as the picture folder.",
+    "hin": "If a photo is not in Nextcloud yet, wait for the upload and then check again.",
+    "foto": "Photo (in the chosen folder)",
+    "album": "Album",
+    "grund": "Reason"
+  }
+}

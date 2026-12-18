@@ -1,0 +1,37 @@
+{
+  "_info": "Page “Technology & system”",
+  "titel": "Technology & system",
+  "unter": "Set up once.",
+  "pfade": "Paths",
+  "programm": "Program",
+  "exiftool": "ExifTool:",
+  "sicherungsordner": "Backup folder:",
+  "einstellungen": "Settings:",
+  "standard": "Default",
+  "oeffnen": "Open",
+  "verknuepfungen": "Shortcuts:",
+  "sprache": "Language:",
+  "sprache_neustart": "takes effect after a restart",
+  "sprache_gewechselt": "Saved. The new language takes effect as soon as you restart the program.",
+  "desktop": {
+    "anlegen": "Create desktop shortcut",
+    "entfernen": "Remove desktop shortcut",
+    "angelegt": "Desktop shortcut created.",
+    "entfernt": "Desktop shortcut removed.",
+    "fehler": "Desktop shortcut: Windows did not allow this."
+  },
+  "startmenue": {
+    "anlegen": "Create Start menu entry",
+    "entfernen": "Remove Start menu entry",
+    "angelegt": "Start menu entry created.",
+    "entfernt": "Start menu entry removed.",
+    "fehler": "Start menu entry: Windows did not allow this."
+  },
+  "version": "Version: {version}",
+  "nur_exe": "Shortcuts are only available for the finished EXE (EXE_erstellen.bat).",
+  "nicht_gefunden": "not found",
+  "exiftool_waehlen": "Choose exiftool.exe",
+  "kein_exiftool": "This is not a working ExifTool. The choice stayed as it was.",
+  "exiftool_ok": "ExifTool taken over.",
+  "sicherung_gewaehlt": "Backup folder chosen. Old backups stay in the previous folder."
+}

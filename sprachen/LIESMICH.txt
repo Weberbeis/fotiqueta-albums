@@ -1,0 +1,29 @@
+Fotiqueta Albums - Sprachdateien / language files / archivos de idioma
+======================================================================
+
+DEUTSCH
+- Je Sprache ein Ordner (de, en, es ...), darin je Programmteil genau EINE Datei, z. B. de\alben.json.
+- Neue Sprache: den Ordner "de" kopieren (z. B. nach "fr") und NUR die Texte übersetzen - nie die Schlüssel
+  (links vom Doppelpunkt) und nie die Platzhalter in geschweiften Klammern wie {anzahl}, {name}, {fotos}.
+- Fehlt ein Text oder eine Datei, zeigt das Programm den deutschen Text - es bricht nie ab.
+- Einträge mit "eins"/"mehr" sind Einzahl und Mehrzahl ("1 Foto" / "3 Fotos").
+- allgemein.json: "sprache" = Name der Sprache in dieser Sprache, "zahl_tausender"/"zahl_dezimal" = Zahlzeichen,
+  "album_zweig" = Zweig neuer Album-Tags ("Album" oder "Álbum", wie in Fotiqueta).
+- Schlüssel, die mit "_" beginnen, sind Anmerkungen und werden nicht angezeigt.
+- Speichern immer als UTF-8. Die Sprache wählen Sie unter "Technik & System"; sie gilt nach einem Neustart.
+
+ENGLISH
+- One folder per language (de, en, es ...), inside it exactly ONE file per program part, e.g. en\alben.json.
+- New language: copy the folder "de" (e.g. to "fr") and translate ONLY the texts - never the keys and never the
+  placeholders in braces such as {anzahl}, {name}, {fotos}.
+- A missing text or file falls back to German; the program never stops because of a text.
+- "eins"/"mehr" entries are singular and plural. Always save as UTF-8.
+- Choose the language under "Technology & system"; it takes effect after a restart.
+
+ESPAÑOL
+- Una carpeta por idioma (de, en, es ...), dentro exactamente UN archivo por parte del programa, p. ej. es\alben.json.
+- Nuevo idioma: copiar la carpeta "de" (p. ej. a "fr") y traducir SOLO los textos - nunca las claves ni los
+  marcadores entre llaves como {anzahl}, {name}, {fotos}.
+- Si falta un texto o un archivo, se muestra el texto alemán; el programa nunca se detiene por un texto.
+- Las entradas "eins"/"mehr" son singular y plural. Guardar siempre en UTF-8.
+- El idioma se elige en «Técnica y sistema»; tiene efecto tras reiniciar.

@@ -1,0 +1,62 @@
+{
+  "_info": "Textos comunes. sprache = nombre del idioma en sí mismo; zahl_tausender/zahl_dezimal = signos numéricos.",
+  "sprache": "Español",
+  "zahl_tausender": ".",
+  "zahl_dezimal": ",",
+  "datum_zeit": "{tag}/{monat}/{jahr} {stunde}:{minute}",
+  "album_zweig": "Álbum",
+  "titel": "Fotiqueta Albums",
+  "laeuft_schon": "Fotiqueta Albums ya está abierto.",
+  "name_unter": "Albums",
+  "abbrechen": "Cancelar",
+  "schliessen": "Cerrar",
+  "durchsuchen": "Examinar …",
+  "bereit": "Listo",
+  "fertig": "Terminado",
+  "gestoppt": "Detenido",
+  "stoppen": "■  Detener",
+  "wird_gestoppt": "Deteniendo …",
+  "von": "{text}: {i} de {n}",
+  "zu_lang": "No se ha pegado: el texto copiado es demasiado largo ({zeichen} caracteres, se permiten {grenze}).",
+  "woerter": {
+    "foto": {
+      "eins": "1 foto",
+      "mehr": "{anzahl} fotos"
+    },
+    "album": {
+      "eins": "1 álbum",
+      "mehr": "{anzahl} álbumes"
+    },
+    "album_tag": {
+      "eins": "1 etiqueta de álbum",
+      "mehr": "{anzahl} etiquetas de álbum"
+    },
+    "eintrag": {
+      "eins": "1 entrada",
+      "mehr": "{anzahl} entradas"
+    },
+    "ordner": {
+      "eins": "1 carpeta",
+      "mehr": "{anzahl} carpetas"
+    },
+    "lauf": {
+      "eins": "1 pasada",
+      "mehr": "{anzahl} pasadas"
+    },
+    "sicherung": {
+      "eins": "1 copia de seguridad",
+      "mehr": "{anzahl} copias de seguridad"
+    }
+  },
+  "groesse": {
+    "Bytes": "{zahl} bytes",
+    "KB": "{zahl} KB",
+    "MB": "{zahl} MB",
+    "GB": "{zahl} GB"
+  },
+  "dauer": {
+    "kurz": "< 1 min",
+    "min": "~ {m} min",
+    "h": "~ {h} h {m} min"
+  }
+}

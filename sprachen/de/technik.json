@@ -1,0 +1,48 @@
+{
+  "_info": "Meldungen der Nextcloud-Schnittstelle, von ExifTool, Ordner-Angaben und Verknüpfungen",
+  "nc": {
+    "adresse_fehlt": "Bitte die Server-Adresse eingeben.",
+    "adresse_ungueltig": "Die Server-Adresse ist ungültig.",
+    "nur_https": "Die Server-Adresse muss mit https:// beginnen. Ohne https wird nichts gesendet.",
+    "401": "Anmeldung abgelehnt. Bitte Benutzername und App-Passwort prüfen.",
+    "403": "Nextcloud erlaubt das nicht (403).",
+    "404": "Nicht gefunden (404).",
+    "423": "Die Datei ist in Nextcloud gerade gesperrt (423). Bitte später noch einmal.",
+    "429": "Zu viele Versuche (429). Bitte einige Minuten warten.",
+    "503": "Nextcloud ist gerade im Wartungsmodus oder überlastet (503). Bitte später noch einmal.",
+    "umleitung": "Der Server will auf eine andere Adresse umleiten ({status}). Das wird aus Sicherheit nicht befolgt. Bitte die Server-Adresse prüfen.",
+    "unerwartet": "Unerwartete Antwort von Nextcloud ({status}).",
+    "benutzer_fehlt": "Bitte den Benutzernamen eingeben.",
+    "pw_fehlt": "Bitte das App-Passwort eingeben.",
+    "zeit": "Der Server antwortet nicht (Zeitüberschreitung).",
+    "zertifikat": "Das Sicherheitszertifikat des Servers ist ungültig. Es wurde nichts gesendet.",
+    "nicht_gefunden": "Server nicht gefunden. Bitte Adresse und Internetverbindung prüfen.",
+    "keine_verbindung": "Keine Verbindung zum Server ({art}).",
+    "unterbrochen": "Die Verbindung wurde unterbrochen ({art}).",
+    "verbindungsfehler": "Unerwarteter Verbindungsfehler ({art}).",
+    "adresse_falsch": "Unerwartete Antwort von Nextcloud ({status}). Stimmt die Server-Adresse?",
+    "unlesbar": "Die Antwort von Nextcloud war nicht lesbar.",
+    "keine_nextcloud": "Unter dieser Adresse antwortet keine Nextcloud.",
+    "keine_kennung": "Nextcloud hat keine Benutzerkennung geliefert.",
+    "keine_fotos_app": "Die Alben-Schnittstelle fehlt. Ist die App „Fotos“ in Nextcloud eingeschaltet?",
+    "keine_id": "Nextcloud hat keine Datei-ID geliefert.",
+    "album_da": "Ein Album mit diesem Namen gibt es in Nextcloud schon.",
+    "anderer_ordner": "Der Bilderordner gehört zu {server}, nicht zur gewählten Verbindung. Bitte Ordner oder Verbindung wechseln."
+  },
+  "exiftool": {
+    "ordner": "Der Ordner lässt sich nicht lesen.",
+    "fehlt": "ExifTool wurde nicht gefunden.",
+    "start": "ExifTool lässt sich nicht starten ({art}).",
+    "zeit": "ExifTool hat nicht rechtzeitig geantwortet.",
+    "unvollstaendig": "Die Antwort von ExifTool war unvollständig.",
+    "lesen": "ExifTool konnte die Fotos nicht lesen: {zeile}",
+    "keine_ausgabe": "keine Ausgabe",
+    "schreiben": "ExifTool konnte nicht schreiben",
+    "schreiben_grund": "ExifTool konnte nicht schreiben: {zeile}"
+  },
+  "angaben": {
+    "unlesbar": "Die Ordner-Angaben in „{ordner}“ sind gerade nicht lesbar ({art}).",
+    "nicht_geaendert": "Die Ordner-Angaben in „{ordner}“ ließen sich nicht ändern ({art})."
+  },
+  "verknuepfung": "Album-Tags aus den Fotos und Alben in Nextcloud abgleichen"
+}

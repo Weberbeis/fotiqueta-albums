@@ -1,0 +1,52 @@
+{
+  "_info": "Seite „Alben“: auflisten und umbenennen",
+  "hilfe": "Die Liste zeigt die Alben aus den Album-Tags im gewählten Bilderordner und alle Alben in Ihrer Nextcloud. Umbenannt wird beides zugleich, damit die Namen zusammenpassen. Die Fotos bleiben in ihren Alben.",
+  "info": "Weiter mit „Alben einlesen“. Dabei wird nur gelesen.",
+  "titel": "Alben",
+  "unter": "Alle Alben ansehen und umbenennen.",
+  "karte": "Alben in Fotos und Nextcloud",
+  "einlesen": "Alben einlesen",
+  "umbenennen": "Umbenennen …",
+  "neuer_name": "Neuer Name:",
+  "spalten": {
+    "album": "Album",
+    "ober": "Oberalbum",
+    "fotos": "Fotos mit Album-Tag",
+    "wolke": "Fotos in Nextcloud"
+  },
+  "liest": "Alben werden eingelesen. Dabei wird nur gelesen.",
+  "gestoppt": "Einlesen gestoppt.",
+  "keine": "Keine Alben gefunden, weder in den Fotos noch in Nextcloud.",
+  "gelesen": "{alben}. Zum Umbenennen ein Album anklicken und unten den neuen Namen eingeben.",
+  "ungelesen": {
+    "eins": "1 Foto war nur online oder nicht lesbar, Album-Tag unbekannt.",
+    "mehr": "{anzahl} Fotos waren nur online oder nicht lesbar, Album-Tag unbekannt."
+  },
+  "frage": {
+    "nc_ja": "In Nextcloud: Das Album bekommt den neuen Namen, die Fotos bleiben darin.",
+    "nc_nein": "In Nextcloud: Dort gibt es dieses Album nicht, es ändert sich nichts.",
+    "pc_ja": "Am PC: Der Album-Tag wird in {fotos} geändert.",
+    "pc_nein": "Am PC: Im gewählten Ordner hat kein Foto diesen Album-Tag, es ändert sich nichts.",
+    "angaben": "Für Fotiqueta: Der Name wird auch in den Ordner-Angaben von {ordner} geändert.",
+    "andere": "In Nextcloud sind {gesamt} Fotos im Album, im Bilderordner haben nur {n} den Tag. Fotos in anderen Ordnern behalten den alten Namen.",
+    "sicherung": "Jedes Foto wird vorher gesichert. Rückgängig geht auf der Seite „Sicherungen“.",
+    "nur_ordner": "Geändert werden nur Fotos im gewählten Bilderordner. Fotiqueta sollte währenddessen nicht schreiben.",
+    "kopf": "„{alt}“ in „{neu}“ umbenennen?",
+    "ja": "Umbenennen"
+  },
+  "laeuft": "Wird umbenannt …",
+  "nicht_fertig": "Nicht fertig",
+  "nicht_geaendert": "Die Fotos wurden nicht geändert.",
+  "neu_einlesen": "Bitte die Alben neu einlesen.",
+  "in_nextcloud": "in Nextcloud",
+  "in_fotos": "in {fotos}",
+  "und": " und ",
+  "fertig": "„{alt}“ heißt jetzt „{neu}“: {wo} umbenannt.",
+  "angaben": "Ordner-Angaben von Fotiqueta angepasst: {anzahl}.",
+  "grund": "Grund beim ersten Foto: {grund}.",
+  "rest": {
+    "eins": "1 Foto trägt noch den alten Namen.",
+    "mehr": "{anzahl} Fotos tragen noch den alten Namen."
+  },
+  "fertigmachen": "Zum Fertigmachen: Alben neu einlesen und „{alt}“ noch einmal in „{neu}“ umbenennen."
+}

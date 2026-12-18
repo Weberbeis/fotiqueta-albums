@@ -1,0 +1,37 @@
+{
+  "_info": "Seite „Technik & System“",
+  "titel": "Technik & System",
+  "unter": "Einmal einrichten.",
+  "pfade": "Pfade",
+  "programm": "Programm",
+  "exiftool": "ExifTool:",
+  "sicherungsordner": "Sicherungsordner:",
+  "einstellungen": "Einstellungen:",
+  "standard": "Standard",
+  "oeffnen": "Öffnen",
+  "verknuepfungen": "Verknüpfungen:",
+  "sprache": "Sprache:",
+  "sprache_neustart": "gilt nach einem Neustart",
+  "sprache_gewechselt": "Gespeichert. Die neue Sprache gilt, sobald Sie das Programm neu starten.",
+  "desktop": {
+    "anlegen": "Desktop-Verknüpfung anlegen",
+    "entfernen": "Desktop-Verknüpfung entfernen",
+    "angelegt": "Desktop-Verknüpfung angelegt.",
+    "entfernt": "Desktop-Verknüpfung entfernt.",
+    "fehler": "Desktop-Verknüpfung: Das ließ Windows nicht zu."
+  },
+  "startmenue": {
+    "anlegen": "Startmenü-Eintrag anlegen",
+    "entfernen": "Startmenü-Eintrag entfernen",
+    "angelegt": "Startmenü-Eintrag angelegt.",
+    "entfernt": "Startmenü-Eintrag entfernt.",
+    "fehler": "Startmenü-Eintrag: Das ließ Windows nicht zu."
+  },
+  "version": "Version: {version}",
+  "nur_exe": "Verknüpfungen gibt es erst für die fertige EXE (EXE_erstellen.bat).",
+  "nicht_gefunden": "nicht gefunden",
+  "exiftool_waehlen": "exiftool.exe wählen",
+  "kein_exiftool": "Das ist kein lauffähiges ExifTool. Die Auswahl blieb, wie sie war.",
+  "exiftool_ok": "ExifTool übernommen.",
+  "sicherung_gewaehlt": "Sicherungsordner gewählt. Alte Sicherungen bleiben im bisherigen Ordner."
+}

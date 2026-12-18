@@ -1,0 +1,57 @@
+{
+  "_info": "Mensajes al comprobar, transferir, escribir y cambiar el nombre (uebertragung.py)",
+  "ordner_fehlt": "La carpeta no existe.",
+  "nicht_in_nextcloud": "Esta carpeta no está dentro de la carpeta de Nextcloud. Elija una carpeta dentro de ella, por favor.",
+  "melden": {
+    "anmeldung": "Comprobando el inicio de sesión …",
+    "suchen": "Buscando fotos …",
+    "lesen": "Leyendo etiquetas de álbum",
+    "ordner": "Comparando carpetas en Nextcloud",
+    "alben": "Comparando álbumes en Nextcloud",
+    "nachzaehlen": "Contando de nuevo {album}",
+    "alben_lesen": "Leyendo álbumes en Nextcloud",
+    "zuordnen": "Asignando fotos del PC",
+    "schreiben": "Escribiendo etiquetas de álbum",
+    "kontrolle": "Comprobando las fotos escritas …",
+    "umbenennen": "Cambiando el nombre del álbum en Nextcloud …"
+  },
+  "grund": {
+    "noch_nicht": "aún no está en Nextcloud",
+    "fremd": "pertenece a otro usuario",
+    "nicht_im_album": "Nextcloud indica éxito, pero la foto no está en el álbum",
+    "weg": "renombrada, movida o eliminada desde la comprobación",
+    "nicht_lesbar": "no legible",
+    "nicht_im_ordner": "no está en la carpeta elegida",
+    "video": "vídeo u otro tipo de archivo, no recibe etiqueta",
+    "online": "solo en línea, no en el PC",
+    "dateiart": "tipo de archivo no compatible o no legible",
+    "gesperrt": "archivo bloqueado o no accesible ({art})",
+    "gesichert": ", la copia existe",
+    "kontrolle": "Comprobación: las etiquetas no están en la foto como estaba previsto",
+    "keine_kontrolle": "escrito, pero la comprobación no fue posible ({grund})",
+    "online_ungelesen": "solo en línea, etiqueta de álbum no leída"
+  },
+  "name": {
+    "leer": "Escriba un nombre, por favor.",
+    "zeichen": "Los caracteres / \\ | › no son posibles en nombres de álbum.",
+    "zu_lang": "El nombre es demasiado largo ({zeichen} caracteres, se permiten {grenze}).",
+    "unklar": "Distintas etiquetas de álbum dan este nombre. Cámbieles el nombre en Fotiqueta, por favor.",
+    "unteralben": "Este álbum tiene subálbumes. Cámbiele el nombre en Fotiqueta, por favor.",
+    "gleich": "El álbum ya se llama así.",
+    "gross_klein": "No se puede cambiar solo entre mayúsculas y minúsculas.",
+    "gibt_es": "«{name}» ya existe. Elija otro nombre, por favor.",
+    "kommen_dazu": "«{name}» ya existe, las fotos se añaden allí."
+  },
+  "zurueck": {
+    "pw_fehlt": "Para esto se necesita Nextcloud, pero falta la contraseña de aplicación. Escríbala primero en «Conexiones».",
+    "andere": "El álbum pertenece a otro Nextcloud. Elija primero arriba la conexión correcta, por favor.",
+    "weg": "El álbum «{name}» ya no existe en Nextcloud.",
+    "wieder_da": "En Nextcloud vuelve a existir «{alt}», por eso el álbum sigue llamándose allí «{neu}».",
+    "nicht_zurueck": "No se ha devuelto el nombre del álbum «{name}»: {fehler}"
+  },
+  "nc": {
+    "weg": "El álbum ya no existe en Nextcloud. Vuelva a leer, por favor.",
+    "schon_da": "En Nextcloud ya existe un álbum con este nombre.",
+    "nicht_umbenannt": "Nextcloud no ha cambiado el nombre del álbum."
+  }
+}
