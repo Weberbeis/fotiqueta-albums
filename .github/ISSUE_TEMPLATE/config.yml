@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, tips and ideas
+    url: https://github.com/Weberbeis/fotiqueta-albums/discussions
+    about: Ask questions and share tips with other users (English, German or Spanish).
+  - name: Report a security vulnerability
+    url: https://github.com/Weberbeis/fotiqueta-albums/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
