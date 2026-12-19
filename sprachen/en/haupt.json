@@ -8,6 +8,7 @@
   "seiten": {
     "hin": "Photos → {dienst}",
     "zurueck": "{dienst} → Photos",
+    "google": "Google → Photos",
     "alben": "Albums",
     "sicherungen": "Backups",
     "verbindungen": "Connections",

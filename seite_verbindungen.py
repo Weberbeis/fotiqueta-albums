@@ -214,9 +214,14 @@ class VerbindungenSeite(tk.Frame):
                 return self.zeigen()
             self._laden(wahl[0])
 
-    def neu(self):
+    def neu(self, art=None, danach=None):
+        """Neue Verbindung. art = gleich diesen Dienst vorwählen; danach = Menüeintrag, der nach dem Speichern mit der neuen
+        Verbindung gezeigt wird (z. B. „google“, wenn man über „Google → Fotos“ kam)."""
         self._laden(None)
-        self.felder[0].focus_set()
+        if art:
+            self.art.set(art)
+        self._danach = danach
+        self.felder[1 if art in vb.OHNE_PASSWORT else 0].focus_set()
 
     def verwenden(self):
         self.app.verbindung_waehlen(self.kennung)
@@ -254,6 +259,10 @@ class VerbindungenSeite(tk.Frame):
                 self.app.verbunden(None, True)
             return self.meldung.setzen("fehler", fehler + " " + T("nichts_gespeichert"))
         v, ok = self.app.verbindungen.aufnehmen(self.kennung, *werte, art=art)
+        danach, self._danach = getattr(self, "_danach", None), None
+        if danach and ok:                            # über „Google → Fotos“ gekommen: gleich damit weiter
+            self.app.verbindung_waehlen(v["id"])
+            return self.app.zeige(danach)
         if v["id"] == self.app.verbindungen.aktiv_id:
             self.app.verbindung_geaendert(erg[1])
         self._laden(v["id"], meldung=False)

@@ -119,8 +119,10 @@ class Fenster(tu.MehrereVerbindungen):
         self.app.verbindungen.aktiv["ordner"] = self.bilder
         self.app.verbindung_geaendert()
         self.root.update()
-        self.assertEqual(self.app.menue.teile["zurueck"][2].cget("text"), "Google → Fotos")      # kurz fürs schmale Menü
-        self.assertEqual(self.app.menue.teile["hin"][2].cget("text"), "Fotos → Google")
+        # Google hat einen festen Eintrag; die beiden anderen bleiben bei Nextcloud
+        self.assertEqual(self.app.menue.teile["google"][2].cget("text"), "Google → Fotos")
+        self.assertEqual(self.app.menue.teile["zurueck"][2].cget("text"), "Nextcloud → Fotos")
+        self.assertEqual(self.app.menue.teile["hin"][2].cget("text"), "Fotos → Nextcloud")
         self.assertTrue(self.warte(lambda: "Takeout" in self.app.nc_schild.cget("text")))
 
         hin = self.app.seiten["hin"]
@@ -148,6 +150,42 @@ class Fenster(tu.MehrereVerbindungen):
         self.root.update()
         self.assertEqual(self.app.menue.teile["hin"][2].cget("text"), "Fotos → Nextcloud")
         self.assertNotIn("Google", hin.meldung_text)
+
+    def test_menue_google_ohne_verbindung(self):
+        """„Google → Fotos“ ohne Google-Verbindung: Einrichtung mit vorgewähltem Dienst, danach gleich die Google-Seite."""
+        nc_, _ = self.app.verbindungen.aufnehmen(None, "NC", "https://127.0.0.1:1", "e", "p", False)
+        self.app.verbindung_waehlen(nc_["id"])
+        self.app.zeige("google")
+        s = self.app.seiten["verbindungen"]
+        self.assertEqual((self.app.seite, s.art.get(), s.kennung), ("verbindungen", "takeout", None))
+        self.assertEqual(self.app.menue.aktiv, "verbindungen")
+        s.server.set(self.export)
+        s.speichern()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft and self.app.seite == "zurueck"))
+        self.assertEqual((self.app.art(), self.app.menue.aktiv), ("takeout", "google"))
+
+    def test_menue_wechselt_die_verbindung(self):
+        nc_, _ = self.app.verbindungen.aufnehmen(None, "NC", "https://127.0.0.1:1", "e", "p", False)
+        g, _ = self.app.verbindungen.aufnehmen(None, "Google", self.export, "", "", False, art="takeout")
+        self.app.verbindung_waehlen(nc_["id"])
+        self.app.zeige("zurueck")
+        self.assertEqual(self.app.menue.aktiv, "zurueck")
+        self.app.zeige("google")                                                   # -> Google-Verbindung
+        self.assertEqual((self.app.verbindungen.aktiv_id, self.app.seite, self.app.menue.aktiv), (g["id"], "zurueck", "google"))
+        self.app.zeige("hin")                                                      # -> zurück zur letzten Nextcloud
+        self.assertEqual((self.app.verbindungen.aktiv_id, self.app.seite, self.app.menue.aktiv), (nc_["id"], "hin", "hin"))
+        # oben in der Liste Google gewählt, während „Fotos → Nextcloud“ offen ist: die Google-Seite kommt
+        self.app.auswahl.set("Google")
+        self.app._aus_liste()
+        self.assertEqual((self.app.seite, self.app.menue.aktiv), ("zurueck", "google"))
+        # Zahl der neuen Fotos am Eintrag „Google → Fotos“, nicht an „Nextcloud → Fotos“
+        self.app.verbindungen.aktiv["ordner"] = self.bilder
+        self.app._ordner_laden()
+        z = self.app.seiten["zurueck"]
+        z.pruefen()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft and z.stand))
+        self.assertEqual(self.app.menue.schilder["google"].cget("text"), "1")
+        self.assertFalse(self.app.menue.schilder["zurueck"].winfo_ismapped())
 
     def test_kein_platzhalter_bleibt_stehen(self):
         """Jeder Text mit {dienst} bekommt den Namen, bei Nextcloud wie bei Google - auf allen Seiten und in den Spalten."""

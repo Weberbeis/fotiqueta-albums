@@ -30,7 +30,9 @@ from verbindungen import Verbindungen
 NAME = "Fotiqueta"                                     # wie im Kopf von Fotiqueta (Wunsch des Nutzers, 17.12.2026)
 T = sprache.bereich("haupt")
 EXE = os.path.abspath(sys.executable) if getattr(sys, "frozen", False) else None
-SEITEN = (("hin", "hoch", "abgleich"), ("zurueck", "runter", "abgleich"), ("alben", "album", "werkzeuge"),
+# „google“ ist keine eigene Seite: Es zeigt die Seite „zurueck“ mit einer Google-Verbindung (Takeout, nur lesen)
+SEITEN = (("hin", "hoch", "abgleich"), ("zurueck", "runter", "abgleich"), ("google", "runter", "abgleich"),
+          ("alben", "album", "werkzeuge"),
           ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "wolke", "system"), ("system", "zahnrad", "system"))
 
 
@@ -60,7 +62,10 @@ class App:
         self._kopf()
         mitte = tk.Frame(root, bg=S.BG)
         mitte.pack(fill="both", expand=True)
-        self.menue = S.Menue(mitte, [(k, s, T("seiten", k, dienst=self.dienst(kurz=True)), g) for k, s, g in SEITEN], self.zeige)
+        self._zuletzt = {}                           # je Art die zuletzt gewählte Verbindung (für den Wechsel übers Menü)
+        if self.verbindungen.aktiv:
+            self._zuletzt[self.verbindungen.aktiv["art"]] = self.verbindungen.aktiv_id
+        self.menue = S.Menue(mitte, [(k, s, self._menuetitel(k), g) for k, s, g in SEITEN], self.zeige)
         self.menue.pack(side="left", fill="y")
         self.flaeche = tk.Frame(mitte, bg=S.BG)
         self.flaeche.pack(side="left", fill="both", expand=True)
@@ -72,7 +77,7 @@ class App:
         self.exiftool_pruefen()
         self.verbunden(None)
         self.auffrischen()
-        start = "zurueck" if self.nur_lesen() else "hin"
+        start = "google" if self.nur_lesen() else "hin"
         self.zeige(start if self.verbindungen.bereit(self.verbindungen.aktiv_id) else "verbindungen")
         self.verbindung_proben()
         self.seiten["sicherungen"].einlesen()        # Zahl im Menü
@@ -142,14 +147,50 @@ class App:
 
     # ---- Seiten und Anzeige ------------------------------------------------------------------------------------------
     def zeige(self, schluessel):
+        """Seite zeigen. „google“ = „zurueck“ mit einer Google-Verbindung; die Einträge „Fotos → Nextcloud“ und
+        „Nextcloud → Fotos“ wechseln umgekehrt zurück zu einer Verbindung, die Alben ändern kann."""
+        if schluessel == "google" or schluessel in ("hin", "zurueck") and self.nur_lesen():
+            art = "takeout" if schluessel == "google" else "nextcloud"
+            if not self.laeuft and self.art() != art:
+                kennung = self._verbindung_der_art(art)
+                if kennung is None:                  # noch keine: gleich passend einrichten
+                    self._seite_zeigen("verbindungen")
+                    return self.seiten["verbindungen"].neu(art=art, danach=schluessel)
+                self.verbindung_waehlen(kennung)
+            schluessel = "zurueck" if schluessel == "google" else schluessel
+        self._seite_zeigen(schluessel)
+
+    def _seite_zeigen(self, schluessel):
         if self.seite:
             self.seiten[self.seite].pack_forget()
         self.seite = schluessel
         s = self.seiten[schluessel]
         s.pack(fill="both", expand=True)
-        self.menue.waehlen(schluessel)
+        self.menue.waehlen(self._menuepunkt(schluessel))
         if hasattr(s, "sichtbar") and self.arbeitet is not s:
             s.sichtbar()
+
+    def _menuepunkt(self, seite):
+        """Seite -> Eintrag im Menü: „zurueck“ mit Google ist „google“"""
+        return "google" if seite == "zurueck" and self.nur_lesen() else seite
+
+    def _verbindung_der_art(self, art):
+        """Zuletzt gewählte Verbindung dieser Art, sonst die erste; None = keine"""
+        v = self.verbindungen
+        letzte = v.nach_id(self._zuletzt.get(art))
+        if letzte and letzte["art"] == art:
+            return letzte["id"]
+        return next((x["id"] for x in v.liste if x["art"] == art), None)
+
+    def _menuetitel(self, k):
+        """„Fotos → Nextcloud“ / „Nextcloud → Fotos“ nennen den Dienst, der Alben ändern kann - auch während Google gewählt
+        ist; „Google → Fotos“ steht immer gleich da."""
+        if k == "google":
+            return T("seiten", "google")
+        if k not in ("hin", "zurueck"):
+            return T("seiten", k)
+        art = "nextcloud" if self.nur_lesen() else self.art()       # bisher der einzige Dienst, der Alben ändern kann
+        return T("seiten", k, dienst=T("dienste_kurz", art))
 
     def auffrischen(self):
         """Nach jeder Änderung: Kopf, alle Seiten und die Schilder im Menü."""
@@ -159,19 +200,25 @@ class App:
         self.auswahl.configure(state="readonly" if v.liste and not self.laeuft else "disabled")
         S.an(self.k_ordner, not self.laeuft)
         for k in ("hin", "zurueck"):
-            self.menue.titel(k, T("seiten", k, dienst=self.dienst(kurz=True)))
+            self.menue.titel(k, self._menuetitel(k))
+        if self.seite:
+            if self.seite == "hin" and self.nur_lesen() and not self.laeuft:     # oben Google gewählt
+                self._seite_zeigen("zurueck")
+            self.menue.waehlen(self._menuepunkt(self.seite))
         for s in self.seiten.values():
             s.auffrischen()
         self._schilder()
 
     def _schilder(self):
-        for k in ("hin", "zurueck"):
-            self.menue.schild(k, *self.seiten[k].schild())
+        self.menue.schild("hin", *self.seiten["hin"].schild())
+        zurueck = self.seiten["zurueck"].schild()
+        self.menue.schild("google" if self.nur_lesen() else "zurueck", *zurueck)
+        self.menue.schild("zurueck" if self.nur_lesen() else "google")
         v = self.verbindungen
         fehlt = not v.bereit(v.aktiv_id)
         self.menue.schild("verbindungen", *(("!", "hinweis") if fehlt else (None, None)))
         if self.arbeitet:
-            self.menue.schild(self.arbeitet.schluessel, "…", "arbeit")
+            self.menue.schild(self._menuepunkt(self.arbeitet.schluessel), "…", "arbeit")
         elif not self.laeuft:
             self.menue.schild("alben")
             self.menue.schild("sicherungen", *self.seiten["sicherungen"].schild())
@@ -244,6 +291,9 @@ class App:
             self.verbindung_waehlen(v["id"])
 
     def verbindung_waehlen(self, kennung):
+        v = self.verbindungen.nach_id(kennung)
+        if v:
+            self._zuletzt[v["art"]] = kennung
         self.verbindungen.aktiv_id = kennung
         self.verbindungen.speichern()
         self.verbindung_geaendert()
