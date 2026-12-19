@@ -1,5 +1,6 @@
 """Tests für den Google-Takeout-Leser (takeout.py) mit nachgebauten Exporten. Der Aufbau folgt dem, was über echte Exporte
 bekannt ist; sobald ein echter Export vorliegt, gehört ein Ausschnitt davon (ohne Bilder) als weiterer Test hierher."""
+import base64
 import json
 import os
 import shutil
@@ -428,6 +429,65 @@ class EchterExport(unittest.TestCase):
         erg = t.finden(list(erg_soll))
         for p, album in erg_soll.items():
             self.assertIn(erg[p].id, t.album_inhalt(album), os.path.basename(p))
+
+
+# kleinstes JPG (1 x 1 Pixel), in das ExifTool die Aufnahmezeit schreibt
+JPG = base64.b64decode(
+    "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxl"
+    "Z2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAABAAEDASIAAhEB"
+    "AxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS"
+    "0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKz"
+    "tLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgEC"
+    "BAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpj"
+    "ZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6"
+    "/9oADAMBAAIRAxEAPwCSiiivGPWP/9k=")
+
+
+class Aufnahmezeit(unittest.TestCase):
+    """Die echte Aufnahmezeit aus EXIF (ExifTool), nicht ersetzt wie in den Tests oben."""
+
+    def setUp(self):
+        import subprocess
+        import album_tags as at
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.exiftool = at.EXIFTOOL or [at.exiftool_finden()]
+        self.subprocess = subprocess
+
+    def jpg(self, name, zeit=None):
+        p = os.path.join(self.tmp, "PC", name)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "wb") as f:
+            f.write(JPG)
+        if zeit:
+            self.subprocess.run([*self.exiftool, "-overwrite_original", f"-EXIF:DateTimeOriginal={zeit}", p], check=True,
+                                capture_output=True)
+        return p
+
+    def test_lesen(self):
+        mit = self.jpg("IMG_20190602_194218.jpg", "2019:06:02 19:42:18")
+        umlaut = self.jpg("Müller & Söhne – Grüße.jpg", "2018:03:23 08:24:23")       # Windows: Pfad nicht als ANSI
+        ohne = self.jpg("ohne Zeit.jpg")
+        fehlt = os.path.join(self.tmp, "PC", "gibt es nicht.jpg")
+        zeiten = to.aufnahmezeiten_exiftool([mit, umlaut, ohne, fehlt])
+        self.assertEqual(zeiten, {mit: "2019:06:02 19:42:18", umlaut: "2018:03:23 08:24:23"})
+
+    def test_finden_ueber_aufnahmezeit(self):
+        """Foto am PC neu gespeichert (andere Bytes, andere Größe), Google kennt es mit derselben Aufnahmezeit in UTC."""
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        e.foto("Fotos von 2019", "IMG_20190602_194218.jpg", b"Google-Kopie", ts=1559497338)   # 17:42:18 UTC
+        e.foto("Aichbergmesse 2019", "IMG_20190602_194218.jpg", b"Google-Kopie", ts=1559497338)
+        e.foto("Aichbergmesse 2019", "IMG_20190602_190134.jpg", b"andere", ts=1559494894)
+        e.album("Aichbergmesse 2019", "Aichbergmesse 2019", datei="Metadaten.json")
+        sommer = self.jpg("IMG_20190602_194218.jpg", "2019:06:02 19:42:18")              # Wien, Sommerzeit: +2 h
+        falsch = self.jpg("IMG_20190602_190134.jpg", "2019:06:02 19:05:00")              # gleicher Name, andere Zeit
+        t = to.Takeout(q, speicher=os.path.join(self.tmp, "g.json"))                    # echte ExifTool-Abfrage
+        self.addCleanup(t.schliessen)
+        t.anmelden()
+        erg = t.finden([sommer, falsch])
+        self.assertIn(erg[sommer].id, t.album_inhalt("Aichbergmesse 2019"))
+        self.assertEqual(erg[falsch], db.NOCH_NICHT)
 
 
 class Ablauf(unittest.TestCase):
