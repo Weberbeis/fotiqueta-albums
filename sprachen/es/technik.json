@@ -44,5 +44,12 @@
     "unlesbar": "Los datos de carpeta de «{ordner}» no se pueden leer ahora ({art}).",
     "nicht_geaendert": "No se pudieron cambiar los datos de carpeta de «{ordner}» ({art})."
   },
-  "verknuepfung": "Sincronizar las etiquetas de álbum de las fotos con los álbumes de Nextcloud"
+  "verknuepfung": "Sincronizar las etiquetas de álbum de las fotos con los álbumes de Nextcloud",
+  "takeout": {
+    "_info": "Google Fotos mediante una exportación de Takeout (solo lectura)",
+    "quelle_fehlt": "La exportación de Takeout no existe: {pfad}",
+    "kein_export": "Aquí no se encontró ninguna exportación de Google Fotos. Elija la carpeta de Takeout descomprimida o la carpeta con los archivos ZIP.",
+    "album_fehlt": "El álbum «{name}» no está en la exportación.",
+    "zip_unlesbar": "No se puede leer el archivo ZIP: {name}"
+  }
 }

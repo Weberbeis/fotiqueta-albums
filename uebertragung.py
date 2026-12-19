@@ -8,6 +8,8 @@ import unicodedata
 import aktualisierung
 import album_schreiben as asch
 import album_tags as at
+import dienst_basis as db
+import dienste
 import nc_schnittstelle as nc
 import ordner_angaben as oa
 import sicherung as si
@@ -37,7 +39,7 @@ def _geduldig(aufruf, stopp):
     for pause in (*WARTEN, None):
         try:
             return aufruf()
-        except nc.NcFehler as e:
+        except db.DienstFehler as e:
             if e.status not in NOCHMAL or pause is None:
                 raise
         ende = time.monotonic() + pause
@@ -56,84 +58,69 @@ def _albuminhalt(wolke, name, stopp):
     """{ID: Dateiname}, oder None, wenn das Album seit dem Auflisten gelöscht wurde"""
     try:
         return _geduldig(lambda: wolke.album_inhalt(name), stopp)
-    except nc.NcFehler as e:
+    except db.DienstFehler as e:
         if e.status == 404:
             return None
         raise
 
 
-def _dort_finden(foto_name, dort, klein):
-    """Name des Fotos in Nextcloud: zuerst ganz genau, sonst ohne Groß/klein. None = nicht da"""
-    name = unicodedata.normalize("NFC", foto_name)
-    return name if name in dort else klein.get(name.lower())
-
-
-def verbinden(server, benutzer, passwort):
-    """Nur anmelden und die Alben-Schnittstelle ansprechen. -> (Verbindung, Nextcloud-Version, Namen der vorhandenen Alben)"""
-    wolke = nc.Nextcloud(server, benutzer, passwort)
+def verbinden(server, benutzer, passwort, art="nextcloud", angaben=()):
+    """Nur anmelden und die Alben ansprechen. -> (Verbindung, Version des Dienstes, Namen der vorhandenen Alben)"""
+    wolke = dienste.verbinden(art, server, benutzer, passwort, angaben)
     _uid, version = wolke.anmelden()
     return wolke, version, wolke.alben()
 
 
 VERSION = "Nextcloud-Alben " + aktualisierung.VERSION
+# Name des Laufs in den Sicherungen (seite_sicherungen übersetzt „Nextcloud → Fotos“)
+VORGANG_ZURUECK = {"nextcloud": "Nextcloud → Fotos", "takeout": "Google Fotos → Fotos"}
 
 
-def _gleich_gross(foto, dort):
-    """Gleich groß wie die Datei in Nextcloud? Sonst ist sie entweder noch nicht (in diesem Stand) hochgeladen, oder der
-    Ordner am PC entspricht einem anderen Ordner in Nextcloud (Client ohne lesbare Einstellungen, siehe pfad_in_nextcloud) -
-    dann lieber „noch nicht in Nextcloud“ als eine gleichnamige fremde Datei verknüpfen."""
-    if dort.get("groesse") is None:
-        return True
-    try:
-        return os.path.getsize(si.lang_pfad(foto)) == dort["groesse"]
-    except OSError:
-        return False
-
-
-def _ordner_pruefen(ordner, konten, server, benutzer):
-    """-> (voller Pfad, passendes Konto des Clients)"""
+def _ordner_pruefen(ordner, konten, server, benutzer, art="nextcloud"):
+    """-> (voller Pfad, Angaben für dienste.verbinden, z. B. das passende Konto des Nextcloud-Clients)"""
     ordner = os.path.abspath(ordner)
     if not os.path.isdir(ordner):
         raise at.TagFehler(T("ordner_fehlt"))
-    konten = nc.konten_fuer(konten, server, benutzer, ordner)
-    if nc.pfad_in_nextcloud(os.path.join(ordner, "x"), konten) is None:
+    angaben = dienste.ordner_pruefen(art, ordner, konten, server, benutzer)
+    if angaben is None:
         raise at.TagFehler(T("nicht_in_nextcloud"))
-    return ordner, konten
+    return ordner, angaben
+
+
+def _weiter(text, melden, stopp):
+    """Für finden(): vor jedem Schritt melden und auf „Stoppen“ achten."""
+    def weiter(i, n):
+        if stopp():
+            raise at.Gestoppt
+        melden(text, i, n)
+    return weiter
 
 
 def pruefen(server, benutzer, passwort, ordner, konten, melden=lambda text, i=0, n=0: None, stopp=lambda: False,
-            verbunden=lambda version: None):
+            verbunden=lambda version: None, art="nextcloud"):
     """Nur lesen. -> dict: wolke, version, Zähler und „alben“, je Album: name, schluessel, fotos, ids, gibt_es, gesamt (Fotos
     im Album in Nextcloud), da, neu [(Foto, Teile, ID)], fehlt [(Foto, Grund)]"""
-    ordner, konten = _ordner_pruefen(ordner, konten, server, benutzer)
+    ordner, angaben = _ordner_pruefen(ordner, konten, server, benutzer, art)
     melden(T("melden", "anmeldung"))
-    wolke, version, vorhandene = verbinden(server, benutzer, passwort)
+    wolke, version, vorhandene = verbinden(server, benutzer, passwort, art, angaben)
+    if "nur_lesen" in wolke.faehigkeiten:
+        raise db.NurLesen("Fotos -> Dienst geht nur bei Diensten, die Alben ändern können")
     verbunden(version)
     melden(T("melden", "suchen"))
     fotos, online = at.fotos_suchen(ordner, stopp)
     je_foto, unlesbar = at.alben_lesen(fotos, lambda i, n: melden(T("melden", "lesen"), i, n), stopp)
     alben = at.nach_alben(je_foto)
 
-    je_ordner = {}
-    for a in alben:
-        for f in a["fotos"]:
-            je_ordner.setdefault(os.path.dirname(f), set()).add(f)
-    gefunden = {}                                    # Foto -> (Teile, ID) oder (None, Grund)
-    for i, (o, liste) in enumerate(sorted(je_ordner.items()), 1):
-        if stopp():
-            raise at.Gestoppt
-        melden(T("melden", "ordner"), i, len(je_ordner))
-        teile = nc.pfad_in_nextcloud(os.path.join(o, "x"), konten)[:-1]
-        dort = _geduldig(lambda: wolke.ordner(teile), stopp) or {}
-        klein = {n.lower(): n for n in dort}
-        for f in liste:
-            name = _dort_finden(os.path.basename(f), dort, klein)
-            if name is None or not _gleich_gross(f, dort[name]):
-                gefunden[f] = (None, T("grund", "noch_nicht"))
-            elif not dort[name]["eigene"]:
-                gefunden[f] = (None, T("grund", "fremd"))
-            else:
-                gefunden[f] = (teile + [name], dort[name]["id"])
+    gesucht = sorted({f for a in alben for f in a["fotos"]})
+    gefunden = {}                                    # Foto -> (Ziel für ins_album, ID) oder (None, Grund)
+    for f, x in wolke.finden(gesucht, weiter=_weiter(T("melden", "ordner"), melden, stopp),
+                             aufrufen=lambda aufruf: _geduldig(aufruf, stopp)).items():
+        if not isinstance(x, db.Fundstelle):
+            gefunden[f] = (None, T("grund", x))
+        elif not x.eigene:
+            gefunden[f] = (None, T("grund", "fremd"))
+        else:
+            gefunden[f] = (x.ziel, x.id)
 
     exakt = set(vorhandene)
     klein = {_klein(n): n for n in vorhandene}
@@ -192,7 +179,7 @@ def uebertragen(stand, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
             except at.Gestoppt:
                 gestoppt = True
                 break
-            except nc.NcFehler as e:
+            except db.DienstFehler as e:
                 if e.status in (None, 401, 429, 502, 503, 504):
                     raise
                 versucht.append((foto, nr, T("grund", "weg") if e.status == 404 else str(e)))
@@ -201,7 +188,7 @@ def uebertragen(stand, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
         melden(T("melden", "nachzaehlen", album=a["name"]), i, n)
         try:                                         # nicht den Antworten glauben, sondern nachsehen
             drin = _geduldig(lambda: wolke.album_ids(a["name"]), lambda: False)
-        except nc.NcFehler as e:
+        except db.DienstFehler as e:
             if e.status != 404:
                 raise
             drin, a["gibt_es"] = set(), False         # Album wurde inzwischen gelöscht
@@ -216,12 +203,12 @@ def uebertragen(stand, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
 
 # ---- Nextcloud -> Fotos ------------------------------------------------------------------------------------------------
 def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda text, i=0, n=0: None, stopp=lambda: False,
-                    verbunden=lambda version: None):
+                    verbunden=lambda version: None, art="nextcloud"):
     """Nur lesen: Welche Fotos liegen in Nextcloud in einem Album, haben am PC aber noch keinen Album-Tag dafür?
     -> wie pruefen(); „neu“ sind die Fotos, in die der Tag käme. Es ist noch kein Album ausgewählt."""
-    ordner, konten = _ordner_pruefen(ordner, konten, server, benutzer)
+    ordner, angaben = _ordner_pruefen(ordner, konten, server, benutzer, art)
     melden(T("melden", "anmeldung"))
-    wolke, version, namen = verbinden(server, benutzer, passwort)
+    wolke, version, namen = verbinden(server, benutzer, passwort, art, angaben)
     verbunden(version)
     inhalt = {}
     for i, name in enumerate(sorted(namen, key=str.lower), 1):
@@ -234,28 +221,14 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
     melden(T("melden", "suchen"))
     da, online = at.fotos_suchen(ordner, stopp)
     online = set(online)
-
-    def name_von(f):
-        n = os.path.basename(f)
-        return n[:-10] if f in online and n.lower().endswith(".nextcloud") else n
     gesucht = {i for alb in inhalt.values() for i in alb}
     namen = {_klein(n) for alb in inhalt.values() for n in alb.values()}
-    je_ordner = {}
-    for f in [*da, *sorted(online)]:
-        if _klein(name_von(f)) in namen:
-            je_ordner.setdefault(os.path.dirname(f), []).append(f)
     je_id = {}                                       # Datei-ID -> Foto am PC (gleicher Name allein genügt nicht)
-    for i, (o, fotos) in enumerate(sorted(je_ordner.items()), 1):
-        if stopp():
-            raise at.Gestoppt
-        melden(T("melden", "zuordnen"), i, len(je_ordner))
-        teile = nc.pfad_in_nextcloud(os.path.join(o, "x"), konten)[:-1]
-        dort = _geduldig(lambda: wolke.ordner(teile), stopp) or {}
-        klein = {n.lower(): n for n in dort}
-        for f in fotos:
-            n = _dort_finden(name_von(f), dort, klein)
-            if n and dort[n]["id"] in gesucht and (f in online or _gleich_gross(f, dort[n])):
-                je_id[dort[n]["id"]] = f
+    for f, x in wolke.finden([*da, *sorted(online)], online=online, auswahl=lambda n: _klein(n) in namen,
+                             weiter=_weiter(T("melden", "zuordnen"), melden, stopp),
+                             aufrufen=lambda aufruf: _geduldig(aufruf, stopp)).items():
+        if isinstance(x, db.Fundstelle) and x.id in gesucht:
+            je_id[x.id] = f
     lesbar = [f for f in dict.fromkeys(je_id.values()) if f not in online and f.lower().endswith(asch.ENDUNGEN)]
     tags, unlesbar = at.alben_lesen(lesbar, lambda i, n: melden(T("melden", "lesen"), i, n), stopp)
     unlesbar = set(unlesbar)
@@ -364,7 +337,8 @@ def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: Non
         for f, _t, _i in a["neu"]:
             je_foto.setdefault(f, []).append(a["schluessel"])
     stand["sicherung"], erledigt, fehler, gestoppt, abbruch = _tags_schreiben(
-        [(f, k, (), len(k)) for f, k in je_foto.items()], sicherung_ordner, stand["ordner"], "Nextcloud → Fotos", melden, stopp)
+        [(f, k, (), len(k)) for f, k in je_foto.items()], sicherung_ordner, stand["ordner"],
+        VORGANG_ZURUECK.get(getattr(stand.get("wolke"), "art", "nextcloud"), "Nextcloud → Fotos"), melden, stopp)
     for a in arbeit:
         fertig = [x for x in a["neu"] if x[0] in erledigt]
         a["fehler"] = [(x[0], fehler[x[0]]) for x in a["neu"] if x[0] in fehler]
@@ -477,7 +451,7 @@ def _leeren_lauf_weg(lauf):
 
 def _konto(wolke):
     """Erkennt dieselbe Nextcloud wieder, ohne Adresse und Benutzer in die Sicherung zu schreiben"""
-    return hashlib.sha256(f"{wolke.basis}\n{wolke.uid}".encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256(wolke.konto().encode("utf-8")).hexdigest()[:16]
 
 
 def umbenannte_alben(laeufe):
@@ -516,7 +490,7 @@ def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, 
                 else:
                     _in_nextcloud_umbenennen(wolke, {"name": neu, "gesamt": 0}, alt, melden)
                     bericht["alben"].append((neu, alt))
-            except nc.NcFehler as e:
+            except db.DienstFehler as e:
                 return T("zurueck", "nicht_zurueck", name=neu, fehler=e)
         return ""
     return (*si.mehrere_zuruecknehmen(basis, kennungen, melden, danach), hinweise)
@@ -535,7 +509,7 @@ def _in_nextcloud_umbenennen(wolke, album, name, melden):
     abgebrochen = None
     try:
         wolke.album_umbenennen(album["name"], name)
-    except nc.NcFehler as e:
+    except db.DienstFehler as e:
         if e.status not in NOCHMAL:
             raise
         abgebrochen = e                              # vielleicht ging nur die Antwort verloren: nachsehen

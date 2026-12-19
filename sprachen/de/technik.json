@@ -44,5 +44,12 @@
     "unlesbar": "Die Ordner-Angaben in „{ordner}“ sind gerade nicht lesbar ({art}).",
     "nicht_geaendert": "Die Ordner-Angaben in „{ordner}“ ließen sich nicht ändern ({art})."
   },
-  "verknuepfung": "Album-Tags aus den Fotos und Alben in Nextcloud abgleichen"
+  "verknuepfung": "Album-Tags aus den Fotos und Alben in Nextcloud abgleichen",
+  "takeout": {
+    "_info": "Google Fotos über einen Takeout-Export (nur lesen)",
+    "quelle_fehlt": "Den Takeout-Export gibt es nicht: {pfad}",
+    "kein_export": "Hier wurde kein Google-Fotos-Export gefunden. Wählen Sie den entpackten Takeout-Ordner oder den Ordner mit den ZIP-Dateien.",
+    "album_fehlt": "Das Album „{name}“ ist nicht im Export.",
+    "zip_unlesbar": "ZIP-Datei nicht lesbar: {name}"
+  }
 }

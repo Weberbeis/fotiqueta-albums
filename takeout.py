@@ -1,0 +1,461 @@
+"""Google Fotos über einen Takeout-Export: Alben nur LESEN, ohne Verbindung und ohne Anmeldung.
+
+Google bietet keine Schnittstelle mehr, über die ein Programm die Alben eines Kontos lesen kann (seit 31.03.2025 liefert die
+Library API nur noch Inhalte der eigenen App). Ein Takeout-Export enthält die Alben aber als Ordner:
+
+    Takeout/Google Fotos/Photos from 2019/IMG_1234.jpg                                   Jahresordner (kein Album)
+    Takeout/Google Fotos/Photos from 2019/IMG_1234.jpg.supplemental-metadata.json        Angaben zum Foto
+    Takeout/Google Fotos/Wien 2019/IMG_1234.jpg                                          dasselbe Foto im Album (Kopie)
+    Takeout/Google Fotos/Wien 2019/metadata.json                                         Angaben zum Album (Titel)
+
+Was dieser Leser abfängt:
+- Fotos in Alben liegen als volle Kopie auch im Jahresordner, bei mehreren Alben mehrfach -> Kopien zählen als ein Foto
+  (ID aus Name, Größe und Aufnahmezeit). Manche Fotos liegen NUR im Albumordner.
+- Angaben je Foto: neu „<Name>.supplemental-metadata.json“ (lange Namen gekürzt, z. B. „.supplemental-meta.json“), früher
+  „<Name>.json“; Doppelte als „<Name>(1).jpg“ mit „<Name>.jpg.supplemental-metadata(1).json“ bzw. „<Name>.jpg(1).json“.
+- Lange Dateinamen sind gekürzt, der volle Name steht im Feld „title“.
+- Bearbeitete Fotos kommen zusätzlich als „<Name>-edited.jpg“ (je nach Sprache „-bearbeitet“, „-editado“, auch gekürzt)
+  und zählen als dasselbe Foto wie das Original.
+- Große Exporte kommen in mehreren ZIP-Dateien. Gelesen wird ein Ordner, der entpackte Exporte und/oder ZIP-Dateien
+  enthält, oder eine einzelne ZIP-Datei. ZIP-Dateien werden nicht entpackt.
+
+Der genaue Aufbau ist von Google nicht beschrieben und ändert sich gelegentlich: Die Namen unten (Jahresordner, Sonder-
+ordner, Album-Angaben) sind deshalb an einer Stelle gesammelt. Nur Python-Standardbibliothek (und ExifTool für die
+Aufnahmezeit am PC, nur wenn nötig)."""
+import hashlib
+import json
+import os
+import re
+import unicodedata
+import zipfile
+
+import dienst_basis as db
+import sprache
+
+T = sprache.bereich("technik")
+
+ENDUNGEN = (".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".gif", ".tif", ".tiff", ".bmp", ".dng", ".raw", ".cr2",
+            ".nef", ".arw", ".avif", ".mp4", ".mov", ".m4v", ".3gp", ".avi", ".mkv", ".webm", ".mpg", ".mts")
+# Jahresordner je Sprache des Kontos: keine Alben
+JAHRESORDNER = re.compile(r"(?:Photos from|Fotos von|Fotos de|Photos de|Foto del|Foto's uit) \d{4}", re.I)
+# Sonderordner: keine Alben (Archiv, Papierkorb, gesperrter Ordner, ...)
+SONDERORDNER = {"archive", "archiv", "archivo", "trash", "bin", "papierkorb", "papelera", "locked folder",
+                "gesperrter ordner", "carpeta bloqueada", "failed videos", "fehlgeschlagene videos"}
+ALBUM_ANGABEN = {"metadata.json", "metadaten.json", "metadatos.json", "métadonnées.json"}
+BEARBEITET = ("edited", "bearbeitet", "editado", "modifié", "modificato")
+ZUSATZ = "supplemental-metadata"
+PAKET = 1 << 20
+
+
+def _klein(name):
+    return unicodedata.normalize("NFC", name).lower()
+
+
+def _teile_name(name):
+    """„IMG(1).jpg“ -> („IMG.jpg“, „(1)“)"""
+    m = re.fullmatch(r"(.*?)(\(\d+\))?(\.[^.]*)?", name, re.S)
+    stamm, nr, endung = m.group(1), m.group(2) or "", m.group(3) or ""
+    return stamm + endung, nr
+
+
+def _json_schluessel(name):
+    """Dateiname einer Foto-Angabe -> (Name des Fotos, evtl. gekürzt; „(1)“). „a.jpg.supplemental-metadata(1).json“,
+    „a.jpg(1).json“, „a.jpg.supplemental-meta.json“, „a.json“ -> („a.jpg“ bzw. „a“, …)"""
+    rumpf = name[:-5]
+    m = re.fullmatch(r"(.*?)(\(\d+\))?", rumpf, re.S)
+    rumpf, nr = m.group(1), m.group(2) or ""
+    if "." in rumpf:
+        kopf, schwanz = rumpf.rsplit(".", 1)
+        if schwanz and ZUSATZ.startswith(schwanz.lower()) and "." in kopf:
+            rumpf = kopf
+    return rumpf, nr
+
+
+def _original_von(name, namen):
+    """„a-edited.jpg“ / „a-bearbeit.jpg“ -> „a.jpg“, wenn es das im selben Ordner gibt; sonst None"""
+    stamm, endung = os.path.splitext(name)
+    m = re.fullmatch(r"(.*?)(\(\d+\))?", stamm, re.S)
+    stamm, nr = m.group(1), m.group(2) or ""
+    if "-" not in stamm:
+        return None
+    vorn, hinten = stamm.rsplit("-", 1)
+    if hinten and any(w.startswith(hinten.lower()) for w in BEARBEITET):
+        for kandidat in (vorn + nr + endung, vorn + endung):
+            if kandidat in namen:
+                return kandidat
+    return None
+
+
+class _Datei:
+    __slots__ = ("pfad", "name", "groesse", "oeffnen", "angaben", "_sha1")
+
+    def __init__(self, pfad, name, groesse, oeffnen):
+        self.pfad, self.name, self.groesse, self.oeffnen = pfad, name, groesse, oeffnen
+        self.angaben, self._sha1 = {}, None
+
+    def sha1(self):
+        if self._sha1 is None:
+            h = hashlib.sha1()
+            with self.oeffnen() as f:
+                while block := f.read(PAKET):
+                    h.update(block)
+            self._sha1 = h.hexdigest()
+        return self._sha1
+
+    @property
+    def titel(self):
+        t = self.angaben.get("title")
+        return unicodedata.normalize("NFC", t) if isinstance(t, str) and t.strip() else unicodedata.normalize("NFC", self.name)
+
+    @property
+    def schluessel(self):
+        """ID eines Fotos: Name, Größe, Aufnahmezeit. Die Kopien in Jahres- und Albumordnern stimmen darin überein, ohne
+        dass jede Datei des Exports gelesen werden muss."""
+        return f"{_klein(self.titel)}|{self.groesse}|{self.zeit if self.zeit is not None else ''}"
+
+    @property
+    def zeit(self):
+        try:
+            return int(self.angaben["photoTakenTime"]["timestamp"])
+        except (KeyError, TypeError, ValueError):
+            return None
+
+
+def sha1_datei(pfad):
+    h = hashlib.sha1()
+    with open(pfad, "rb") as f:
+        while block := f.read(PAKET):
+            h.update(block)
+    return h.hexdigest()
+
+
+def aufnahmezeiten_exiftool(fotos, stopp=lambda: False):
+    """{Foto: „JJJJ:MM:TT hh:mm:ss“} aus EXIF DateTimeOriginal (Ortszeit ohne Zeitzone)."""
+    import album_tags as at
+    erg = {}
+    for i in range(0, len(fotos), at.PAKET):
+        paket = fotos[i:i + at.PAKET]
+        aus, _f = at._exiftool(["-j", "-fast", "-EXIF:DateTimeOriginal", *paket], stopp)
+        try:
+            daten = json.loads(aus) if aus.strip() else []
+        except ValueError:
+            continue
+        je_pfad = {os.path.normcase(os.path.normpath(d.get("SourceFile", ""))): d for d in daten}
+        for f in paket:
+            d = je_pfad.get(os.path.normcase(os.path.normpath(f))) or {}
+            if isinstance(d.get("DateTimeOriginal"), str):
+                erg[f] = d["DateTimeOriginal"]
+    return erg
+
+
+def _als_utc(text):
+    """„2019:05:11 14:03:22“ -> Sekunden, als wäre es UTC; None bei Unsinn"""
+    import calendar
+    m = re.match(r"(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)", text or "")
+    if not m or m.group(1) == "0000":
+        return None
+    try:
+        return calendar.timegm(tuple(int(x) for x in m.groups()) + (0, 0, 0))
+    except (ValueError, OverflowError):
+        return None
+
+
+def zeit_passt(exif_text, zeitstempel):
+    """Ortszeit am PC gegen die UTC-Zeit von Google: gleich bis auf eine Zeitzone (volle Viertelstunden, höchstens 14 h)."""
+    ort = _als_utc(exif_text)
+    if ort is None or zeitstempel is None:
+        return False
+    d = abs(ort - zeitstempel)
+    return d <= 14 * 3600 and d % 900 <= 2
+
+
+class Takeout:
+    art = "takeout"
+    faehigkeiten = frozenset({"nur_lesen"})
+
+    def __init__(self, quelle, aufnahmezeiten=aufnahmezeiten_exiftool, speicher=None):
+        self.quelle = os.path.abspath(quelle) if quelle else ""
+        self._aufnahmezeiten = aufnahmezeiten
+        self._speicher = speicher                    # Datei für gemerkte Zuordnungen; None = neben den Einstellungen
+        self._alben = None                           # {Albumname: {ID (Datei.schluessel): Dateiname}}
+        self._dateien = []                           # alle Fotos des Exports (auch Kopien)
+        self._zips = []
+        self.hinweise = []                           # was beim Lesen auffiel (für den Bericht)
+
+    def konto(self):
+        return f"takeout\n{os.path.normcase(self.quelle)}"
+
+    # ---- lesen ----------------------------------------------------------------------------------------------------
+    def anmelden(self):
+        if not self.quelle or not os.path.exists(self.quelle):
+            raise db.DienstFehler(T("takeout", "quelle_fehlt", pfad=self.quelle or "-"))
+        self._einlesen()
+        if not self._dateien:
+            raise db.DienstFehler(T("takeout", "kein_export"))
+        return "takeout", "Google Takeout"
+
+    def alben(self):
+        if self._alben is None:
+            self._einlesen()
+        return sorted(self._alben, key=str.lower)
+
+    def album_inhalt(self, album):
+        if self._alben is None:
+            self._einlesen()
+        if album not in self._alben:
+            raise db.DienstFehler(T("takeout", "album_fehlt", name=album), 404)
+        return dict(self._alben[album])
+
+    def album_ids(self, album):
+        return set(self.album_inhalt(album))
+
+    album_anlegen = db.nur_lesen("album_anlegen")
+    ins_album = db.nur_lesen("ins_album")
+    album_umbenennen = db.nur_lesen("album_umbenennen")
+
+    def schliessen(self):
+        for z in self._zips:
+            z.close()
+        self._zips = []
+
+    # ---- Export lesen -------------------------------------------------------------------------------------------------
+    def _quellen(self):
+        """-> [(Ordnerpfad als Tupel, [_Datei], {Name: Inhalt der JSON-Dateien})] je Ordner des Exports"""
+        ordner = {}
+
+        def dazu(teile, name, groesse, oeffnen, pfad):
+            ordner.setdefault(tuple(teile), []).append((name, groesse, oeffnen, pfad))
+
+        def zip_lesen(pfad):
+            try:
+                z = zipfile.ZipFile(pfad)
+            except (OSError, zipfile.BadZipFile):
+                self.hinweise.append(T("takeout", "zip_unlesbar", name=os.path.basename(pfad)))
+                return
+            self._zips.append(z)
+            for info in z.infolist():
+                if info.is_dir():
+                    continue
+                teile = info.filename.replace("\\", "/").split("/")
+                dazu(teile[:-1], teile[-1], info.file_size, lambda z=z, info=info: z.open(info), f"{pfad}!{info.filename}")
+
+        if os.path.isfile(self.quelle):
+            zip_lesen(self.quelle)
+        else:
+            for wurzel, dirs, files in os.walk(self.quelle):
+                dirs.sort()
+                rel = os.path.relpath(wurzel, self.quelle)
+                teile = [] if rel == "." else rel.split(os.sep)
+                for n in sorted(files):
+                    p = os.path.join(wurzel, n)
+                    if n.lower().endswith(".zip"):
+                        zip_lesen(p)
+                    else:
+                        try:
+                            groesse = os.path.getsize(p)
+                        except OSError:
+                            continue
+                        dazu(teile, n, groesse, lambda p=p: open(p, "rb"), p)
+        return ordner
+
+    def _einlesen(self):
+        self.schliessen()
+        self._dateien, alben_roh = [], {}
+        for teile, eintraege in self._quellen().items():
+            name_ordner = teile[-1] if teile else ""
+            jsons, medien, album_titel = {}, [], None
+            for name, groesse, oeffnen, pfad in eintraege:
+                klein = name.lower()
+                if klein.endswith(".json"):
+                    try:
+                        with oeffnen() as f:
+                            inhalt = json.loads(f.read().decode("utf-8-sig"))
+                    except (OSError, ValueError, UnicodeDecodeError):
+                        continue
+                    if not isinstance(inhalt, dict):
+                        continue
+                    if "photoTakenTime" in inhalt:
+                        jsons[name] = inhalt
+                    elif (klein in ALBUM_ANGABEN or re.fullmatch(r"meta(data|daten|datos)(\(\d+\))?\.json", klein)) \
+                            and isinstance(inhalt.get("title"), str):
+                        album_titel = inhalt["title"]
+                elif klein.endswith(ENDUNGEN):
+                    medien.append(_Datei(pfad, name, groesse, oeffnen))
+            if not medien:
+                continue
+            self._angaben_zuordnen(medien, jsons)
+            self._dateien.extend(medien)
+            if self._ist_album(teile):
+                titel = unicodedata.normalize("NFC", (album_titel or "").strip() or re.sub(r"\(\d+\)$", "", name_ordner).strip())
+                alben_roh.setdefault(titel, []).extend(medien)
+        # Kopien desselben Fotos = ein Eintrag; Bearbeitungen zählen zum Original
+        self._alben = {}
+        for titel, medien in alben_roh.items():
+            namen = {d.name: d for d in medien}
+            inhalt = {}
+            for d in medien:
+                orig = _original_von(d.name, namen)
+                bezug = namen[orig] if orig else d
+                inhalt.setdefault(bezug.schluessel, bezug.titel)
+            self._alben[titel] = inhalt
+
+    @staticmethod
+    def _ist_album(teile):
+        if not teile:
+            return False
+        name = re.sub(r"\(\d+\)$", "", teile[-1]).strip()
+        if JAHRESORDNER.fullmatch(name) or name.lower() in SONDERORDNER:
+            return False
+        # Ordner, die direkt den Export bilden („Takeout“, „Google Fotos“), sind keine Alben, wenn darin weitere Ordner liegen
+        return name.lower() not in {"takeout", "google fotos", "google photos"}
+
+    @staticmethod
+    def _angaben_zuordnen(medien, jsons):
+        """Angaben (JSON) den Fotos im selben Ordner zuordnen: erst über den Dateinamen, sonst über „title“."""
+        frei = dict(jsons)
+        je_schluessel = {}
+        for jn in jsons:
+            je_schluessel.setdefault(_json_schluessel(jn), []).append(jn)
+        for d in medien:
+            basis, nr = _teile_name(d.name)
+            treffer = je_schluessel.get((basis, nr)) or je_schluessel.get((os.path.splitext(basis)[0], nr))
+            if not treffer:                          # gekürzter Name in der JSON-Datei
+                treffer = [jn for (b, n), liste in je_schluessel.items() for jn in liste
+                           if n == nr and len(b) >= 20 and basis.startswith(b)]
+            treffer = [jn for jn in treffer or [] if jn in frei]
+            if len(treffer) == 1:
+                d.angaben = frei.pop(treffer[0])
+        for d in medien:                             # Rest über den Titel, nur wenn eindeutig
+            if d.angaben:
+                continue
+            passend = [jn for jn, inhalt in frei.items() if isinstance(inhalt.get("title"), str)
+                       and _klein(inhalt["title"]) == _klein(d.name)]
+            if len(passend) == 1:
+                d.angaben = frei.pop(passend[0])
+
+    # ---- gemerkte Zuordnungen ---------------------------------------------------------------------------------------
+    # Schreibt „Google Fotos → Fotos“ Album-Tags in ein Foto, ändern sich Bytes und Größe: Ohne EXIF-Aufnahmezeit (Screenshots,
+    # viele PNG) fände der Leser es beim nächsten Lauf nicht wieder. Das Dateidatum bleibt beim Schreiben aber gleich (-P,
+    # höchstens eine Sekunde Versatz, siehe album_schreiben.schreiben). Deshalb merkt sich der Leser je Foto: Pfad,
+    # Änderungszeit -> ID. Gilt nur, solange es die ID im gelesenen Export gibt.
+    def _speicher_datei(self):
+        if self._speicher:
+            return self._speicher
+        import merker
+        return os.path.join(os.path.dirname(merker.DATEI), "takeout_zuordnungen.json")
+
+    def _gemerkt_laden(self):
+        try:
+            with open(self._speicher_datei(), encoding="utf-8") as f:
+                daten = json.load(f)
+            return daten if isinstance(daten, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def _gemerkt_sichern(self, daten):
+        ziel = self._speicher_datei()
+        try:
+            os.makedirs(os.path.dirname(ziel), exist_ok=True)
+            with open(ziel + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(daten, f, ensure_ascii=False)
+            os.replace(ziel + ".tmp", ziel)
+        except OSError:
+            pass                                     # nur eine Abkürzung für später, kein Fehler für den Nutzer
+
+    # ---- Fotos am PC finden -----------------------------------------------------------------------------------------
+    def finden(self, fotos, online=(), auswahl=None, weiter=lambda i, n: None, aufrufen=lambda f: f()):
+        """Fotos am PC im Export suchen, in dieser Reihenfolge:
+        1. gleiche Bytes (SHA-1; gehasht wird nur, wenn es eine Datei gleicher Größe im Export gibt),
+        2. gleicher Name (aus „title“, ohne Groß/klein) und gleiche Größe,
+        3. gleicher Name und gleiche Aufnahmezeit (EXIF am PC gegen „photoTakenTime“, bis auf die Zeitzone).
+        Bei 2. und 3. nur, wenn es genau ein passendes Foto gibt. Platzhalter „nur online“ nur über einen eindeutigen Namen.
+        Davor: früher gefundene Fotos über Pfad und Änderungszeit (siehe „gemerkte Zuordnungen“).
+        -> {Foto: Fundstelle oder db.NOCH_NICHT}"""
+        if self._alben is None:
+            self._einlesen()
+        online = set(online)
+        nach_groesse, nach_name = {}, {}
+        for d in self._dateien:
+            nach_groesse.setdefault(d.groesse, []).append(d)
+            nach_name.setdefault(_klein(d.titel), []).append(d)
+
+        def eindeutig(liste):
+            s = {d.schluessel for d in liste}
+            return next(iter(s)) if len(s) == 1 else None
+
+        gemerkt = self._gemerkt_laden()
+        alle_ids = {d.schluessel for d in self._dateien}
+
+        def aus_speicher(f):
+            e = gemerkt.get(os.path.normcase(os.path.abspath(f)))
+            try:
+                if isinstance(e, dict) and e.get("id") in alle_ids and abs(os.stat(f).st_mtime_ns - int(e["zeit"])) <= 15 * 10 ** 8:
+                    return e["id"]
+            except (OSError, KeyError, TypeError, ValueError):
+                pass
+            return None
+
+        fotos = [f for f in fotos if auswahl is None or auswahl(os.path.basename(f)) or aus_speicher(f)
+                 or self._gleich_gross_moeglich(f, nach_groesse, online)]
+        erg, offen = {}, []
+        for i, f in enumerate(fotos, 1):
+            if i % 50 == 1:
+                weiter(i, len(fotos))
+            if f not in online and (gid := aus_speicher(f)):
+                erg[f] = db.Fundstelle(gid)
+                continue
+            name = _klein(os.path.basename(f))
+            if f in online:
+                if name.endswith(".nextcloud"):
+                    name = name[:-10]
+                sha = eindeutig(nach_name.get(name, []))
+                erg[f] = db.Fundstelle(sha) if sha else db.NOCH_NICHT
+                continue
+            try:
+                groesse = os.path.getsize(f)
+            except OSError:
+                erg[f] = db.NOCH_NICHT
+                continue
+            gleich_gross = nach_groesse.get(groesse, [])
+            if gleich_gross:                         # 1. gleiche Bytes: nur Dateien gleicher Größe werden gelesen
+                sha = sha1_datei(f)
+                treffer = eindeutig([d for d in gleich_gross if d.sha1() == sha])
+                if treffer:
+                    erg[f] = db.Fundstelle(treffer)
+                    continue
+            gleich_benannt = nach_name.get(name, [])
+            sha = eindeutig([d for d in gleich_benannt if d.groesse == groesse])
+            if sha:
+                erg[f] = db.Fundstelle(sha)
+            elif gleich_benannt:
+                offen.append(f)
+            else:
+                erg[f] = db.NOCH_NICHT
+        if offen:                                    # 3. Aufnahmezeit, in einem Rutsch
+            zeiten = self._aufnahmezeiten(offen)
+            for f in offen:
+                passend = [d for d in nach_name[_klein(os.path.basename(f))] if zeit_passt(zeiten.get(f), d.zeit)]
+                sha = eindeutig(passend)
+                erg[f] = db.Fundstelle(sha) if sha else db.NOCH_NICHT
+        neu = False
+        for f, x in erg.items():
+            if isinstance(x, db.Fundstelle) and f not in online:
+                k = os.path.normcase(os.path.abspath(f))
+                try:
+                    zeit = os.stat(f).st_mtime_ns
+                except OSError:
+                    continue
+                if gemerkt.get(k) != {"id": x.id, "zeit": zeit}:
+                    gemerkt[k], neu = {"id": x.id, "zeit": zeit}, True
+        if neu:
+            self._gemerkt_sichern(gemerkt)
+        return {f: erg[f] for f in fotos}            # Reihenfolge wie übergeben
+
+    @staticmethod
+    def _gleich_gross_moeglich(f, nach_groesse, online):
+        if f in online:
+            return False
+        try:
+            return os.path.getsize(f) in nach_groesse
+        except OSError:
+            return False
