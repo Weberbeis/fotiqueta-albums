@@ -89,10 +89,16 @@ class Zurueck(test_alben.Ablauf):
         self.assertEqual(sum(len(a["neu"]) for a in self.pz()["alben"]), 0)
 
     def test_gruende(self):
-        self.w.alben["Handy"].update({900: "film.mp4", 901: "anderswo.jpg"})
-        g = {os.path.basename(f): x for f, x in self.pz()["alben"][0]["fehlt"]}
-        self.assertIn("Video", g["film.mp4"])
+        vorher = self.pz()["alben"][0]["gesamt"]
+        self.w.alben["Handy"].update({900: "film.mp4", 902: "Clip.MOV", 901: "anderswo.jpg"})
+        a = self.pz()["alben"][0]
+        g = {os.path.basename(f): x for f, x in a["fehlt"]}
         self.assertIn("nicht im gewählten Ordner", g["anderswo.jpg"])
+        # Videos werden ignoriert (Nutzer 19.12.2026): nicht gemeldet, nicht gezählt
+        self.assertNotIn("film.mp4", g)
+        self.assertNotIn("Clip.MOV", g)
+        self.assertEqual(a["gesamt"], vorher + 1)
+        self.assertNotIn(900, a["fotos"])
 
     def test_ohne_sicherung_kein_schreiben(self):
         with open(self.sich, "w") as f:

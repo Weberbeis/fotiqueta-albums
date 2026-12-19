@@ -219,7 +219,7 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
         melden(T("melden", "alben_lesen"), i, len(namen))
         drin = _albuminhalt(wolke, name, stopp)
         if drin is not None:
-            inhalt[name] = drin
+            inhalt[name] = {i: n for i, n in drin.items() if not at.ist_video(n)}     # Videos: ignoriert
     melden(T("melden", "suchen"))
     da, online = at.fotos_suchen(ordner, stopp)
     online = set(online)

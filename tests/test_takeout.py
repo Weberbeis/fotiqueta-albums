@@ -342,6 +342,20 @@ class Durchsicht(unittest.TestCase):
         t.finden([self.pc("IMG_0.jpg", b"anders gross")])
         self.assertEqual([s() for s in erhalten], ["stopp"])
 
+    def test_videos_werden_ignoriert(self):
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        e.foto("Urlaub", "IMG_1.jpg", b"foto")
+        e.foto("Urlaub", "VID_1.mp4", b"film" * 1000)
+        e.foto("Urlaub", "Clip.MOV", b"clip")
+        e.album("Urlaub", "Urlaub")
+        e.foto("Nur Filme", "VID_2.mp4", b"film2")
+        e.album("Nur Filme", "Nur Filme")
+        t = self.t(q)
+        self.assertEqual(t.alben(), ["Urlaub"])
+        self.assertEqual(list(t.album_inhalt("Urlaub").values()), ["IMG_1.jpg"])
+        self.assertTrue(all(not d.name.lower().endswith((".mp4", ".mov")) for d in t._dateien))
+
     def test_9_fotos_nach_takeout_ohne_zu_lesen(self):
         import dienste
         import uebertragung as ue

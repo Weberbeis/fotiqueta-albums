@@ -14,6 +14,13 @@ import sprache
 
 T = sprache.bereich("technik")
 ENDUNGEN = (".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".tif", ".tiff")
+# Videos werden in allen Diensten ignoriert (Nutzer 19.12.2026): nicht gezählt, nicht gemeldet, nicht gesucht
+VIDEO = (".mp4", ".mov", ".m4v", ".3gp", ".3g2", ".avi", ".mkv", ".webm", ".mpg", ".mpeg", ".mts", ".m2ts", ".wmv",
+         ".flv", ".vob")
+
+
+def ist_video(name):
+    return name.lower().endswith(VIDEO)
 ZWEIGE = ("album", "álbum")
 MAX_EBENEN = 3
 FELDER = (("TagsList", "/"), ("HierarchicalSubject", "|"), ("LastKeywordXMP", "/"), ("CatalogSets", "|"))

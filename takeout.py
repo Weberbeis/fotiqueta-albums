@@ -34,8 +34,9 @@ import sprache
 
 T = sprache.bereich("technik")
 
+# nur Fotos: Videos werden ignoriert (Nutzer 19.12.2026) - nicht in Alben, nicht gesucht, nicht gehasht
 ENDUNGEN = (".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".gif", ".tif", ".tiff", ".bmp", ".dng", ".raw", ".cr2",
-            ".nef", ".arw", ".avif", ".mp4", ".mov", ".m4v", ".3gp", ".avi", ".mkv", ".webm", ".mpg", ".mts")
+            ".nef", ".arw", ".avif")
 # Jahresordner je Sprache des Kontos: keine Alben
 JAHRESORDNER = re.compile(r"(?:Photos from|Fotos von|Fotos de|Photos de|Foto del|Foto's uit) \d{4}", re.I)
 # Sonderordner: keine Alben (Archiv, Papierkorb, gesperrter Ordner, ...)
