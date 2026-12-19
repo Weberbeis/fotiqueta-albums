@@ -44,7 +44,9 @@ SONDERORDNER = {"archive", "archiv", "archivo", "trash", "bin", "papierkorb", "p
 ALBUM_ANGABEN = {"metadata.json", "metadaten.json", "metadatos.json", "métadonnées.json"}
 BEARBEITET = ("edited", "bearbeitet", "editado", "modifié", "modificato")
 ZUSATZ = "supplemental-metadata"
+NAMENSGRENZE = 47                                    # Takeout kürzt den Namen ohne Endung auf so viele Zeichen
 PAKET = 1 << 20
+MELDEN_ALLE = 200                                    # Fortschritt/Stopp beim Einlesen alle so viele Dateien
 
 
 def _klein(name):
@@ -72,26 +74,40 @@ def _json_schluessel(name):
 
 
 def _original_von(name, namen):
-    """„a-edited.jpg“ / „a-bearbeit.jpg“ -> „a.jpg“, wenn es das im selben Ordner gibt; sonst None"""
+    """„a-edited.jpg“ -> „a.jpg“, wenn es das im selben Ordner gibt; sonst None. Eine gekürzte Endung („-edi“, „-bearb“)
+    zählt nur, wenn der Name an der Längengrenze von Takeout endet - sonst wäre „Party-e.jpg“ eine Bearbeitung von
+    „Party.jpg“."""
     stamm, endung = os.path.splitext(name)
     m = re.fullmatch(r"(.*?)(\(\d+\))?", stamm, re.S)
     stamm, nr = m.group(1), m.group(2) or ""
     if "-" not in stamm:
         return None
     vorn, hinten = stamm.rsplit("-", 1)
-    if hinten and any(w.startswith(hinten.lower()) for w in BEARBEITET):
+    h = hinten.lower()
+    if h in BEARBEITET or (h and len(stamm) >= NAMENSGRENZE - 1 and any(w.startswith(h) for w in BEARBEITET)):
         for kandidat in (vorn + nr + endung, vorn + endung):
             if kandidat in namen:
                 return kandidat
     return None
 
 
+def _ab_takeout(teile):
+    """Ordnerpfad ab „Takeout“: Entpackt Windows jeden Teil eines Exports in einen eigenen Ordner (takeout-…-001\\Takeout\\…,
+    takeout-…-002\\Takeout\\…), gehören die gleichen Ordner darin trotzdem zusammen - Fotos und ihre Angaben können in
+    verschiedenen Teilen liegen."""
+    teile = [t for t in teile if t not in ("", ".")]
+    for i in range(len(teile) - 1, -1, -1):
+        if teile[i].lower() == "takeout":
+            return tuple(["Takeout"] + teile[i + 1:])
+    return tuple(teile)
+
+
 class _Datei:
-    __slots__ = ("pfad", "name", "groesse", "oeffnen", "angaben", "_sha1")
+    __slots__ = ("pfad", "name", "groesse", "oeffnen", "angaben", "original", "_sha1")
 
     def __init__(self, pfad, name, groesse, oeffnen):
         self.pfad, self.name, self.groesse, self.oeffnen = pfad, name, groesse, oeffnen
-        self.angaben, self._sha1 = {}, None
+        self.angaben, self.original, self._sha1 = {}, None, None
 
     def sha1(self):
         if self._sha1 is None:
@@ -110,8 +126,15 @@ class _Datei:
     @property
     def schluessel(self):
         """ID eines Fotos: Name, Größe, Aufnahmezeit. Die Kopien in Jahres- und Albumordnern stimmen darin überein, ohne
-        dass jede Datei des Exports gelesen werden muss."""
+        dass jede Datei des Exports gelesen werden muss. Eine Bearbeitung („-edited“) hat die ID ihres Originals."""
+        if self.original is not None:
+            return self.original.schluessel
         return f"{_klein(self.titel)}|{self.groesse}|{self.zeit if self.zeit is not None else ''}"
+
+    @property
+    def anzeige(self):
+        """Name im Album: bei einer Bearbeitung der des Originals"""
+        return self.original.titel if self.original is not None else self.titel
 
     @property
     def zeit(self):
@@ -119,6 +142,12 @@ class _Datei:
             return int(self.angaben["photoTakenTime"]["timestamp"])
         except (KeyError, TypeError, ValueError):
             return None
+
+
+def _name_am_pc(foto, online):
+    """Name eines Fotos am PC; bei Platzhaltern „nur online“ ohne die Endung des Clients (.nextcloud)"""
+    n = os.path.basename(foto)
+    return n[:-10] if foto in online and n.lower().endswith(".nextcloud") else n
 
 
 def sha1_datei(pfad):
@@ -166,7 +195,8 @@ def zeit_passt(exif_text, zeitstempel):
     if ort is None or zeitstempel is None:
         return False
     d = abs(ort - zeitstempel)
-    return d <= 14 * 3600 and d % 900 <= 2
+    rest = d % 900
+    return d <= 14 * 3600 + 2 and min(rest, 900 - rest) <= 2
 
 
 class Takeout:
@@ -179,8 +209,14 @@ class Takeout:
         self._speicher = speicher                    # Datei für gemerkte Zuordnungen; None = neben den Einstellungen
         self._alben = None                           # {Albumname: {ID (Datei.schluessel): Dateiname}}
         self._dateien = []                           # alle Fotos des Exports (auch Kopien)
-        self._zips = []
+        self._zips = {}                              # Pfad -> offene ZipFile, nur während gelesen wird (Windows sperrt sie)
+        self._weiter = lambda i, n: None             # Fortschritt; darf at.Gestoppt auslösen (siehe beobachten)
+        self._stopp = lambda: False
         self.hinweise = []                           # was beim Lesen auffiel (für den Bericht)
+
+    def beobachten(self, weiter, stopp):
+        """weiter(i, n) beim Einlesen des Exports (meldet Fortschritt, bricht bei „Stoppen“ ab); stopp() für ExifTool."""
+        self._weiter, self._stopp = weiter, stopp
 
     def konto(self):
         return f"takeout\n{os.path.normcase(self.quelle)}"
@@ -214,9 +250,15 @@ class Takeout:
     album_umbenennen = db.nur_lesen("album_umbenennen")
 
     def schliessen(self):
-        for z in self._zips:
+        for z in self._zips.values():
             z.close()
-        self._zips = []
+        self._zips = {}
+
+    def _zip(self, pfad):
+        z = self._zips.get(pfad)
+        if z is None:
+            z = self._zips[pfad] = zipfile.ZipFile(pfad)
+        return z
 
     # ---- Export lesen -------------------------------------------------------------------------------------------------
     def _quellen(self):
@@ -224,20 +266,20 @@ class Takeout:
         ordner = {}
 
         def dazu(teile, name, groesse, oeffnen, pfad):
-            ordner.setdefault(tuple(teile), []).append((name, groesse, oeffnen, pfad))
+            ordner.setdefault(_ab_takeout(teile), []).append((name, groesse, oeffnen, pfad))
 
         def zip_lesen(pfad):
             try:
-                z = zipfile.ZipFile(pfad)
+                z = self._zip(pfad)
             except (OSError, zipfile.BadZipFile):
                 self.hinweise.append(T("takeout", "zip_unlesbar", name=os.path.basename(pfad)))
                 return
-            self._zips.append(z)
             for info in z.infolist():
                 if info.is_dir():
                     continue
                 teile = info.filename.replace("\\", "/").split("/")
-                dazu(teile[:-1], teile[-1], info.file_size, lambda z=z, info=info: z.open(info), f"{pfad}!{info.filename}")
+                dazu(teile[:-1], teile[-1], info.file_size,
+                     lambda pfad=pfad, name=info.filename: self._zip(pfad).open(name), f"{pfad}!{info.filename}")
 
         if os.path.isfile(self.quelle):
             zip_lesen(self.quelle)
@@ -259,18 +301,33 @@ class Takeout:
         return ordner
 
     def _einlesen(self):
+        try:
+            self._einlesen_offen()
+        finally:
+            self.schliessen()                        # ZIP-Dateien nicht gesperrt lassen; finden() öffnet bei Bedarf neu
+
+    def _einlesen_offen(self):
         self.schliessen()
         self._dateien, alben_roh = [], {}
-        for teile, eintraege in self._quellen().items():
+        ordner = self._quellen()
+        n = sum(len(e) for e in ordner.values())
+        i = 0
+        self._weiter(0, n)
+        for teile, eintraege in ordner.items():
             name_ordner = teile[-1] if teile else ""
             jsons, medien, album_titel = {}, [], None
             for name, groesse, oeffnen, pfad in eintraege:
+                i += 1
+                if i % MELDEN_ALLE == 0:
+                    self._weiter(i, n)
                 klein = name.lower()
                 if klein.endswith(".json"):
+                    if groesse > 1 << 20:                # Angaben zu einem Foto sind klein; alles andere ist kein Takeout
+                        continue
                     try:
                         with oeffnen() as f:
                             inhalt = json.loads(f.read().decode("utf-8-sig"))
-                    except (OSError, ValueError, UnicodeDecodeError):
+                    except (OSError, ValueError, UnicodeDecodeError, zipfile.BadZipFile):
                         continue
                     if not isinstance(inhalt, dict):
                         continue
@@ -283,20 +340,27 @@ class Takeout:
                     medien.append(_Datei(pfad, name, groesse, oeffnen))
             if not medien:
                 continue
+            # Nur Ordner, die zum Export gehören: unter „Takeout“ oder mit Google-Angaben. Sonst würden Bilderordner neben
+            # dem Export (z. B. in „Downloads“) zu Alben.
+            if not (teile and teile[0].lower() == "takeout") and not jsons and album_titel is None:
+                continue
             self._angaben_zuordnen(medien, jsons)
+            namen = {d.name: d for d in medien}
+            for d in medien:                         # Bearbeitung -> Original (gleiche ID), nur ohne eigene Angaben
+                if not d.angaben:
+                    orig = _original_von(d.name, namen)
+                    if orig and namen[orig] is not d and namen[orig].original is None:
+                        d.original = namen[orig]
             self._dateien.extend(medien)
             if self._ist_album(teile):
                 titel = unicodedata.normalize("NFC", (album_titel or "").strip() or re.sub(r"\(\d+\)$", "", name_ordner).strip())
                 alben_roh.setdefault(titel, []).extend(medien)
-        # Kopien desselben Fotos = ein Eintrag; Bearbeitungen zählen zum Original
+        self._weiter(n, n)
         self._alben = {}
         for titel, medien in alben_roh.items():
-            namen = {d.name: d for d in medien}
             inhalt = {}
-            for d in medien:
-                orig = _original_von(d.name, namen)
-                bezug = namen[orig] if orig else d
-                inhalt.setdefault(bezug.schluessel, bezug.titel)
+            for d in medien:                         # Kopien desselben Fotos = ein Eintrag
+                inhalt.setdefault(d.schluessel, d.anzeige)
             self._alben[titel] = inhalt
 
     @staticmethod
@@ -313,15 +377,16 @@ class Takeout:
     def _angaben_zuordnen(medien, jsons):
         """Angaben (JSON) den Fotos im selben Ordner zuordnen: erst über den Dateinamen, sonst über „title“."""
         frei = dict(jsons)
+        alle = {d.name for d in medien}
         je_schluessel = {}
         for jn in jsons:
             je_schluessel.setdefault(_json_schluessel(jn), []).append(jn)
         for d in medien:
             basis, nr = _teile_name(d.name)
             treffer = je_schluessel.get((basis, nr)) or je_schluessel.get((os.path.splitext(basis)[0], nr))
-            if not treffer:                          # gekürzter Name in der JSON-Datei
-                treffer = [jn for (b, n), liste in je_schluessel.items() for jn in liste
-                           if n == nr and len(b) >= 20 and basis.startswith(b)]
+            if not treffer and _original_von(d.name, alle) is None:   # gekürzter Name in der JSON-Datei; eine
+                treffer = [jn for (b, n), liste in je_schluessel.items() for jn in liste   # Bearbeitung nimmt dem
+                           if n == nr and len(b) >= 20 and basis.startswith(b)]           # Original nichts weg
             treffer = [jn for jn in treffer or [] if jn in frei]
             if len(treffer) == 1:
                 d.angaben = frei.pop(treffer[0])
@@ -364,6 +429,12 @@ class Takeout:
 
     # ---- Fotos am PC finden -----------------------------------------------------------------------------------------
     def finden(self, fotos, online=(), auswahl=None, weiter=lambda i, n: None, aufrufen=lambda f: f()):
+        try:
+            return self._finden(fotos, online, auswahl, weiter)
+        finally:
+            self.schliessen()
+
+    def _finden(self, fotos, online, auswahl, weiter):
         """Fotos am PC im Export suchen, in dieser Reihenfolge:
         1. gleiche Bytes (SHA-1; gehasht wird nur, wenn es eine Datei gleicher Größe im Export gibt),
         2. gleicher Name (aus „title“, ohne Groß/klein) und gleiche Größe,
@@ -395,7 +466,7 @@ class Takeout:
                 pass
             return None
 
-        fotos = [f for f in fotos if auswahl is None or auswahl(os.path.basename(f)) or aus_speicher(f)
+        fotos = [f for f in fotos if auswahl is None or auswahl(_name_am_pc(f, online)) or aus_speicher(f)
                  or self._gleich_gross_moeglich(f, nach_groesse, online)]
         erg, offen = {}, []
         for i, f in enumerate(fotos, 1):
@@ -404,10 +475,8 @@ class Takeout:
             if f not in online and (gid := aus_speicher(f)):
                 erg[f] = db.Fundstelle(gid)
                 continue
-            name = _klein(os.path.basename(f))
+            name = _klein(_name_am_pc(f, online))
             if f in online:
-                if name.endswith(".nextcloud"):
-                    name = name[:-10]
                 sha = eindeutig(nach_name.get(name, []))
                 erg[f] = db.Fundstelle(sha) if sha else db.NOCH_NICHT
                 continue
@@ -432,7 +501,7 @@ class Takeout:
             else:
                 erg[f] = db.NOCH_NICHT
         if offen:                                    # 3. Aufnahmezeit, in einem Rutsch
-            zeiten = self._aufnahmezeiten(offen)
+            zeiten = self._aufnahmezeiten(offen, self._stopp)
             for f in offen:
                 passend = [d for d in nach_name[_klein(os.path.basename(f))] if zeit_passt(zeiten.get(f), d.zeit)]
                 sha = eindeutig(passend)

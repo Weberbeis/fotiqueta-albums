@@ -13,7 +13,8 @@
     "zuordnen": "Asignando fotos del PC",
     "schreiben": "Escribiendo etiquetas de álbum",
     "kontrolle": "Comprobando las fotos escritas …",
-    "umbenennen": "Cambiando el nombre del álbum en Nextcloud …"
+    "umbenennen": "Cambiando el nombre del álbum en Nextcloud …",
+    "export_lesen": "Leyendo la exportación de Google Takeout"
   },
   "grund": {
     "noch_nicht": "aún no está en Nextcloud",

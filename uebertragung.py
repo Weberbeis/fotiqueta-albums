@@ -64,9 +64,11 @@ def _albuminhalt(wolke, name, stopp):
         raise
 
 
-def verbinden(server, benutzer, passwort, art="nextcloud", angaben=()):
+def verbinden(server, benutzer, passwort, art="nextcloud", angaben=(), melden=None, stopp=lambda: False):
     """Nur anmelden und die Alben ansprechen. -> (Verbindung, Version des Dienstes, Namen der vorhandenen Alben)"""
     wolke = dienste.verbinden(art, server, benutzer, passwort, angaben)
+    if melden is not None and hasattr(wolke, "beobachten"):        # z. B. Takeout: Einlesen dauert, „Stoppen“ zählt
+        wolke.beobachten(_weiter(T("melden", "export_lesen"), melden, stopp), stopp)
     _uid, version = wolke.anmelden()
     return wolke, version, wolke.alben()
 
@@ -100,11 +102,11 @@ def pruefen(server, benutzer, passwort, ordner, konten, melden=lambda text, i=0,
             verbunden=lambda version: None, art="nextcloud"):
     """Nur lesen. -> dict: wolke, version, Zähler und „alben“, je Album: name, schluessel, fotos, ids, gibt_es, gesamt (Fotos
     im Album in Nextcloud), da, neu [(Foto, Teile, ID)], fehlt [(Foto, Grund)]"""
+    if dienste.nur_lesen(art):                       # vor jedem Lesen: hier kann nichts verknüpft werden
+        raise db.NurLesen(f"Fotos -> {art}: Dieser Dienst kann nur lesen")
     ordner, angaben = _ordner_pruefen(ordner, konten, server, benutzer, art)
     melden(T("melden", "anmeldung"))
-    wolke, version, vorhandene = verbinden(server, benutzer, passwort, art, angaben)
-    if "nur_lesen" in wolke.faehigkeiten:
-        raise db.NurLesen("Fotos -> Dienst geht nur bei Diensten, die Alben ändern können")
+    wolke, version, vorhandene = verbinden(server, benutzer, passwort, art, angaben, melden, stopp)
     verbunden(version)
     melden(T("melden", "suchen"))
     fotos, online = at.fotos_suchen(ordner, stopp)
@@ -208,7 +210,7 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
     -> wie pruefen(); „neu“ sind die Fotos, in die der Tag käme. Es ist noch kein Album ausgewählt."""
     ordner, angaben = _ordner_pruefen(ordner, konten, server, benutzer, art)
     melden(T("melden", "anmeldung"))
-    wolke, version, namen = verbinden(server, benutzer, passwort, art, angaben)
+    wolke, version, namen = verbinden(server, benutzer, passwort, art, angaben, melden, stopp)
     verbunden(version)
     inhalt = {}
     for i, name in enumerate(sorted(namen, key=str.lower), 1):

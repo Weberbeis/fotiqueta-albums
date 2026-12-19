@@ -13,7 +13,8 @@
     "zuordnen": "Matching photos on the PC",
     "schreiben": "Writing album tags",
     "kontrolle": "Verifying written photos …",
-    "umbenennen": "Renaming album in Nextcloud …"
+    "umbenennen": "Renaming album in Nextcloud …",
+    "export_lesen": "Reading the Google Takeout export"
   },
   "grund": {
     "noch_nicht": "not in Nextcloud yet",

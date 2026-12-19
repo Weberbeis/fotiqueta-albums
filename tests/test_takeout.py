@@ -49,10 +49,12 @@ class Hilfen(unittest.TestCase):
         self.assertEqual(to._teile_name("IMG(1).jpg"), ("IMG.jpg", "(1)"))
 
     def test_bearbeitet(self):
-        namen = {"a.jpg": 1, "a-edited.jpg": 1, "b.jpg": 1, "b-bearbeitet.jpg": 1, "c(1).jpg": 1, "c-edit(1).jpg": 1}
+        namen = {"a.jpg": 1, "a-edited.jpg": 1, "b.jpg": 1, "b-bearbeitet.jpg": 1, "c(1).jpg": 1, "c-edited(1).jpg": 1,
+                 "c-edit(1).jpg": 1}
         self.assertEqual(to._original_von("a-edited.jpg", namen), "a.jpg")
         self.assertEqual(to._original_von("b-bearbeitet.jpg", namen), "b.jpg")
-        self.assertEqual(to._original_von("c-edit(1).jpg", namen), "c(1).jpg")
+        self.assertEqual(to._original_von("c-edited(1).jpg", namen), "c(1).jpg")
+        self.assertIsNone(to._original_von("c-edit(1).jpg", namen))                # gekürzt nur an der Längengrenze
         self.assertIsNone(to._original_von("a.jpg", namen))
         self.assertIsNone(to._original_von("x-y.jpg", namen))
 
@@ -97,7 +99,7 @@ class Lesen(unittest.TestCase):
         e.foto("Papierkorb", "IMG_8.jpg", b"acht")
 
     def t(self):
-        t = to.Takeout(self.quelle, aufnahmezeiten=lambda fotos: {}, speicher=self.speicher)
+        t = to.Takeout(self.quelle, aufnahmezeiten=lambda fotos, stopp=None: {}, speicher=self.speicher)
         self.addCleanup(t.schliessen)
         self.assertEqual(t.anmelden(), ("takeout", "Google Takeout"))
         return t
@@ -149,7 +151,7 @@ class Lesen(unittest.TestCase):
         self.assertEqual(list(erg), [gleich, umbenannt, langer, neu_gespeichert, fremd, zweideutig])
 
         # 3. Aufnahmezeit: verkleinertes Foto mit gleicher Zeit (Ortszeit Wien) wird erkannt
-        t2 = to.Takeout(self.quelle, aufnahmezeiten=lambda fotos: {f: "2019:05:11 16:03:22" for f in fotos},
+        t2 = to.Takeout(self.quelle, aufnahmezeiten=lambda fotos, stopp=None: {f: "2019:05:11 16:03:22" for f in fotos},
                         speicher=os.path.join(self.tmp, "anders.json"))
         self.addCleanup(t2.schliessen)
         erg = t2.finden([neu_gespeichert, zweideutig])
@@ -168,7 +170,7 @@ class Lesen(unittest.TestCase):
                 for p in teil:
                     z.write(p, os.path.relpath(p, self.quelle).replace(os.sep, "/"))
         a = self.t()
-        b = to.Takeout(zips, aufnahmezeiten=lambda fotos: {}, speicher=self.speicher)
+        b = to.Takeout(zips, aufnahmezeiten=lambda fotos, stopp=None: {}, speicher=self.speicher)
         self.addCleanup(b.schliessen)
         b.anmelden()
         self.assertEqual(a.alben(), b.alben())
@@ -184,6 +186,172 @@ class Lesen(unittest.TestCase):
         for quelle in (leer, os.path.join(self.tmp, "fehlt"), ""):
             with self.assertRaises(db.DienstFehler):
                 to.Takeout(quelle).anmelden()
+
+
+class Durchsicht(unittest.TestCase):
+    """Fälle aus der Code-Durchsicht vom 19.12.2026, je einer pro behobenem Punkt."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def t(self, quelle, zeiten=None):
+        t = to.Takeout(quelle, aufnahmezeiten=zeiten or (lambda fotos, stopp=None: {}),
+                       speicher=os.path.join(self.tmp, "gemerkt.json"))
+        self.addCleanup(t.schliessen)
+        t.anmelden()
+        return t
+
+    def pc(self, name, inhalt):
+        p = os.path.join(self.tmp, "PC", name)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "wb") as f:
+            f.write(inhalt)
+        return p
+
+    def test_1_teile_einzeln_entpackt(self):
+        """Windows entpackt jeden Teil in einen eigenen Ordner; Foto in Teil 1, seine Angaben in Teil 2."""
+        q = os.path.join(self.tmp, "Export")
+        e1 = Export(os.path.join(q, "takeout-20261219T000000Z-001"))
+        e2 = Export(os.path.join(q, "takeout-20261219T000000Z-002"))
+        e1.foto("Photos from 2019", "IMG_1.jpg", b"eins")
+        e1.foto("Wien", "IMG_1.jpg", b"eins", json_ja=False)
+        os.makedirs(os.path.join(e2.basis, "Wien"))
+        with open(os.path.join(e2.basis, "Wien", "IMG_1.jpg.supplemental-metadata.json"), "w", encoding="utf-8") as f:
+            json.dump({"title": "IMG_1.jpg", "photoTakenTime": zeit(1557583402)}, f)
+        e2.album("Wien", "Wien")
+        t = self.t(q)
+        self.assertEqual(t.alben(), ["Wien"])
+        self.assertEqual(len({d.schluessel for d in t._dateien}), 1)              # alle Kopien: eine ID
+        p = self.pc("IMG_1.jpg", b"eins")
+        self.assertIn(t.finden([p])[p].id, t.album_inhalt("Wien"))
+
+    def test_2_bearbeitete_fassung_am_pc(self):
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        for o in ("Photos from 2019", "Wien"):
+            e.foto(o, "IMG_2.jpg", b"original")
+            e.foto(o, "IMG_2-edited.jpg", b"bearbeitet", json_ja=False)
+        e.album("Wien", "Wien")
+        t = self.t(q)
+        self.assertEqual(list(t.album_inhalt("Wien").values()), ["IMG_2.jpg"])
+        for name, inhalt in (("IMG_2-edited.jpg", b"bearbeitet"), ("IMG_2.jpg", b"original")):
+            p = self.pc(name, inhalt)
+            self.assertIn(t.finden([p])[p].id, t.album_inhalt("Wien"), name)
+
+    def test_2b_bearbeitung_nimmt_original_keine_angaben_weg(self):
+        lang = "Screenshot_20190511-140322_Ein sehr langerN"              # 43 Zeichen: „-edited“ wird zu „-edi“
+        self.assertEqual(len(lang) + 4, to.NAMENSGRENZE)
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        e.foto("Wien", lang + ".jpg", b"o", json_name=lang[:40] + ".json", titel="Screenshot_20190511-140322_Ein sehr langer Name.jpg")
+        e.foto("Wien", lang + "-edi.jpg", b"b", json_ja=False)
+        e.album("Wien", "Wien")
+        self.assertEqual(list(self.t(q).album_inhalt("Wien").values()), ["Screenshot_20190511-140322_Ein sehr langer Name.jpg"])
+
+    def test_3_fremde_ordner_sind_keine_alben(self):
+        q = os.path.join(self.tmp, "Downloads")
+        e = Export(q)
+        e.foto("Wien", "IMG_1.jpg", b"eins")
+        e.album("Wien", "Wien")
+        for teile, name in ((("Bewerbungsfotos",), "portrait.jpg"), (("Software", "icons"), "logo.png")):
+            os.makedirs(os.path.join(q, *teile))
+            with open(os.path.join(q, *teile, name), "wb") as f:
+                f.write(b"fremd")
+        t = self.t(q)
+        self.assertEqual(t.alben(), ["Wien"])
+        self.assertEqual([d.name for d in t._dateien], ["IMG_1.jpg"])
+        # ein direkt gewählter Ordner „Google Fotos“ (ohne „Takeout“ darüber) gilt weiter
+        self.assertEqual(self.t(e.basis).alben(), ["Wien"])
+
+    def test_4_kurze_namen_mit_bindestrich(self):
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        for name, inhalt, ts in (("Party.jpg", b"A", 1), ("Party-e.jpg", b"B", 2), ("Urlaub.jpg", b"C", 3),
+                                 ("Urlaub-b.jpg", b"D", 4), ("Fest.jpg", b"E", 5)):
+            e.foto("Fest", name, inhalt, ts=ts)
+        e.foto("Fest", "Fest-ed.jpg", b"F", json_ja=False)                # ohne Angaben, aber kurzer Name: eigenes Foto
+        e.album("Fest", "Fest")
+        self.assertEqual(sorted(self.t(q).album_inhalt("Fest").values()),
+                         ["Fest-ed.jpg", "Fest.jpg", "Party-e.jpg", "Party.jpg", "Urlaub-b.jpg", "Urlaub.jpg"])
+        self.assertIsNone(to._original_von("Party-e.jpg", {"Party.jpg"}))
+        lang = "x" * (to.NAMENSGRENZE - 4) + "-ed"
+        self.assertEqual(to._original_von(lang + ".jpg", {"x" * (to.NAMENSGRENZE - 4) + ".jpg"}),
+                         "x" * (to.NAMENSGRENZE - 4) + ".jpg")
+
+    def test_5_zeit_eine_sekunde_frueher(self):
+        self.assertTrue(to.zeit_passt("2019:05:11 16:03:21", 1557583402))
+        self.assertTrue(to.zeit_passt("2019:05:11 16:03:23", 1557583402))
+        self.assertTrue(to.zeit_passt("2019:05:12 04:03:21", 1557583402))          # +14 h, 1 s früher
+        self.assertFalse(to.zeit_passt("2019:05:11 16:03:19", 1557583402))
+
+    def test_6_platzhalter_mit_auswahl(self):
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        e.foto("Wien", "IMG_6.jpg", b"sechs")
+        e.album("Wien", "Wien")
+        t = self.t(q)
+        p = self.pc("IMG_6.jpg.nextcloud", b"")
+        namen = {to._klein(n) for n in t.album_inhalt("Wien").values()}
+        erg = t.finden([p], online={p}, auswahl=lambda n: to._klein(n) in namen)
+        self.assertIn(erg[p].id, t.album_inhalt("Wien"))
+
+    def test_7_zip_wird_wieder_geschlossen(self):
+        zq = os.path.join(self.tmp, "Zips")
+        os.makedirs(zq)
+        z = os.path.join(zq, "takeout-001.zip")
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr("Takeout/Google Fotos/Wien/metadata.json", json.dumps({"title": "Wien"}))
+            f.writestr("Takeout/Google Fotos/Wien/a.jpg", b"aaaa")
+            f.writestr("Takeout/Google Fotos/Wien/a.jpg.supplemental-metadata.json",
+                       json.dumps({"title": "a.jpg", "photoTakenTime": zeit(5)}))
+        t = self.t(zq)
+        self.assertEqual(t._zips, {})                                            # nach anmelden()
+        p = self.pc("umbenannt.jpg", b"aaaa")                                    # Bytes-Vergleich liest aus der ZIP
+        self.assertIn(t.finden([p])[p].id, t.album_inhalt("Wien"))
+        self.assertEqual(t._zips, {})                                            # nach finden()
+        os.rename(z, z + ".weg")                                                 # unter Windows nur möglich, wenn zu
+
+    def test_8_stoppen_beim_einlesen_und_exiftool(self):
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        for i in range(to.MELDEN_ALLE):
+            e.foto("Photos from 2019", f"IMG_{i}.jpg", bytes([i % 256]) * (i + 1))
+        e.album("Wien", "Wien")
+        e.foto("Wien", "IMG_0.jpg", b"\0")
+
+        class Halt(Exception):
+            pass
+        gemeldet = []
+
+        def weiter(i, n):
+            gemeldet.append((i, n))
+            if i >= to.MELDEN_ALLE:
+                raise Halt
+        t = to.Takeout(q, speicher=os.path.join(self.tmp, "g.json"))
+        t.beobachten(weiter, lambda: True)
+        with self.assertRaises(Halt):
+            t.anmelden()
+        self.assertEqual(gemeldet[0][0], 0)
+        self.assertEqual(t._zips, {})
+        # ExifTool bekommt die Stopp-Abfrage
+        erhalten = []
+        t = self.t(q, zeiten=lambda fotos, stopp=None: erhalten.append(stopp) or {})
+        t.beobachten(lambda i, n: None, lambda: "stopp")
+        t.finden([self.pc("IMG_0.jpg", b"anders gross")])
+        self.assertEqual([s() for s in erhalten], ["stopp"])
+
+    def test_9_fotos_nach_takeout_ohne_zu_lesen(self):
+        import dienste
+        import uebertragung as ue
+        gelesen = []
+        alt = dienste.verbinden
+        self.addCleanup(setattr, dienste, "verbinden", alt)
+        dienste.verbinden = lambda *a, **k: gelesen.append(a) or alt(*a, **k)
+        os.makedirs(os.path.join(self.tmp, "Bilder"))
+        with self.assertRaises(db.NurLesen):
+            ue.pruefen(os.path.join(self.tmp, "gibt es nicht"), "", "", os.path.join(self.tmp, "Bilder"), [], art="takeout")
+        self.assertEqual(gelesen, [])
 
 
 class Ablauf(unittest.TestCase):

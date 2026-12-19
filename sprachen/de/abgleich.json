@@ -13,7 +13,8 @@
     "zuordnen": "Fotos am PC werden zugeordnet",
     "schreiben": "Album-Tags werden geschrieben",
     "kontrolle": "Geschriebene Fotos werden kontrolliert …",
-    "umbenennen": "Album in Nextcloud wird umbenannt …"
+    "umbenennen": "Album in Nextcloud wird umbenannt …",
+    "export_lesen": "Google-Takeout-Export wird gelesen"
   },
   "grund": {
     "noch_nicht": "noch nicht in Nextcloud",

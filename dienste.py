@@ -7,6 +7,7 @@ import dienst_basis as db
 import nc_schnittstelle as nc
 
 ARTEN = ("nextcloud", "takeout")
+NUR_LESEN = {"takeout"}                         # Dienste, bei denen „Fotos → Dienst“ nicht geht
 
 
 def _art(art):
@@ -30,3 +31,7 @@ def verbinden(art, server, benutzer, passwort, angaben=()):
         return nc.Nextcloud(server, benutzer, passwort, konten=angaben)
     import takeout                                   # nur laden, wenn gebraucht
     return takeout.Takeout(os.path.expanduser(server or ""))
+
+
+def nur_lesen(art):
+    return _art(art) in NUR_LESEN
