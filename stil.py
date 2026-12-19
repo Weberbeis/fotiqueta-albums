@@ -281,8 +281,10 @@ def karte(eltern, titel, hilfe=None, untertitel=None):
     kopf.pack(fill="x", padx=px(14), pady=(px(10), 0))
     k.titel = tk.Label(kopf, text=titel, font=(SCHRIFT, 10, "bold"), fg=AKZENT_DUNKEL, bg=KARTE)
     k.titel.pack(side="left")
+    k.frage = None
     if hilfe:
-        frage(kopf, hilfe).pack(side="left", padx=px(8))
+        k.frage = frage(kopf, hilfe)
+        k.frage.pack(side="left", padx=px(8))
     if untertitel:
         tk.Label(k, text=untertitel, font=(SCHRIFT, 9), fg=GRAU, bg=KARTE, anchor="w", justify="left").pack(
             fill="x", padx=px(14), pady=(px(4), 0))
@@ -309,8 +311,10 @@ def seitenkopf(eltern, symbol_name, titel, untertitel):
     k.columnconfigure(0, minsize=px(38))
     zeichen, schrift = symbol(k, symbol_name, 17)
     tk.Label(k, text=zeichen, font=schrift, fg=TITEL_BLAU, bg=BG).grid(row=0, column=0, sticky="w")
-    tk.Label(k, text=titel, font=(SCHRIFT, 17, "bold"), fg=TITEL_BLAU, bg=BG).grid(row=0, column=1, sticky="w")
-    tk.Label(k, text=untertitel, font=(SCHRIFT, 9), fg=GRAU, bg=BG).grid(row=1, column=1, sticky="w", pady=(2, 0))
+    k.titel = tk.Label(k, text=titel, font=(SCHRIFT, 17, "bold"), fg=TITEL_BLAU, bg=BG)
+    k.titel.grid(row=0, column=1, sticky="w")
+    k.unter = tk.Label(k, text=untertitel, font=(SCHRIFT, 9), fg=GRAU, bg=BG)
+    k.unter.grid(row=1, column=1, sticky="w", pady=(2, 0))
     return k
 
 
@@ -361,6 +365,10 @@ class Menue(tk.Frame):
         z.configure(highlightbackground=bg)
         s.configure(fg="white" if an else TEXT)
         t.configure(fg="white" if an else TEXT, font=(SCHRIFT, 10, "bold" if an else "normal"))
+
+    def titel(self, schl, text):
+        """Titel eines Eintrags ändern (z. B. „Fotos → Google Fotos“ nach dem Wechsel der Verbindung)"""
+        self.teile[schl][2].configure(text=text)
 
     def waehlen(self, schl):
         self.aktiv = schl

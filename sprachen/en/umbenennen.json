@@ -4,7 +4,7 @@
   "info": "Continue with “Read albums”. This only reads.",
   "titel": "Albums",
   "unter": "View and rename all albums.",
-  "karte": "Albums in photos and Nextcloud",
+  "karte": "Albums in photos and {dienst}",
   "einlesen": "Read albums",
   "umbenennen": "Rename …",
   "neuer_name": "New name:",
@@ -12,7 +12,7 @@
     "album": "Album",
     "ober": "Parent album",
     "fotos": "Photos with album tag",
-    "wolke": "Photos in Nextcloud"
+    "wolke": "Photos in {dienst}"
   },
   "liest": "Reading albums. This only reads.",
   "gestoppt": "Reading stopped.",
@@ -48,5 +48,6 @@
     "eins": "1 photo still has the old name.",
     "mehr": "{anzahl} photos still have the old name."
   },
-  "fertigmachen": "To finish: read the albums again and rename “{alt}” to “{neu}” once more."
+  "fertigmachen": "To finish: read the albums again and rename “{alt}” to “{neu}” once more.",
+  "nur_lesen": "Renaming only works with services in which the program can change albums. {dienst} is only read here."
 }

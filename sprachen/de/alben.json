@@ -4,21 +4,21 @@
   "keine": "Auswahl aufheben",
   "hilfe": {
     "hin": "Der Albumname ist die letzte Ebene des Album-Tags: „Venezuela › Venezuela 2019“ wird zu „Venezuela 2019“. Nextcloud verknüpft die Fotos nur mit dem Album, es entstehen keine Kopien. Wird ein Tag später entfernt, bleibt das Foto trotzdem im Nextcloud-Album.",
-    "zurueck": "Für Alben, die Sie in Nextcloud oder am Handy angelegt haben: Das Programm schreibt den Album-Tag „Album/Name“ in die Fotos am PC, genau wie Fotiqueta. Es kommen nur Tags dazu, keine fallen weg, und das Dateidatum bleibt."
+    "zurueck": "Für Alben, die Sie in {dienst} oder am Handy angelegt haben: Das Programm schreibt den Album-Tag „Album/Name“ in die Fotos am PC, genau wie Fotiqueta. Es kommen nur Tags dazu, keine fallen weg, und das Dateidatum bleibt."
   },
   "hin": {
-    "titel": "Fotos → Nextcloud",
+    "titel": "Fotos → {dienst}",
     "start": "▶  Übertragen",
-    "stand": "In Nextcloud",
+    "stand": "In {dienst}",
     "da": "schon drin",
-    "unter": "Legt aus den Album-Tags Ihrer Fotos Alben in Nextcloud an. Ihre Fotos bleiben unverändert."
+    "unter": "Legt aus den Album-Tags Ihrer Fotos Alben in {dienst} an. Ihre Fotos bleiben unverändert."
   },
   "zurueck": {
-    "titel": "Nextcloud → Fotos",
+    "titel": "{dienst} → Fotos",
     "start": "▶  In die Fotos schreiben …",
     "stand": "Album-Tag",
     "da": "schon mit Tag",
-    "unter": "Schreibt Alben aus Nextcloud als Album-Tag in Ihre Fotos. Jedes Foto wird vorher gesichert."
+    "unter": "Schreibt Alben aus {dienst} als Album-Tag in Ihre Fotos. Jedes Foto wird vorher gesichert."
   },
   "info": "Weiter mit „Prüfen“. Beim Prüfen wird nur gelesen.",
   "karte": "Alben",
@@ -56,7 +56,7 @@
   "pruefen_gestoppt": "Prüfen gestoppt. Es wurde nichts geändert.",
   "nichts_geaendert": "Es wurde nichts geändert.",
   "plan": {
-    "keine_alben": "In Nextcloud gibt es keine Alben.",
+    "keine_alben": "In {dienst} gibt es keine Alben.",
     "zurueck_neu": "Geprüft, noch nichts geändert. „In die Fotos schreiben …“ setzt {tags} für {alben}.",
     "zurueck_offen": "Geprüft, noch nichts geändert. Bei {alben} fehlt Fotos der Album-Tag. Ein Klick auf eine Zeile wählt ein Album aus.",
     "zurueck_nichts": "Nichts zu schreiben. Alle gefundenen Fotos haben ihren Album-Tag schon.",
@@ -112,5 +112,6 @@
     "foto": "Foto (im gewählten Ordner)",
     "album": "Album",
     "grund": "Grund"
-  }
+  },
+  "nur_lesen": "Aus {dienst} liest das Programm nur, Alben kann es dort nicht anlegen. Für diese Verbindung gibt es „{zurueck}“."
 }

@@ -1,15 +1,17 @@
-"""Nextcloud-Alben: gespeicherte Nextcloud-Verbindungen.
+"""Fotiqueta Albums: gespeicherte Verbindungen zu Fotodiensten (Nextcloud, Google Fotos über einen Takeout-Export).
 
-Name, Server, Benutzername und Fotoordner stehen in der Einstellungsdatei (merker.py). Das App-Passwort steht dort NIE: Es liegt
+Art, Name, Server (bei Takeout: der Export), Benutzername und Fotoordner stehen in der Einstellungsdatei (merker.py). Das App-Passwort steht dort NIE: Es liegt
 auf Wunsch in der Windows-Anmeldeinformationsverwaltung (tresor.py, je Verbindung ein Eintrag „Nextcloud-Alben/<Kennung>“),
 sonst nur im Arbeitsspeicher bis zum Programmende."""
+import os
 import uuid
 
 import merker
 import nc_schnittstelle as nc
 import tresor
 
-FELDER = ("id", "name", "server", "benutzer", "ordner")
+FELDER = ("id", "name", "server", "benutzer", "ordner", "art")
+OHNE_PASSWORT = {"takeout"}                          # Dienste ohne Anmeldung (nur ein Export auf dem PC)
 
 
 class Verbindungen:
@@ -28,7 +30,9 @@ class Verbindungen:
             for v in werte["verbindungen"]:
                 if isinstance(v, dict) and all(isinstance(v.get(f, ""), str) for f in FELDER) and v.get("id") and v["id"] not in gesehen:
                     gesehen.add(v["id"])
-                    self.liste.append({f: v.get(f, "") for f in FELDER} | {"merken": bool(v.get("merken"))})
+                    neu = {f: v.get(f, "") for f in FELDER} | {"merken": bool(v.get("merken"))}
+                    neu["art"] = neu["art"] or "nextcloud"          # Verbindungen von vor dem 19.12.2026
+                    self.liste.append(neu)
             self.aktiv_id = werte.get("aktiv") if werte.get("aktiv") in gesehen else (self.liste[0]["id"] if self.liste else None)
         else:
             self._uebernehmen(werte, konten)
@@ -48,7 +52,7 @@ class Verbindungen:
             if not server:
                 continue
             v = {"id": uuid.uuid4().hex[:8], "name": self.freier_name(self._adresse(server).split("://")[-1]),
-                 "server": self._adresse(server), "benutzer": benutzer, "ordner": "", "merken": False}
+                 "server": self._adresse(server), "benutzer": benutzer, "ordner": "", "merken": False, "art": "nextcloud"}
             self.liste.append(v)
             if passwort:
                 self._sitzung[v["id"]] = passwort
@@ -97,18 +101,38 @@ class Verbindungen:
             neu = f"{name} ({n})"
         return neu
 
-    def doppelt(self, server, benutzer, ausser=None):
-        """Andere Verbindung mit demselben Server und Benutzer, oder None"""
-        return next((v for v in self.liste if v["id"] != ausser and v["server"] == server
+    def doppelt(self, server, benutzer, ausser=None, art="nextcloud"):
+        """Andere Verbindung derselben Art mit demselben Server (Export) und Benutzer, oder None"""
+        gleich = (lambda a, b: os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))) \
+            if art in OHNE_PASSWORT else (lambda a, b: a == b)
+        return next((v for v in self.liste if v["id"] != ausser and v["art"] == art and gleich(v["server"], server)
                      and v["benutzer"].casefold() == benutzer.casefold()), None)
 
-    def aufnehmen(self, kennung, name, server, benutzer, passwort, merken):
+    def ordner_belegt(self, ordner, ausser=None):
+        """Nur ein Dienst je Bilderordner (Nutzer 19.12.2026): andere Verbindung, deren Fotoordner gleich ist oder darin bzw.
+        darüber liegt, oder None"""
+        if not ordner:
+            return None
+        def norm(o):
+            return os.path.normcase(os.path.abspath(o)).rstrip("\\/") + os.sep
+        mein = norm(ordner)
+        return next((v for v in self.liste if v["id"] != ausser and v["ordner"]
+                     and (mein.startswith(norm(v["ordner"])) or norm(v["ordner"]).startswith(mein))), None)
+
+    def bereit(self, kennung):
+        """Kann die Verbindung arbeiten? Nextcloud braucht das App-Passwort, Takeout nichts."""
+        v = self.nach_id(kennung)
+        return bool(v) and (v["art"] in OHNE_PASSWORT or bool(self.passwort(kennung)))
+
+    def aufnehmen(self, kennung, name, server, benutzer, passwort, merken, art="nextcloud"):
         """Neu (kennung None) oder geändert. -> (Verbindung, hat Windows das Passwort gespeichert bzw. gelöscht?)"""
         v = self.nach_id(kennung)
         if v is None:
             v = {"id": uuid.uuid4().hex[:8], "ordner": ""}
             self.liste.append(v)
-        v.update(name=name, server=server, benutzer=benutzer)
+        v.update(name=name, server=server, benutzer=benutzer, art=art)
+        if art in OHNE_PASSWORT:
+            passwort, merken = "", False
         self._sitzung[v["id"]] = passwort
         ok = True
         if merken:

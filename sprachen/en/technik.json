@@ -44,5 +44,12 @@
     "unlesbar": "The folder details in “{ordner}” cannot be read right now ({art}).",
     "nicht_geaendert": "The folder details in “{ordner}” could not be changed ({art})."
   },
-  "verknuepfung": "Sync album tags from the photos with albums in Nextcloud"
+  "verknuepfung": "Sync album tags from the photos with albums in Nextcloud",
+  "takeout": {
+    "_info": "Google Photos via a Takeout export (read only)",
+    "quelle_fehlt": "The Takeout export does not exist: {pfad}",
+    "kein_export": "No Google Photos export was found here. Choose the unpacked Takeout folder or the folder with the ZIP files.",
+    "album_fehlt": "The album “{name}” is not in the export.",
+    "zip_unlesbar": "ZIP file cannot be read: {name}"
+  }
 }

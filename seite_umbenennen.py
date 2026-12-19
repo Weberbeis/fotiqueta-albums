@@ -19,7 +19,7 @@ class UmbenennenSeite(tk.Frame):
         self.app, self.stand, self.alben = app, None, []
         px = S.px
         S.seitenkopf(self, "album", T("titel"), T("unter")).pack(fill="x", padx=px(28), pady=(px(16), px(8)))
-        k = S.karte(self, T("karte"), T("hilfe"))
+        self.karte = k = S.karte(self, T("karte", dienst=app.dienst()), T("hilfe"))
         k.pack(fill="both", expand=True, padx=px(24), pady=(0, px(16)))
         self.meldung = S.Meldung(k.innen)
         self.meldung.pack(fill="x", pady=(0, px(8)))
@@ -47,7 +47,7 @@ class UmbenennenSeite(tk.Frame):
         self.liste = t = ttk.Treeview(tabelle, columns=("ober", "fotos", "wolke"), show="tree headings", height=3, selectmode="browse")
         for s, titel, b in (("#0", "album", 320), ("ober", "ober", 220), ("fotos", "fotos", 150), ("wolke", "wolke", 150)):
             rechts = s in ("fotos", "wolke")
-            t.heading(s, text=T("spalten", titel), anchor="e" if rechts else "w")
+            t.heading(s, text=T("spalten", titel, dienst=app.dienst()), anchor="e" if rechts else "w")
             t.column(s, width=px(b), minwidth=px(80), anchor="e" if rechts else "w", stretch=not rechts)
         rollen = ttk.Scrollbar(tabelle, orient="vertical", command=t.yview)
         t.configure(yscrollcommand=S.balken_bei_bedarf(rollen, t))
@@ -90,7 +90,18 @@ class UmbenennenSeite(tk.Frame):
         frei, a = not self.app.laeuft, self._wahl()
         hier = self.app.arbeitet is self
         bereit = bool(frei and a and self.name.get().strip() not in ("", a["name"]))
-        S.an(self.k_lesen, frei and self.app.ordner.get() and self.app.verbindungen.aktiv)
+        geht, dienst = not self.app.nur_lesen(), self.app.dienst()     # Google Fotos (Takeout): nichts umbenennen
+        S.an(self.k_lesen, frei and geht and self.app.ordner.get() and self.app.verbindungen.aktiv)
+        self.karte.titel.configure(text=T("karte", dienst=dienst))
+        self.liste.heading("wolke", text=T("spalten", "wolke", dienst=dienst))
+        if not geht and not hier:
+            text = T("nur_lesen", dienst=dienst)
+            if self.meldung.text.cget("text") != text:
+                self._nur_lesen_text = text
+                self.meldung.setzen("hinweis", text)
+        elif getattr(self, "_nur_lesen_text", None):
+            self._nur_lesen_text = None
+            self.meldung.setzen("info", T("info"))
         self.k_lesen.configure(style="TButton" if self.stand else "Primaer.TButton")
         S.an(self.feld, frei and a)
         S.an(self.k_name, bereit)

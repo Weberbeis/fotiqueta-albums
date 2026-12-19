@@ -1,4 +1,5 @@
-"""Nextcloud-Alben: die Seiten „Fotos → Nextcloud“ und „Nextcloud → Fotos“ (gleicher Aufbau, eigener Stand je Seite)."""
+"""Fotiqueta Albums: die Seiten „Fotos → Dienst“ und „Dienst → Fotos“ (gleicher Aufbau, eigener Stand je Seite). Dienst =
+Nextcloud oder Google Fotos (Takeout, nur „Google Fotos → Fotos“)."""
 import os
 import tkinter as tk
 from tkinter import ttk
@@ -13,11 +14,11 @@ T = sprache.bereich("alben")
 W = sprache.anzahl
 
 
-def texte(zurueck):
+def texte(zurueck, dienst="Nextcloud"):
     """Überschriften der Seite; erst zur Laufzeit gelesen, denn die Sprache steht beim Laden des Moduls noch nicht fest"""
     seite = "zurueck" if zurueck else "hin"
-    return {s: T(seite, s) for s in ("titel", "start", "stand", "da", "unter")} | {"symbol": "runter" if zurueck else "hoch",
-                                                                                    "hilfe": T("hilfe", seite), "info": T("info")}
+    return {s: T(seite, s, dienst=dienst) for s in ("titel", "start", "stand", "da", "unter")} | {
+        "symbol": "runter" if zurueck else "hoch", "hilfe": T("hilfe", seite, dienst=dienst), "info": T("info")}
 
 
 class AlbenSeite(tk.Frame):
@@ -28,10 +29,12 @@ class AlbenSeite(tk.Frame):
         super().__init__(eltern, bg=S.BG)
         self.app, self.zurueck, self.schluessel = app, zurueck, "zurueck" if zurueck else "hin"
         self.stand, self.uebertraegt, self.meldung_text, self.listenfenster = None, False, "", None
-        px, t = S.px, texte(zurueck)
-        S.seitenkopf(self, t["symbol"], t["titel"], t["unter"]).pack(fill="x", padx=px(28), pady=(px(16), px(8)))
+        px, t = S.px, texte(zurueck, app.dienst())
+        self.dienst_jetzt = app.dienst()
+        self.kopf = S.seitenkopf(self, t["symbol"], t["titel"], t["unter"])
+        self.kopf.pack(fill="x", padx=px(28), pady=(px(16), px(8)))
         self._unten()                                # vor der Mitte, damit die Knöpfe auch im kleinen Fenster sichtbar bleiben
-        k = S.karte(self, T("karte"), t["hilfe"])
+        self.karte = k = S.karte(self, T("karte"), t["hilfe"])
         k.pack(fill="both", expand=True, padx=px(24), pady=(0, px(12)))
         self.meldung = S.Meldung(k.innen)
         self.meldung.pack(fill="x", pady=(0, px(8)))
@@ -62,7 +65,7 @@ class AlbenSeite(tk.Frame):
         self._zahlen()
 
     def _unten(self):
-        px, t = S.px, texte(self.zurueck)
+        px, t = S.px, texte(self.zurueck, self.app.dienst())
         u = tk.Frame(self, bg=S.KARTE, highlightthickness=1, highlightbackground=S.RAND, highlightcolor=S.RAND)
         u.pack(side="bottom", fill="x")
         akt = tk.Frame(u, bg=S.KARTE)
@@ -101,7 +104,8 @@ class AlbenSeite(tk.Frame):
         """Die gerade sinnvolle Aktion ist blau, was nichts bewirken würde, ist grau (Designregel von Fotiqueta)."""
         laeuft, hier = self.app.laeuft, self.app.arbeitet is self
         bereit = not laeuft and bool(self._gewaehlt()[1])
-        S.an(self.k_pruefen, not laeuft and self.app.ordner.get() and self.app.verbindungen.aktiv)
+        geht = self.zurueck or not self.app.nur_lesen()
+        S.an(self.k_pruefen, not laeuft and geht and self.app.ordner.get() and self.app.verbindungen.aktiv)
         S.an(self.k_start, bereit)
         self.k_pruefen.configure(style="Gross.TButton" if bereit else "Gross.Primaer.TButton")
         self.k_start.configure(style="Gross.Primaer.TButton" if bereit else "Gross.TButton")
@@ -154,9 +158,30 @@ class AlbenSeite(tk.Frame):
             self.liste.item(str(nr), **self._zeile(a))
 
     def auffrischen(self):
+        self._dienst_zeigen()
         self.zeigen()
         self._zahlen()
         self.knoepfe()
+
+    def _dienst_zeigen(self):
+        """Titel und Hilfe nennen den Dienst der aktiven Verbindung; „Fotos → Google Fotos“ sagt, dass es nicht geht."""
+        dienst = self.app.dienst()
+        if dienst != self.dienst_jetzt:
+            self.dienst_jetzt, t = dienst, texte(self.zurueck, dienst)
+            self.kopf.titel.configure(text=t["titel"])
+            self.kopf.unter.configure(text=t["unter"])
+            if self.karte.frage is not None:
+                self.karte.frage.hinweis.text = t["hilfe"]
+            self.liste.heading("stand", text=t["stand"])
+        if not self.zurueck and self.app.nur_lesen() and not self.stand:
+            text = T("nur_lesen", dienst=dienst, zurueck=texte(True, dienst)["titel"])
+            if self.meldung_text != text:
+                self.melde("hinweis", text)
+                self.nur_lesen_gezeigt = True
+        elif getattr(self, "nur_lesen_gezeigt", False):        # wieder ein Dienst, der Alben anlegen kann
+            self.nur_lesen_gezeigt = False
+            if not self.stand:
+                self.melde("info", T("info"))
 
     def schild(self):
         """Stand fürs Menü: (Text, Art)"""
@@ -222,9 +247,9 @@ class AlbenSeite(tk.Frame):
         self.stand, self.uebertraegt = None, False
         self.auffrischen()
         self.melde("info", T("wird_geprueft"))
-        aufruf, ordner = ue.pruefen_zurueck if self.zurueck else ue.pruefen, self.app.ordner.get()
+        aufruf, ordner, art = ue.pruefen_zurueck if self.zurueck else ue.pruefen, self.app.ordner.get(), self.app.art()
         self.app.arbeiten(self, lambda melden, stopp: aufruf(*zugang, ordner, self.app.konten, melden, stopp,
-                                                             self.app.verbunden_melden), self._geprueft)
+                                                             self.app.verbunden_melden, art), self._geprueft)
 
     def _geprueft(self, stand, fehler):
         self.balken["value"] = 0
@@ -244,7 +269,7 @@ class AlbenSeite(tk.Frame):
         alben, neu = self._gewaehlt()
         offen, aus = self._waehlbar(), ue.summen(s)["aus"]
         if not s["alben"]:
-            return self.melde("hinweis", T("plan", "keine_alben"))
+            return self.melde("hinweis", T("plan", "keine_alben", dienst=self.app.dienst()))
         if neu:
             text = T("plan", "zurueck_neu", tags=W("album_tag", neu), alben=W("album", alben))
         elif offen:

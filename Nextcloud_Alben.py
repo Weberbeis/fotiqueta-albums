@@ -12,6 +12,7 @@ from tkinter import filedialog, ttk
 
 import aktualisierung
 import album_tags as at
+import dienst_basis as db
 import merker
 import nc_schnittstelle as nc
 import sicherung
@@ -59,7 +60,7 @@ class App:
         self._kopf()
         mitte = tk.Frame(root, bg=S.BG)
         mitte.pack(fill="both", expand=True)
-        self.menue = S.Menue(mitte, [(k, s, T("seiten", k), g) for k, s, g in SEITEN], self.zeige)
+        self.menue = S.Menue(mitte, [(k, s, T("seiten", k, dienst=self.dienst(kurz=True)), g) for k, s, g in SEITEN], self.zeige)
         self.menue.pack(side="left", fill="y")
         self.flaeche = tk.Frame(mitte, bg=S.BG)
         self.flaeche.pack(side="left", fill="both", expand=True)
@@ -71,7 +72,8 @@ class App:
         self.exiftool_pruefen()
         self.verbunden(None)
         self.auffrischen()
-        self.zeige("hin" if self.verbindungen.aktiv and self.verbindungen.passwort(self.verbindungen.aktiv_id) else "verbindungen")
+        start = "zurueck" if self.nur_lesen() else "hin"
+        self.zeige(start if self.verbindungen.bereit(self.verbindungen.aktiv_id) else "verbindungen")
         self.verbindung_proben()
         self.seiten["sicherungen"].einlesen()        # Zahl im Menü
         # im Explorer gelöschte Verknüpfung, neuer Lauf in Fotiqueta: beim Zurückkommen stimmt die Anzeige wieder
@@ -156,6 +158,8 @@ class App:
         self.auswahl.set(v.aktiv["name"] if v.aktiv else T("keine_verbindung_liste"))
         self.auswahl.configure(state="readonly" if v.liste and not self.laeuft else "disabled")
         S.an(self.k_ordner, not self.laeuft)
+        for k in ("hin", "zurueck"):
+            self.menue.titel(k, T("seiten", k, dienst=self.dienst(kurz=True)))
         for s in self.seiten.values():
             s.auffrischen()
         self._schilder()
@@ -164,7 +168,7 @@ class App:
         for k in ("hin", "zurueck"):
             self.menue.schild(k, *self.seiten[k].schild())
         v = self.verbindungen
-        fehlt = not v.aktiv or not v.passwort(v.aktiv_id)
+        fehlt = not v.bereit(v.aktiv_id)
         self.menue.schild("verbindungen", *(("!", "hinweis") if fehlt else (None, None)))
         if self.arbeitet:
             self.menue.schild(self.arbeitet.schluessel, "…", "arbeit")
@@ -182,6 +186,10 @@ class App:
         start = self.ordner.get() or next((o for o in client if os.path.isdir(o)), None)
         o = filedialog.askdirectory(parent=self.root, title=T("ordner_waehlen"), initialdir=start, mustexist=True)
         if o:
+            belegt = self.verbindungen.ordner_belegt(os.path.normpath(o), self.verbindungen.aktiv_id)
+            if belegt:
+                return S.rueckfrage(self.root, T("ordner_waehlen"), [("text", T("ordner_belegt", name=belegt["name"]))], None,
+                                    sprache.text("allgemein", "schliessen"), stufe="gelb")
             self.ordner.set(os.path.normpath(o))
             if self.verbindungen.aktiv:
                 self.verbindungen.aktiv["ordner"] = self.ordner.get()
@@ -244,7 +252,8 @@ class App:
         """Andere oder geänderte Verbindung: alte Prüfungen gelten nicht mehr. version = gerade schon erfolgreich angemeldet"""
         self._probe += 1                             # eine noch laufende Probe gilt der alten Verbindung
         ordner = self.ordner.get()
-        if self.verbindungen.aktiv and not self.verbindungen.aktiv["ordner"] and version and ordner:
+        if self.verbindungen.aktiv and not self.verbindungen.aktiv["ordner"] and version and ordner \
+                and not self.verbindungen.ordner_belegt(ordner, self.verbindungen.aktiv_id):
             self.verbindungen.aktiv["ordner"] = ordner       # zuerst Ordner gewählt, dann erst die Verbindung angelegt
             self.verbindungen.speichern()
         self._ordner_laden()
@@ -258,11 +267,13 @@ class App:
         """Schild im Kopf: gilt für die gewählte Verbindung."""
         self.version = version
         v = self.verbindungen
-        if version:
+        if version and self.nur_lesen():
+            S.schild(self.nc_schild, T("schild", "takeout"), "ok")
+        elif version:
             S.schild(self.nc_schild, T("schild", "verbunden", version=version), "ok")
         elif fehler:
-            S.schild(self.nc_schild, T("schild", "fehler"), "fehler")
-        elif v.aktiv and v.passwort(v.aktiv_id):
+            S.schild(self.nc_schild, T("schild", "takeout_fehler" if self.nur_lesen() else "fehler"), "fehler")
+        elif v.bereit(v.aktiv_id):
             S.schild(self.nc_schild, T("schild", "noch_nicht"), "grau")
         else:
             S.schild(self.nc_schild, T("schild", "passwort_fehlt" if v.aktiv else "nicht_eingerichtet"), "hinweis")
@@ -274,22 +285,36 @@ class App:
     def verbindung_proben(self):
         """Beim Start und beim Wechsel im Hintergrund anmelden, damit das Schild stimmt. Ein Wechsel macht ältere Proben ungültig."""
         self._probe += 1
-        zugang, nr = self.zugangsdaten(), self._probe
+        zugang, nr, art = self.zugangsdaten(), self._probe, self.art()
         if not zugang:
             return
         S.schild(self.nc_schild, T("schild", "verbindet"), "grau")
 
         def lauf():
             try:
-                self.post.put(("probe", nr, ue.verbinden(*zugang)[1]))
+                self.post.put(("probe", nr, ue.verbinden(*zugang, art)[1]))
             except Exception:                        # die genaue Meldung kommt beim Prüfen
                 self.post.put(("probe", nr, None))
         threading.Thread(target=lauf, daemon=True).start()
 
     def zugangsdaten(self):
+        """(Server, Benutzer, App-Passwort) der aktiven Verbindung, bei Takeout (Export, "", ""); None = es fehlt etwas"""
         v = self.verbindungen.aktiv
-        pw = self.verbindungen.passwort(v["id"]) if v else ""
-        return (v["server"], v["benutzer"], pw) if pw else None
+        if not v or not self.verbindungen.bereit(v["id"]):
+            return None
+        return v["server"], v["benutzer"], self.verbindungen.passwort(v["id"])
+
+    def art(self):
+        """Art des Dienstes der aktiven Verbindung: „nextcloud“ oder „takeout“"""
+        v = self.verbindungen.aktiv
+        return v["art"] if v else "nextcloud"
+
+    def dienst(self, kurz=False):
+        """Name des Dienstes für die Oberfläche (Nextcloud, Google Fotos); kurz fürs schmale Menü (Google)"""
+        return T("dienste_kurz", self.art()) if kurz else ue.dienst_name(self.art())
+
+    def nur_lesen(self):
+        return ue.dienste.nur_lesen(self.art())
 
     def zugang(self):
         """(Server, Benutzer, App-Passwort) oder None; dann steht auf der passenden Seite, was fehlt."""
@@ -335,7 +360,7 @@ class App:
                 erg = aufgabe(lambda text, i=0, n=0: self.post.put(("stand", text, i, n)), self.stopp.is_set)
             except at.Gestoppt:
                 fehler = "gestoppt"
-            except (nc.NcFehler, at.TagFehler, sicherung.SicherungFehler, ue.oa.AngabenFehler) as e:
+            except (db.DienstFehler, at.TagFehler, sicherung.SicherungFehler, ue.oa.AngabenFehler) as e:
                 fehler = str(e)
             except Exception as e:                   # Programmfehler: ohne Einzelheiten, die Daten enthalten könnten
                 ort = traceback.extract_tb(e.__traceback__)[-1]

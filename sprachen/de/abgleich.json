@@ -9,11 +9,12 @@
     "ordner": "Ordner in Nextcloud werden verglichen",
     "alben": "Alben in Nextcloud werden verglichen",
     "nachzaehlen": "{album} wird nachgezählt",
-    "alben_lesen": "Alben in Nextcloud werden gelesen",
+    "alben_lesen": "Alben in {dienst} werden gelesen",
     "zuordnen": "Fotos am PC werden zugeordnet",
     "schreiben": "Album-Tags werden geschrieben",
     "kontrolle": "Geschriebene Fotos werden kontrolliert …",
-    "umbenennen": "Album in Nextcloud wird umbenannt …"
+    "umbenennen": "Album in Nextcloud wird umbenannt …",
+    "export_lesen": "Google-Takeout-Export wird gelesen"
   },
   "grund": {
     "noch_nicht": "noch nicht in Nextcloud",

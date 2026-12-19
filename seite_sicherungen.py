@@ -29,7 +29,8 @@ def vorgang_text(x):
         return T("vorgang", "umbenannt", alt=n["alt"], neu=n["neu"])
     if m:
         return T("vorgang", "umbenannt", alt=m[1], neu=m[2])
-    return T("vorgang", "zurueck") if x["vorgang"] == "Nextcloud → Fotos" else x["vorgang"]
+    gespeichert = {"Nextcloud → Fotos": "zurueck", "Google Fotos → Fotos": "zurueck_takeout"}      # uebertragung.VORGANG_ZURUECK
+    return T("vorgang", gespeichert[x["vorgang"]]) if x["vorgang"] in gespeichert else x["vorgang"]
 
 
 class SicherungenSeite(tk.Frame):

@@ -20,6 +20,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 import aktualisierung
+import dienst_basis as db
+import sicherung as si
 import sprache
 
 T = sprache.bereich("technik")
@@ -36,16 +38,11 @@ FRAGE_NAMEN = (b'<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:
                b'<d:prop><d:resourcetype/></d:prop></d:propfind>')
 
 
-class NcFehler(Exception):
-    """Fehler mit einer Meldung, die der Nutzer versteht. status = HTTP-Nummer oder None (keine Antwort)."""
-
-    def __init__(self, meldung, status=None):
-        super().__init__(meldung)
-        self.status = status
+class NcFehler(db.DienstFehler):
+    """Fehler von Nextcloud mit einer Meldung, die der Nutzer versteht. status = HTTP-Nummer oder None (keine Antwort)."""
 
 
-class Verboten(Exception):
-    """Programmfehler: Eine Anfrage hätte gegen die Sicherheitsregeln verstoßen und wurde nicht gesendet."""
+Verboten = db.Verboten
 
 
 class _KeineUmleitung(urllib.request.HTTPRedirectHandler):
@@ -98,7 +95,10 @@ def _meldung(status):
 
 
 class Nextcloud:
-    def __init__(self, server, benutzer, app_passwort, zeitlimit=ZEITLIMIT):
+    art, name = "nextcloud", "Nextcloud"
+    faehigkeiten = frozenset({"anlegen", "hinzufuegen", "umbenennen"})
+
+    def __init__(self, server, benutzer, app_passwort, zeitlimit=ZEITLIMIT, konten=()):
         self.basis = server_adresse(server)
         benutzer, app_passwort = (benutzer or "").strip(), (app_passwort or "").strip()
         if not benutzer:
@@ -109,6 +109,10 @@ class Nextcloud:
         self._zeitlimit = zeitlimit
         self._oeffner = urllib.request.build_opener(_KeineUmleitung())
         self.uid = None
+        self.konten = list(konten)                   # Konto des Nextcloud-Clients für den Bilderordner (konten_fuer)
+
+    def konto(self):
+        return f"{self.basis}\n{self.uid}"
 
     # ---- EINZIGE Stelle, die etwas sendet --------------------------------------------------------------------
     def _pruefe_regeln(self, methode, pfad, ziel):
@@ -302,6 +306,62 @@ class Nextcloud:
             if e.status == 409:
                 return False
             raise
+
+
+    # ---- Fotos am PC in Nextcloud finden ------------------------------------------------------------------------------
+    def finden(self, fotos, online=(), auswahl=None, weiter=lambda i, n: None, aufrufen=lambda f: f()):
+        """Fotos am PC in Nextcloud suchen: Ordner über den Client (konten), Name zuerst genau, sonst ohne Groß/klein,
+        dazu die gleiche Größe. online = Platzhalter „nur online“ (Größe zählt nicht, Endung .nextcloud fällt weg).
+        auswahl(name) = nur diese Fotos suchen; weiter(i, n) vor jedem Ordner; aufrufen(f) = f() mit Wiederholungen.
+        -> {Foto: Fundstelle oder db.NOCH_NICHT}, je Ordner in sortierter Reihenfolge"""
+        online = set(online)
+        je_ordner = {}
+        for f in fotos:
+            if auswahl is None or auswahl(_name_am_pc(f, online)):
+                je_ordner.setdefault(os.path.dirname(f), []).append(f)
+        erg = {}
+        for i, (o, liste) in enumerate(sorted(je_ordner.items()), 1):
+            weiter(i, len(je_ordner))
+            teile = pfad_in_nextcloud(os.path.join(o, "x"), self.konten)[:-1]
+            dort = aufrufen(lambda: self.ordner(teile)) or {}
+            klein = {n.lower(): n for n in dort}
+            for f in liste:
+                name = _dort_finden(_name_am_pc(f, online), dort, klein)
+                if name is None or not (f in online or _gleich_gross(f, dort[name])):
+                    erg[f] = db.NOCH_NICHT
+                else:
+                    erg[f] = db.Fundstelle(dort[name]["id"], dort[name]["eigene"], teile + [name])
+        return erg
+
+
+def _name_am_pc(foto, online):
+    n = os.path.basename(foto)
+    return n[:-10] if foto in online and n.lower().endswith(".nextcloud") else n
+
+
+def _dort_finden(foto_name, dort, klein):
+    """Name des Fotos in Nextcloud: zuerst ganz genau, sonst ohne Groß/klein. None = nicht da"""
+    name = unicodedata.normalize("NFC", foto_name)
+    return name if name in dort else klein.get(name.lower())
+
+
+def _gleich_gross(foto, dort):
+    """Gleich groß wie die Datei in Nextcloud? Sonst ist sie entweder noch nicht (in diesem Stand) hochgeladen, oder der
+    Ordner am PC entspricht einem anderen Ordner in Nextcloud (Client ohne lesbare Einstellungen, siehe pfad_in_nextcloud) -
+    dann lieber „noch nicht in Nextcloud“ als eine gleichnamige fremde Datei verknüpfen."""
+    if dort.get("groesse") is None:
+        return True
+    try:
+        return os.path.getsize(si.lang_pfad(foto)) == dort["groesse"]
+    except OSError:
+        return False
+
+
+def ordner_pruefen(ordner, konten, server, benutzer):
+    """-> passende Konten des Clients; None = der Ordner liegt in keinem Nextcloud-Ordner. NcFehler, wenn er zu einer
+    anderen Nextcloud gehört."""
+    konten = konten_fuer(konten, server, benutzer, ordner)
+    return None if pfad_in_nextcloud(os.path.join(ordner, "x"), konten) is None else konten
 
 
 # ---- Ordner am PC -> Ordner in Nextcloud ---------------------------------------------------------------------------
