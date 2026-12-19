@@ -4,21 +4,21 @@
   "keine": "Clear selection",
   "hilfe": {
     "hin": "The album name is the last level of the album tag: “Venezuela › Venezuela 2019” becomes “Venezuela 2019”. Nextcloud only links the photos to the album, no copies are made. If a tag is removed later, the photo still stays in the Nextcloud album.",
-    "zurueck": "For albums you created in Nextcloud or on your phone: the program writes the album tag “Album/Name” into the photos on your PC, just like Fotiqueta. Tags are only added, none are removed, and the file date stays the same."
+    "zurueck": "For albums you created in {dienst} or on your phone: the program writes the album tag “Album/Name” into the photos on your PC, just like Fotiqueta. Tags are only added, none are removed, and the file date stays the same."
   },
   "hin": {
-    "titel": "Photos → Nextcloud",
+    "titel": "Photos → {dienst}",
     "start": "▶  Transfer",
-    "stand": "In Nextcloud",
+    "stand": "In {dienst}",
     "da": "already in",
-    "unter": "Creates albums in Nextcloud from the album tags of your photos. Your photos stay unchanged."
+    "unter": "Creates albums in {dienst} from the album tags of your photos. Your photos stay unchanged."
   },
   "zurueck": {
-    "titel": "Nextcloud → Photos",
+    "titel": "{dienst} → Photos",
     "start": "▶  Write into photos …",
     "stand": "Album tag",
     "da": "already tagged",
-    "unter": "Writes albums from Nextcloud as album tags into your photos. Every photo is backed up first."
+    "unter": "Writes albums from {dienst} as album tags into your photos. Every photo is backed up first."
   },
   "info": "Continue with “Check”. Checking only reads.",
   "karte": "Albums",
@@ -56,7 +56,7 @@
   "pruefen_gestoppt": "Check stopped. Nothing was changed.",
   "nichts_geaendert": "Nothing was changed.",
   "plan": {
-    "keine_alben": "There are no albums in Nextcloud.",
+    "keine_alben": "There are no albums in {dienst}.",
     "zurueck_neu": "Checked, nothing changed yet. “Write into photos …” sets {tags} for {alben}.",
     "zurueck_offen": "Checked, nothing changed yet. In {alben}, photos are missing the album tag. Click a row to select an album.",
     "zurueck_nichts": "Nothing to write. All photos found already have their album tag.",
@@ -112,5 +112,6 @@
     "foto": "Photo (in the chosen folder)",
     "album": "Album",
     "grund": "Reason"
-  }
+  },
+  "nur_lesen": "The program only reads from {dienst}; it cannot create albums there. For this connection, use “{zurueck}”."
 }

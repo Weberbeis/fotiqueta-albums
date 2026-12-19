@@ -89,6 +89,11 @@ def _ordner_pruefen(ordner, konten, server, benutzer, art="nextcloud"):
     return ordner, angaben
 
 
+def dienst_name(art):
+    """Name des Dienstes in der gewählten Sprache (Nextcloud, Google Fotos)"""
+    return sprache.text("haupt", "dienste", art or "nextcloud")
+
+
 def _weiter(text, melden, stopp):
     """Für finden(): vor jedem Schritt melden und auf „Stoppen“ achten."""
     def weiter(i, n):
@@ -216,7 +221,7 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
     for i, name in enumerate(sorted(namen, key=str.lower), 1):
         if stopp():
             raise at.Gestoppt
-        melden(T("melden", "alben_lesen"), i, len(namen))
+        melden(T("melden", "alben_lesen", dienst=dienst_name(wolke.art)), i, len(namen))
         drin = _albuminhalt(wolke, name, stopp)
         if drin is not None:
             inhalt[name] = {i: n for i, n in drin.items() if not at.ist_video(n)}     # Videos: ignoriert

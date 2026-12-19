@@ -4,7 +4,7 @@
   "info": "Weiter mit „Alben einlesen“. Dabei wird nur gelesen.",
   "titel": "Alben",
   "unter": "Alle Alben ansehen und umbenennen.",
-  "karte": "Alben in Fotos und Nextcloud",
+  "karte": "Alben in Fotos und {dienst}",
   "einlesen": "Alben einlesen",
   "umbenennen": "Umbenennen …",
   "neuer_name": "Neuer Name:",
@@ -12,7 +12,7 @@
     "album": "Album",
     "ober": "Oberalbum",
     "fotos": "Fotos mit Album-Tag",
-    "wolke": "Fotos in Nextcloud"
+    "wolke": "Fotos in {dienst}"
   },
   "liest": "Alben werden eingelesen. Dabei wird nur gelesen.",
   "gestoppt": "Einlesen gestoppt.",
@@ -48,5 +48,6 @@
     "eins": "1 Foto trägt noch den alten Namen.",
     "mehr": "{anzahl} Fotos tragen noch den alten Namen."
   },
-  "fertigmachen": "Zum Fertigmachen: Alben neu einlesen und „{alt}“ noch einmal in „{neu}“ umbenennen."
+  "fertigmachen": "Zum Fertigmachen: Alben neu einlesen und „{alt}“ noch einmal in „{neu}“ umbenennen.",
+  "nur_lesen": "Umbenennen geht nur bei Diensten, in denen das Programm Alben ändern kann. {dienst} wird hier nur gelesen."
 }

@@ -9,7 +9,7 @@
     "ordner": "Comparando carpetas en Nextcloud",
     "alben": "Comparando álbumes en Nextcloud",
     "nachzaehlen": "Contando de nuevo {album}",
-    "alben_lesen": "Leyendo álbumes en Nextcloud",
+    "alben_lesen": "Leyendo álbumes en {dienst}",
     "zuordnen": "Asignando fotos del PC",
     "schreiben": "Escribiendo etiquetas de álbum",
     "kontrolle": "Comprobando las fotos escritas …",

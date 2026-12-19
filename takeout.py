@@ -201,7 +201,7 @@ def zeit_passt(exif_text, zeitstempel):
 
 
 class Takeout:
-    art = "takeout"
+    art, name = "takeout", "Google Fotos"
     faehigkeiten = frozenset({"nur_lesen"})
 
     def __init__(self, quelle, aufnahmezeiten=aufnahmezeiten_exiftool, speicher=None):
@@ -403,7 +403,7 @@ class Takeout:
     # Schreibt „Google Fotos → Fotos“ Album-Tags in ein Foto, ändern sich Bytes und Größe: Ohne EXIF-Aufnahmezeit (Screenshots,
     # viele PNG) fände der Leser es beim nächsten Lauf nicht wieder. Das Dateidatum bleibt beim Schreiben aber gleich (-P,
     # höchstens eine Sekunde Versatz, siehe album_schreiben.schreiben). Deshalb merkt sich der Leser je Foto: Pfad,
-    # Änderungszeit -> ID. Gilt nur, solange es die ID im gelesenen Export gibt.
+    # Änderungszeit -> ID. Gilt nur, solange es die ID im gelesenen Export gibt. Einträge gelöschter Fotos fallen beim Speichern weg.
     def _speicher_datei(self):
         if self._speicher:
             return self._speicher
@@ -508,6 +508,9 @@ class Takeout:
                 sha = eindeutig(passend)
                 erg[f] = db.Fundstelle(sha) if sha else db.NOCH_NICHT
         neu = False
+        for k in [k for k in gemerkt if not os.path.exists(k)]:       # Fotos, die es nicht mehr gibt
+            del gemerkt[k]
+            neu = True
         for f, x in erg.items():
             if isinstance(x, db.Fundstelle) and f not in online:
                 k = os.path.normcase(os.path.abspath(f))

@@ -32,7 +32,8 @@
   },
   "vorgang": {
     "zurueck": "Nextcloud → Photos",
-    "umbenannt": "“{alt}” renamed to “{neu}”"
+    "umbenannt": "“{alt}” renamed to “{neu}”",
+    "zurueck_takeout": "Google Photos → Photos"
   },
   "art": {
     "eigen": "Fotiqueta Albums",

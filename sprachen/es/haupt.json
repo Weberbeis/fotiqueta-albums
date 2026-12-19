@@ -6,15 +6,15 @@
     "system": "SISTEMA"
   },
   "seiten": {
-    "hin": "Fotos → Nextcloud",
-    "zurueck": "Nextcloud → Fotos",
+    "hin": "Fotos → {dienst}",
+    "zurueck": "{dienst} → Fotos",
     "alben": "Álbumes",
     "sicherungen": "Copias de seguridad",
     "verbindungen": "Conexiones",
     "system": "Técnica y sistema"
   },
   "fotoordner": "Carpeta de imágenes",
-  "nextcloud": "Nextcloud",
+  "nextcloud": "Conexión",
   "verwalten": "Gestionar …",
   "keine_verbindung_liste": "aún no hay conexión",
   "links": {
@@ -56,8 +56,19 @@
     "verbindet": "conectando …",
     "exiftool_pruefen": "comprobando ExifTool …",
     "exiftool": "ExifTool {version}",
-    "exiftool_fehlt": "falta ExifTool"
+    "exiftool_fehlt": "falta ExifTool",
+    "takeout": "Exportación de Google Takeout lista",
+    "takeout_fehler": "exportación no legible"
   },
   "exiftool_fehlt": "Falta ExifTool. Sin ExifTool no se pueden leer las etiquetas de álbum. Elíjalo arriba con «Examinar …».",
-  "programmfehler": "Error del programa ({art}, {datei} línea {zeile}). Envíe una imagen de este mensaje en el chat, por favor."
+  "programmfehler": "Error del programa ({art}, {datei} línea {zeile}). Envíe una imagen de este mensaje en el chat, por favor.",
+  "ordner_belegt": "Esta carpeta ya pertenece a la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes.",
+  "dienste": {
+    "nextcloud": "Nextcloud",
+    "takeout": "Google Fotos"
+  },
+  "dienste_kurz": {
+    "nextcloud": "Nextcloud",
+    "takeout": "Google"
+  }
 }

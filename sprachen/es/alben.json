@@ -4,21 +4,21 @@
   "keine": "Quitar selección",
   "hilfe": {
     "hin": "El nombre del álbum es el último nivel de la etiqueta de álbum: «Venezuela › Venezuela 2019» pasa a ser «Venezuela 2019». Nextcloud solo vincula las fotos al álbum, no se crean copias. Si más tarde se quita una etiqueta, la foto sigue en el álbum de Nextcloud.",
-    "zurueck": "Para álbumes que creó en Nextcloud o en el móvil: el programa escribe la etiqueta de álbum «Álbum/Nombre» en las fotos del PC, igual que Fotiqueta. Solo se añaden etiquetas, no se quita ninguna, y la fecha del archivo se mantiene."
+    "zurueck": "Para álbumes que creó en {dienst} o en el móvil: el programa escribe la etiqueta de álbum «Álbum/Nombre» en las fotos del PC, igual que Fotiqueta. Solo se añaden etiquetas, no se quita ninguna, y la fecha del archivo se mantiene."
   },
   "hin": {
-    "titel": "Fotos → Nextcloud",
+    "titel": "Fotos → {dienst}",
     "start": "▶  Transferir",
-    "stand": "En Nextcloud",
+    "stand": "En {dienst}",
     "da": "ya dentro",
-    "unter": "Crea álbumes en Nextcloud a partir de las etiquetas de álbum de sus fotos. Sus fotos no cambian."
+    "unter": "Crea álbumes en {dienst} a partir de las etiquetas de álbum de sus fotos. Sus fotos no cambian."
   },
   "zurueck": {
-    "titel": "Nextcloud → Fotos",
+    "titel": "{dienst} → Fotos",
     "start": "▶  Escribir en las fotos …",
     "stand": "Etiqueta de álbum",
     "da": "ya con etiqueta",
-    "unter": "Escribe los álbumes de Nextcloud como etiqueta de álbum en sus fotos. Antes se hace una copia de cada foto."
+    "unter": "Escribe los álbumes de {dienst} como etiqueta de álbum en sus fotos. Antes se hace una copia de cada foto."
   },
   "info": "Siga con «Comprobar». Al comprobar solo se lee.",
   "karte": "Álbumes",
@@ -56,7 +56,7 @@
   "pruefen_gestoppt": "Comprobación detenida. No se ha cambiado nada.",
   "nichts_geaendert": "No se ha cambiado nada.",
   "plan": {
-    "keine_alben": "En Nextcloud no hay álbumes.",
+    "keine_alben": "En {dienst} no hay álbumes.",
     "zurueck_neu": "Comprobado, aún no se ha cambiado nada. «Escribir en las fotos …» pone {tags} para {alben}.",
     "zurueck_offen": "Comprobado, aún no se ha cambiado nada. En {alben} hay fotos sin la etiqueta de álbum. Un clic en una fila selecciona un álbum.",
     "zurueck_nichts": "Nada que escribir. Todas las fotos encontradas ya tienen su etiqueta de álbum.",
@@ -112,5 +112,6 @@
     "foto": "Foto (en la carpeta elegida)",
     "album": "Álbum",
     "grund": "Motivo"
-  }
+  },
+  "nur_lesen": "De {dienst} el programa solo lee; allí no puede crear álbumes. Para esta conexión use «{zurueck}»."
 }

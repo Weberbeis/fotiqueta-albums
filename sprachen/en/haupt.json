@@ -6,15 +6,15 @@
     "system": "SYSTEM"
   },
   "seiten": {
-    "hin": "Photos → Nextcloud",
-    "zurueck": "Nextcloud → Photos",
+    "hin": "Photos → {dienst}",
+    "zurueck": "{dienst} → Photos",
     "alben": "Albums",
     "sicherungen": "Backups",
     "verbindungen": "Connections",
     "system": "Technology & system"
   },
   "fotoordner": "Picture folder",
-  "nextcloud": "Nextcloud",
+  "nextcloud": "Connection",
   "verwalten": "Manage …",
   "keine_verbindung_liste": "no connection yet",
   "links": {
@@ -56,8 +56,19 @@
     "verbindet": "connecting …",
     "exiftool_pruefen": "checking ExifTool …",
     "exiftool": "ExifTool {version}",
-    "exiftool_fehlt": "ExifTool missing"
+    "exiftool_fehlt": "ExifTool missing",
+    "takeout": "Google Takeout export ready",
+    "takeout_fehler": "export cannot be read"
   },
   "exiftool_fehlt": "ExifTool is missing. Without ExifTool the album tags cannot be read. Please choose it with “Browse …” at the top.",
-  "programmfehler": "Program error ({art}, {datei} line {zeile}). Please send a picture of this message in the chat."
+  "programmfehler": "Program error ({art}, {datei} line {zeile}). Please send a picture of this message in the chat.",
+  "ordner_belegt": "This folder already belongs to the connection “{name}”. The program works with only one service per picture folder.",
+  "dienste": {
+    "nextcloud": "Nextcloud",
+    "takeout": "Google Photos"
+  },
+  "dienste_kurz": {
+    "nextcloud": "Nextcloud",
+    "takeout": "Google"
+  }
 }

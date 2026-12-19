@@ -95,7 +95,7 @@ def _meldung(status):
 
 
 class Nextcloud:
-    art = "nextcloud"
+    art, name = "nextcloud", "Nextcloud"
     faehigkeiten = frozenset({"anlegen", "hinzufuegen", "umbenennen"})
 
     def __init__(self, server, benutzer, app_passwort, zeitlimit=ZEITLIMIT, konten=()):

@@ -9,7 +9,7 @@
     "ordner": "Comparing folders in Nextcloud",
     "alben": "Comparing albums in Nextcloud",
     "nachzaehlen": "Counting {album} again",
-    "alben_lesen": "Reading albums in Nextcloud",
+    "alben_lesen": "Reading albums in {dienst}",
     "zuordnen": "Matching photos on the PC",
     "schreiben": "Writing album tags",
     "kontrolle": "Verifying written photos …",

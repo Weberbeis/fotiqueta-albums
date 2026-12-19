@@ -9,7 +9,7 @@
     "ordner": "Ordner in Nextcloud werden verglichen",
     "alben": "Alben in Nextcloud werden verglichen",
     "nachzaehlen": "{album} wird nachgezählt",
-    "alben_lesen": "Alben in Nextcloud werden gelesen",
+    "alben_lesen": "Alben in {dienst} werden gelesen",
     "zuordnen": "Fotos am PC werden zugeordnet",
     "schreiben": "Album-Tags werden geschrieben",
     "kontrolle": "Geschriebene Fotos werden kontrolliert …",

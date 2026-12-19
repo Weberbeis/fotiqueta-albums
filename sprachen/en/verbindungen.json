@@ -2,12 +2,12 @@
   "_info": "Page “Connections”",
   "hilfe": "You create the app password in Nextcloud under Settings › Security. The user name is the one Nextcloud shows there with the app password. Your normal Nextcloud password is never needed here.",
   "hilfe_merken": "Windows stores the app password encrypted in its Credential Manager, bound to your Windows account. Without the tick it only applies until you close the program.",
-  "titel": "Nextcloud connections",
-  "unter": "Set up which Nextcloud the program works with. Several are possible.",
+  "titel": "Connections",
+  "unter": "Set up which photo service the program works with: Nextcloud or Google Photos. Several are possible, one per picture folder.",
   "gespeichert_karte": "Saved connections",
   "spalten": {
     "name": "Name",
-    "server": "Server",
+    "server": "Server or export",
     "benutzer": "User name",
     "passwort": "App password"
   },
@@ -20,13 +20,16 @@
     "name": "Name:",
     "server": "Server:",
     "benutzer": "User name:",
-    "passwort": "App password:"
+    "passwort": "App password:",
+    "art": "Service:",
+    "export": "Takeout export:"
   },
   "feld_hilfe": {
     "name": "any name, e.g. “Home”",
     "server": "starts with https://",
     "benutzer": "as Nextcloud shows it with the app password",
-    "passwort": "from Nextcloud › Settings › Security"
+    "passwort": "from Nextcloud › Settings › Security",
+    "art": "where the albums come from"
   },
   "merken": "Remember app password",
   "verschluesselt": "stored encrypted in Windows",
@@ -35,10 +38,11 @@
   "pw": {
     "gemerkt": "remembered, encrypted",
     "bis_schliessen": "until closing",
-    "fehlt": "missing"
+    "fehlt": "missing",
+    "keins": "not needed"
   },
   "pw_fehlt": "The app password is missing. Please enter it and click “Check and save”.",
-  "erst_nach_pruefen": "Nothing is saved until the sign-in to Nextcloud has worked.",
+  "erst_nach_pruefen": "Nothing is saved until the connection has worked.",
   "arbeitet_mit": "The program now works with “{name}”.",
   "doppelt": "This connection already exists, it is called “{name}”.",
   "zu_lang": "The name is too long ({zeichen} characters, {grenze} allowed).",
@@ -55,8 +59,18 @@
     "nur_hier": "Only the details in this program are removed, including the remembered app password.",
     "bleiben": "Your albums and photos in Nextcloud stay as they are.",
     "selbst": "If needed, delete the app password itself in Nextcloud under Settings › Security.",
-    "ja": "Remove"
+    "ja": "Remove",
+    "bleiben_takeout": "The export and your albums at Google stay as they are."
   },
   "entfernt": "Connection removed.",
-  "entfernt_pw": "Removed, but Windows could not delete the remembered app password."
+  "entfernt_pw": "Removed, but Windows could not delete the remembered app password.",
+  "hilfe_takeout": "Google no longer offers access through which a program may read your albums. So the program reads an export: on takeout.google.com choose “Google Photos”, export, and enter the unpacked folder or the ZIP file here. It only reads; nothing changes in Google.",
+  "gespeichert_takeout": "Saved. In the export: {alben}.",
+  "arten": {
+    "nextcloud": "Nextcloud",
+    "takeout": "Google Photos (Takeout export)"
+  },
+  "export_ordner": "Folder …",
+  "export_zip": "ZIP file …",
+  "export_waehlen": "Choose Takeout export"
 }

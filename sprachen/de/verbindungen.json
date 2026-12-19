@@ -2,12 +2,12 @@
   "_info": "Seite „Verbindungen“",
   "hilfe": "Das App-Passwort erstellen Sie in Nextcloud unter Einstellungen › Sicherheit. Der Benutzername ist der, den Nextcloud dort beim App-Passwort anzeigt. Ihr normales Nextcloud-Passwort wird hier nie gebraucht.",
   "hilfe_merken": "Windows speichert das App-Passwort verschlüsselt in seiner Anmeldeinformationsverwaltung, gebunden an Ihr Windows-Konto. Ohne Häkchen gilt es nur, bis Sie das Programm schließen.",
-  "titel": "Nextcloud-Verbindungen",
-  "unter": "Hier richten Sie ein, mit welcher Nextcloud das Programm arbeitet. Auch mehrere sind möglich.",
+  "titel": "Verbindungen",
+  "unter": "Hier richten Sie ein, mit welchem Fotodienst das Programm arbeitet: Nextcloud oder Google Fotos. Auch mehrere sind möglich, je Bilderordner einer.",
   "gespeichert_karte": "Gespeicherte Verbindungen",
   "spalten": {
     "name": "Name",
-    "server": "Server",
+    "server": "Server oder Export",
     "benutzer": "Benutzername",
     "passwort": "App-Passwort"
   },
@@ -20,13 +20,16 @@
     "name": "Name:",
     "server": "Server:",
     "benutzer": "Benutzername:",
-    "passwort": "App-Passwort:"
+    "passwort": "App-Passwort:",
+    "art": "Dienst:",
+    "export": "Takeout-Export:"
   },
   "feld_hilfe": {
     "name": "frei wählbar, z. B. „Zuhause“",
     "server": "beginnt mit https://",
     "benutzer": "so, wie Nextcloud ihn beim App-Passwort anzeigt",
-    "passwort": "aus Nextcloud › Einstellungen › Sicherheit"
+    "passwort": "aus Nextcloud › Einstellungen › Sicherheit",
+    "art": "woher die Alben kommen"
   },
   "merken": "App-Passwort merken",
   "verschluesselt": "wird verschlüsselt in Windows gespeichert",
@@ -35,10 +38,11 @@
   "pw": {
     "gemerkt": "verschlüsselt gemerkt",
     "bis_schliessen": "bis zum Schließen",
-    "fehlt": "fehlt"
+    "fehlt": "fehlt",
+    "keins": "nicht nötig"
   },
   "pw_fehlt": "Das App-Passwort fehlt. Bitte eingeben und „Prüfen und speichern“ klicken.",
-  "erst_nach_pruefen": "Gespeichert wird erst, wenn die Anmeldung an der Nextcloud geklappt hat.",
+  "erst_nach_pruefen": "Gespeichert wird erst, wenn die Verbindung geklappt hat.",
   "arbeitet_mit": "Das Programm arbeitet jetzt mit „{name}“.",
   "doppelt": "Diese Verbindung gibt es schon, sie heißt „{name}“.",
   "zu_lang": "Der Name ist zu lang ({zeichen} Zeichen, erlaubt sind {grenze}).",
@@ -55,8 +59,18 @@
     "nur_hier": "Entfernt werden nur die Angaben in diesem Programm, auch das gemerkte App-Passwort.",
     "bleiben": "Ihre Alben und Fotos in Nextcloud bleiben, wie sie sind.",
     "selbst": "Das App-Passwort selbst löschen Sie bei Bedarf in Nextcloud unter Einstellungen › Sicherheit.",
-    "ja": "Entfernen"
+    "ja": "Entfernen",
+    "bleiben_takeout": "Der Export und Ihre Alben bei Google bleiben, wie sie sind."
   },
   "entfernt": "Verbindung entfernt.",
-  "entfernt_pw": "Entfernt, aber Windows konnte das gemerkte App-Passwort nicht löschen."
+  "entfernt_pw": "Entfernt, aber Windows konnte das gemerkte App-Passwort nicht löschen.",
+  "hilfe_takeout": "Google bietet keinen Zugang mehr, über den ein Programm Ihre Alben lesen darf. Darum liest es einen Export: Unter takeout.google.com „Google Fotos“ wählen, exportieren und hier den entpackten Ordner oder die ZIP-Datei angeben. Es wird nur gelesen, in Google ändert sich nichts.",
+  "gespeichert_takeout": "Gespeichert. Im Export: {alben}.",
+  "arten": {
+    "nextcloud": "Nextcloud",
+    "takeout": "Google Fotos (Takeout-Export)"
+  },
+  "export_ordner": "Ordner …",
+  "export_zip": "ZIP-Datei …",
+  "export_waehlen": "Takeout-Export wählen"
 }

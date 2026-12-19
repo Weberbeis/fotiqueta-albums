@@ -356,6 +356,22 @@ class Durchsicht(unittest.TestCase):
         self.assertEqual(list(t.album_inhalt("Urlaub").values()), ["IMG_1.jpg"])
         self.assertTrue(all(not d.name.lower().endswith((".mp4", ".mov")) for d in t._dateien))
 
+    def test_11_gemerkte_zuordnungen_aufraeumen(self):
+        q = os.path.join(self.tmp, "Export")
+        e = Export(q)
+        e.foto("Wien", "IMG_1.jpg", b"eins")
+        e.album("Wien", "Wien")
+        t = self.t(q)
+        weg, bleibt = self.pc("weg.jpg", b"eins"), self.pc("IMG_1.jpg", b"eins")
+        t.finden([weg, bleibt])
+        speicher = os.path.join(self.tmp, "gemerkt.json")
+        with open(speicher, encoding="utf-8") as f:
+            self.assertEqual(len(json.load(f)), 2)
+        os.remove(weg)
+        t.finden([bleibt])
+        with open(speicher, encoding="utf-8") as f:
+            self.assertEqual(list(json.load(f)), [os.path.normcase(os.path.abspath(bleibt))])
+
     def test_9_fotos_nach_takeout_ohne_zu_lesen(self):
         import dienste
         import uebertragung as ue

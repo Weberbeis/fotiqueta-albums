@@ -4,7 +4,7 @@
   "info": "Siga con «Leer álbumes». Solo se lee.",
   "titel": "Álbumes",
   "unter": "Ver todos los álbumes y cambiarles el nombre.",
-  "karte": "Álbumes en las fotos y en Nextcloud",
+  "karte": "Álbumes en las fotos y en {dienst}",
   "einlesen": "Leer álbumes",
   "umbenennen": "Cambiar nombre …",
   "neuer_name": "Nombre nuevo:",
@@ -12,7 +12,7 @@
     "album": "Álbum",
     "ober": "Álbum superior",
     "fotos": "Fotos con etiqueta",
-    "wolke": "Fotos en Nextcloud"
+    "wolke": "Fotos en {dienst}"
   },
   "liest": "Leyendo álbumes. Solo se lee.",
   "gestoppt": "Lectura detenida.",
@@ -48,5 +48,6 @@
     "eins": "1 foto aún tiene el nombre antiguo.",
     "mehr": "{anzahl} fotos aún tienen el nombre antiguo."
   },
-  "fertigmachen": "Para terminar: vuelva a leer los álbumes y cambie otra vez el nombre de «{alt}» a «{neu}»."
+  "fertigmachen": "Para terminar: vuelva a leer los álbumes y cambie otra vez el nombre de «{alt}» a «{neu}».",
+  "nur_lesen": "Cambiar el nombre solo funciona con servicios en los que el programa puede modificar álbumes. {dienst} aquí solo se lee."
 }
