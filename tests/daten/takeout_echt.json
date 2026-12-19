@@ -1,0 +1,5457 @@
+{
+"quelle": "Google Takeout vom 19.12.2026 (Google Fotos, Konto auf Deutsch), ohne Bilder; aus den JSON-Dateien nur Titel und Aufnahmezeit",
+"eintraege": [
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/Metadaten.json",
+"json": {
+"title": "Aichbergmesse 2019"
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194218.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194218.jpg",
+"photoTakenTime": {
+"timestamp": "1559497338"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_193703_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_193703_1.jpg",
+"photoTakenTime": {
+"timestamp": "1559497023"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_193725_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_193725_1.jpg",
+"photoTakenTime": {
+"timestamp": "1559497045"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194215.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194215.jpg",
+"photoTakenTime": {
+"timestamp": "1559497335"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194703.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194703.jpg",
+"photoTakenTime": {
+"timestamp": "1559497623"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194215.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194215.jpg",
+"photoTakenTime": {
+"timestamp": "1559497335"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200910.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200910.jpg",
+"photoTakenTime": {
+"timestamp": "1559498950"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194707_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194707_1.jpg",
+"photoTakenTime": {
+"timestamp": "1559497627"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_190134.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_190134.jpg",
+"photoTakenTime": {
+"timestamp": "1559494894"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_193725_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_193725_1.jpg",
+"photoTakenTime": {
+"timestamp": "1559497045"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_193652.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_193652.jpg",
+"photoTakenTime": {
+"timestamp": "1559497012"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200903.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200903.jpg",
+"photoTakenTime": {
+"timestamp": "1559498943"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194218.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194218.jpg",
+"photoTakenTime": {
+"timestamp": "1559497338"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104128.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104128.jpg",
+"photoTakenTime": {
+"timestamp": "1521884488"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143936.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143936.jpg",
+"photoTakenTime": {
+"timestamp": "1521898776"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_193703_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_193703_1.jpg",
+"photoTakenTime": {
+"timestamp": "1559497023"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194703.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194703.jpg",
+"photoTakenTime": {
+"timestamp": "1559497623"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194712.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194712.jpg",
+"photoTakenTime": {
+"timestamp": "1559497632"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200905.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200905.jpg",
+"photoTakenTime": {
+"timestamp": "1559498945"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133238.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133238.jpg",
+"photoTakenTime": {
+"timestamp": "1521808358"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200901.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200901.jpg",
+"photoTakenTime": {
+"timestamp": "1559498941"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200910.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200910.jpg",
+"photoTakenTime": {
+"timestamp": "1559498950"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143941.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143941.jpg",
+"photoTakenTime": {
+"timestamp": "1521898781"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143928.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143928.jpg",
+"photoTakenTime": {
+"timestamp": "1521898768"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200901.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200901.jpg",
+"photoTakenTime": {
+"timestamp": "1559498941"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200903.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200903.jpg",
+"photoTakenTime": {
+"timestamp": "1559498943"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200905.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_200905.jpg",
+"photoTakenTime": {
+"timestamp": "1559498945"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151928.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151928.jpg",
+"photoTakenTime": {
+"timestamp": "1521814768"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_094941_HDR.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_094941_HDR.jpg",
+"photoTakenTime": {
+"timestamp": "1521881381"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160848.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160848.jpg",
+"photoTakenTime": {
+"timestamp": "1521817728"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104105.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104105.jpg",
+"photoTakenTime": {
+"timestamp": "1521884465"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135454.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135454.jpg",
+"photoTakenTime": {
+"timestamp": "1521896094"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143911.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143911.jpg",
+"photoTakenTime": {
+"timestamp": "1521898751"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092246.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092246.jpg",
+"photoTakenTime": {
+"timestamp": "1521879766"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135500.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135500.jpg",
+"photoTakenTime": {
+"timestamp": "1521896100"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194707_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194707_1.jpg",
+"photoTakenTime": {
+"timestamp": "1559497627"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_193652.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_193652.jpg",
+"photoTakenTime": {
+"timestamp": "1559497012"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160818_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160818_1.jpg",
+"photoTakenTime": {
+"timestamp": "1521817698"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143918.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143918.jpg",
+"photoTakenTime": {
+"timestamp": "1521898758"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104106.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104106.jpg",
+"photoTakenTime": {
+"timestamp": "1521884466"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_094956.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_094956.jpg",
+"photoTakenTime": {
+"timestamp": "1521881396"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160813.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160813.jpg",
+"photoTakenTime": {
+"timestamp": "1521817693"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151931.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151931.jpg",
+"photoTakenTime": {
+"timestamp": "1521814771"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135522.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135522.jpg",
+"photoTakenTime": {
+"timestamp": "1521896122"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092230.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092230.jpg",
+"photoTakenTime": {
+"timestamp": "1521879750"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104104.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104104.jpg",
+"photoTakenTime": {
+"timestamp": "1521884464"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_190134.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_190134.jpg",
+"photoTakenTime": {
+"timestamp": "1559494894"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154634.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154634.jpg",
+"photoTakenTime": {
+"timestamp": "1521816394"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135510.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135510.jpg",
+"photoTakenTime": {
+"timestamp": "1521896110"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092234.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092234.jpg",
+"photoTakenTime": {
+"timestamp": "1521879753"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135449.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135449.jpg",
+"photoTakenTime": {
+"timestamp": "1521896089"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154625.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154625.jpg",
+"photoTakenTime": {
+"timestamp": "1521816384"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160818.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160818.jpg",
+"photoTakenTime": {
+"timestamp": "1521817697"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151922.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151922.jpg",
+"photoTakenTime": {
+"timestamp": "1521814761"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154657.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154657.jpg",
+"photoTakenTime": {
+"timestamp": "1521816417"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_094955_HDR.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_094955_HDR.jpg",
+"photoTakenTime": {
+"timestamp": "1521881394"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092228.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092228.jpg",
+"photoTakenTime": {
+"timestamp": "1521879748"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_145728.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_145728.jpg",
+"photoTakenTime": {
+"timestamp": "1521813448"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_135303.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_135303.jpg",
+"photoTakenTime": {
+"timestamp": "1521809583"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_135259.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_135259.jpg",
+"photoTakenTime": {
+"timestamp": "1521809579"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104250.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104250.jpg",
+"photoTakenTime": {
+"timestamp": "1521884570"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092243.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092243.jpg",
+"photoTakenTime": {
+"timestamp": "1521879763"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151918.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151918.jpg",
+"photoTakenTime": {
+"timestamp": "1521814758"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_145732.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_145732.jpg",
+"photoTakenTime": {
+"timestamp": "1521813452"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160845.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160845.jpg",
+"photoTakenTime": {
+"timestamp": "1521817724"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092235.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092235.jpg",
+"photoTakenTime": {
+"timestamp": "1521879755"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133219.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133219.jpg",
+"photoTakenTime": {
+"timestamp": "1521808339"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133243.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133243.jpg",
+"photoTakenTime": {
+"timestamp": "1521808363"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154629.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154629.jpg",
+"photoTakenTime": {
+"timestamp": "1521816389"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194712.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20190602_194712.jpg",
+"photoTakenTime": {
+"timestamp": "1559497632"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154625_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154625_1.jpg",
+"photoTakenTime": {
+"timestamp": "1521816385"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154625.jpg",
+"groesse": 7889861
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154629.jpg",
+"groesse": 7477820
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_145722.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_145722.jpg",
+"photoTakenTime": {
+"timestamp": "1521813441"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125419.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125419.jpg",
+"photoTakenTime": {
+"timestamp": "1521806059"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115837.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115837.jpg",
+"photoTakenTime": {
+"timestamp": "1521802717"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115828_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115828_1.jpg",
+"photoTakenTime": {
+"timestamp": "1521802708"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125436.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125436.jpg",
+"photoTakenTime": {
+"timestamp": "1521806075"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_145728.jpg",
+"groesse": 4741506
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133218.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133218.jpg",
+"photoTakenTime": {
+"timestamp": "1521808338"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125439.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125439.jpg",
+"photoTakenTime": {
+"timestamp": "1521806079"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115831.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115831.jpg",
+"photoTakenTime": {
+"timestamp": "1521802711"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133229.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133229.jpg",
+"photoTakenTime": {
+"timestamp": "1521808349"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154625_1.jpg",
+"groesse": 7208154
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151922.jpg",
+"groesse": 9099867
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115842.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115842.jpg",
+"photoTakenTime": {
+"timestamp": "1521802722"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125427.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125427.jpg",
+"photoTakenTime": {
+"timestamp": "1521806067"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_145732.jpg",
+"groesse": 4759486
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100907.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100907.jpg",
+"photoTakenTime": {
+"timestamp": "1521796147"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124658.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124658.jpg",
+"photoTakenTime": {
+"timestamp": "1521805618"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_145722.jpg",
+"groesse": 8200327
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124704.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124704.jpg",
+"photoTakenTime": {
+"timestamp": "1521805624"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115834.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115834.jpg",
+"photoTakenTime": {
+"timestamp": "1521802714"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124701.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124701.jpg",
+"photoTakenTime": {
+"timestamp": "1521805621"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151926.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151926.jpg",
+"photoTakenTime": {
+"timestamp": "1521814766"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100912.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100912.jpg",
+"photoTakenTime": {
+"timestamp": "1521796152"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_135257.jpg",
+"groesse": 6530053
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133218.jpg",
+"groesse": 9745641
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124704.jpg",
+"groesse": 5958548
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115828.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115828.jpg",
+"photoTakenTime": {
+"timestamp": "1521802707"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_135303.jpg",
+"groesse": 6884394
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115821.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115821.jpg",
+"photoTakenTime": {
+"timestamp": "1521802700"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154634.jpg",
+"groesse": 7296170
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_135259.jpg",
+"groesse": 6818648
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100903.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100903.jpg",
+"photoTakenTime": {
+"timestamp": "1521796143"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_135257.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_135257.jpg",
+"photoTakenTime": {
+"timestamp": "1521809577"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151928.jpg",
+"groesse": 9971960
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125427.jpg",
+"groesse": 5977529
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124701.jpg",
+"groesse": 8686345
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100906.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100906.jpg",
+"photoTakenTime": {
+"timestamp": "1521796146"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151918.jpg",
+"groesse": 9003764
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115834.jpg",
+"groesse": 7157595
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100849.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100849.jpg",
+"photoTakenTime": {
+"timestamp": "1521796129"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133238.jpg",
+"groesse": 7905289
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115831.jpg",
+"groesse": 8281753
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124712.jpg",
+"groesse": 6034116
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100904.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100904.jpg",
+"photoTakenTime": {
+"timestamp": "1521796144"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115828_1.jpg",
+"groesse": 6938031
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124712.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124712.jpg",
+"photoTakenTime": {
+"timestamp": "1521805632"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082423.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082423.jpg",
+"photoTakenTime": {
+"timestamp": "1521789863"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100901.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100901.jpg",
+"photoTakenTime": {
+"timestamp": "1521796141"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151926.jpg",
+"groesse": 8527440
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115817.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115817.jpg",
+"photoTakenTime": {
+"timestamp": "1521802697"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100858.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100858.jpg",
+"photoTakenTime": {
+"timestamp": "1521796138"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_124658.jpg",
+"groesse": 8531357
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100846.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100846.jpg",
+"photoTakenTime": {
+"timestamp": "1521796126"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082449.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082449.jpg",
+"photoTakenTime": {
+"timestamp": "1521789889"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200901.jpg",
+"groesse": 5979021
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082436.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082436.jpg",
+"photoTakenTime": {
+"timestamp": "1521789876"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194703.jpg",
+"groesse": 5832100
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200905.jpg",
+"groesse": 6216738
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082433.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082433.jpg",
+"photoTakenTime": {
+"timestamp": "1521789873"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082446.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082446.jpg",
+"photoTakenTime": {
+"timestamp": "1521789886"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082449.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082449.jpg",
+"photoTakenTime": {
+"timestamp": "1521789889"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180322_152308.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180322_152308.jpg",
+"photoTakenTime": {
+"timestamp": "1521728588"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133219.jpg",
+"groesse": 9429415
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133243.jpg",
+"groesse": 9065179
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180322_152308.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180322_152308.jpg",
+"photoTakenTime": {
+"timestamp": "1521728588"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115828.jpg",
+"groesse": 7853309
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100904.jpg",
+"groesse": 7928582
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100903.jpg",
+"groesse": 8408896
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082446.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082446.jpg",
+"photoTakenTime": {
+"timestamp": "1521789886"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100849.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100849.jpg",
+"photoTakenTime": {
+"timestamp": "1521796129"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_190134.jpg",
+"groesse": 5669439
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100846.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100846.jpg",
+"photoTakenTime": {
+"timestamp": "1521796126"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_133229.jpg",
+"groesse": 9365980
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115842.jpg",
+"groesse": 8563641
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082433.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082433.jpg",
+"photoTakenTime": {
+"timestamp": "1521789873"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125436.jpg",
+"groesse": 9943427
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_151931.jpg",
+"groesse": 10678953
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100903.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100903.jpg",
+"photoTakenTime": {
+"timestamp": "1521796143"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100901.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100901.jpg",
+"photoTakenTime": {
+"timestamp": "1521796141"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100912.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100912.jpg",
+"photoTakenTime": {
+"timestamp": "1521796152"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100907.jpg",
+"groesse": 7674097
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100858.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100858.jpg",
+"photoTakenTime": {
+"timestamp": "1521796138"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100904.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100904.jpg",
+"photoTakenTime": {
+"timestamp": "1521796144"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125419.jpg",
+"groesse": 9496118
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082423.jpg",
+"groesse": 8291387
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_193725_1.jpg",
+"groesse": 5200545
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100849.jpg",
+"groesse": 7902142
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100906.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100906.jpg",
+"photoTakenTime": {
+"timestamp": "1521796146"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100901.jpg",
+"groesse": 8274271
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115817.jpg",
+"groesse": 11769260
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194707_1.jpg",
+"groesse": 5598576
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115831.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115831.jpg",
+"photoTakenTime": {
+"timestamp": "1521802711"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_193703_1.jpg",
+"groesse": 4202158
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082446.jpg",
+"groesse": 11464985
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_193725_1.jpg",
+"groesse": 5200545
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100904.jpg",
+"groesse": 7928582
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_193652.jpg",
+"groesse": 6255701
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115817.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115817.jpg",
+"photoTakenTime": {
+"timestamp": "1521802697"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115842.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115842.jpg",
+"photoTakenTime": {
+"timestamp": "1521802722"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124712.jpg",
+"groesse": 6034116
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124658.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124658.jpg",
+"photoTakenTime": {
+"timestamp": "1521805618"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115821.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115821.jpg",
+"photoTakenTime": {
+"timestamp": "1521802700"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100907.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_100907.jpg",
+"photoTakenTime": {
+"timestamp": "1521796147"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082423.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082423.jpg",
+"photoTakenTime": {
+"timestamp": "1521789863"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115821.jpg",
+"groesse": 10485211
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115828.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115828.jpg",
+"photoTakenTime": {
+"timestamp": "1521802707"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124704.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124704.jpg",
+"photoTakenTime": {
+"timestamp": "1521805624"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_125439.jpg",
+"groesse": 9641814
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100912.jpg",
+"groesse": 10268589
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124658.jpg",
+"groesse": 8531357
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100906.jpg",
+"groesse": 9196725
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082436.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_082436.jpg",
+"photoTakenTime": {
+"timestamp": "1521789876"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115842.jpg",
+"groesse": 8563641
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115834.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115834.jpg",
+"photoTakenTime": {
+"timestamp": "1521802714"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082436.jpg",
+"groesse": 9597344
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100901.jpg",
+"groesse": 8274271
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115837.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115837.jpg",
+"photoTakenTime": {
+"timestamp": "1521802717"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082449.jpg",
+"groesse": 10615934
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082423.jpg",
+"groesse": 8291387
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124712.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124712.jpg",
+"photoTakenTime": {
+"timestamp": "1521805632"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082433.jpg",
+"groesse": 10442767
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125419.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125419.jpg",
+"photoTakenTime": {
+"timestamp": "1521806059"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100858.jpg",
+"groesse": 8709408
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_115837.jpg",
+"groesse": 10159438
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082446.jpg",
+"groesse": 11464985
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124701.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_124701.jpg",
+"photoTakenTime": {
+"timestamp": "1521805621"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125427.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125427.jpg",
+"photoTakenTime": {
+"timestamp": "1521806067"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194215.jpg",
+"groesse": 6105767
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133219.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133219.jpg",
+"photoTakenTime": {
+"timestamp": "1521808339"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100907.jpg",
+"groesse": 7674097
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180322_152308.jpg",
+"groesse": 12687364
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200910.jpg",
+"groesse": 5616139
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133238.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133238.jpg",
+"photoTakenTime": {
+"timestamp": "1521808358"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125436.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125436.jpg",
+"photoTakenTime": {
+"timestamp": "1521806075"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100849.jpg",
+"groesse": 7902142
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_135257.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_135257.jpg",
+"photoTakenTime": {
+"timestamp": "1521809577"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194218.jpg",
+"groesse": 5699117
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082433.jpg",
+"groesse": 10442767
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_193703_1.jpg",
+"groesse": 4202158
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125439.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_125439.jpg",
+"photoTakenTime": {
+"timestamp": "1521806079"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_100846.jpg",
+"groesse": 10160255
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115821.jpg",
+"groesse": 10485211
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_145722.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_145722.jpg",
+"photoTakenTime": {
+"timestamp": "1521813441"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194215.jpg",
+"groesse": 6105767
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115828_1.jpg",
+"groesse": 6938031
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133229.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133229.jpg",
+"photoTakenTime": {
+"timestamp": "1521808349"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133243.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133243.jpg",
+"photoTakenTime": {
+"timestamp": "1521808363"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_082436.jpg",
+"groesse": 9597344
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_145728.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_145728.jpg",
+"photoTakenTime": {
+"timestamp": "1521813448"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115828_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_115828_1.jpg",
+"photoTakenTime": {
+"timestamp": "1521802708"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100858.jpg",
+"groesse": 8709408
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115834.jpg",
+"groesse": 7157595
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115837.jpg",
+"groesse": 10159438
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100903.jpg",
+"groesse": 8408896
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_135303.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_135303.jpg",
+"photoTakenTime": {
+"timestamp": "1521809583"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200901.jpg",
+"groesse": 5979021
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125427.jpg",
+"groesse": 5977529
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_145732.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_145732.jpg",
+"photoTakenTime": {
+"timestamp": "1521813452"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115828.jpg",
+"groesse": 7853309
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200910.jpg",
+"groesse": 5616139
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154625_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154625_1.jpg",
+"photoTakenTime": {
+"timestamp": "1521816385"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100846.jpg",
+"groesse": 10160255
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154625.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154625.jpg",
+"photoTakenTime": {
+"timestamp": "1521816384"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115831.jpg",
+"groesse": 8281753
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135510.jpg",
+"groesse": 10763321
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151931.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151931.jpg",
+"photoTakenTime": {
+"timestamp": "1521814771"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104106.jpg",
+"groesse": 10198950
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151918.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151918.jpg",
+"photoTakenTime": {
+"timestamp": "1521814758"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151922.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151922.jpg",
+"photoTakenTime": {
+"timestamp": "1521814761"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124704.jpg",
+"groesse": 5958548
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151926.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151926.jpg",
+"photoTakenTime": {
+"timestamp": "1521814766"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133218.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_133218.jpg",
+"photoTakenTime": {
+"timestamp": "1521808338"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160813.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160813.jpg",
+"photoTakenTime": {
+"timestamp": "1521817693"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151928.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_151928.jpg",
+"photoTakenTime": {
+"timestamp": "1521814768"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133218.jpg",
+"groesse": 9745641
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100906.jpg",
+"groesse": 9196725
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133238.jpg",
+"groesse": 7905289
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160818_1.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160818_1.jpg",
+"photoTakenTime": {
+"timestamp": "1521817698"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154634.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154634.jpg",
+"photoTakenTime": {
+"timestamp": "1521816394"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_135259.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_135259.jpg",
+"photoTakenTime": {
+"timestamp": "1521809579"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154657.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154657.jpg",
+"photoTakenTime": {
+"timestamp": "1521816417"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194707_1.jpg",
+"groesse": 5598576
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_145732.jpg",
+"groesse": 4759486
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154629.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_154629.jpg",
+"photoTakenTime": {
+"timestamp": "1521816389"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160845.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160845.jpg",
+"photoTakenTime": {
+"timestamp": "1521817724"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_100912.jpg",
+"groesse": 10268589
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125439.jpg",
+"groesse": 9641814
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_094955_HDR.jpg",
+"groesse": 10397038
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_115817.jpg",
+"groesse": 11769260
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092230.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092230.jpg",
+"photoTakenTime": {
+"timestamp": "1521879750"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_082449.jpg",
+"groesse": 10615934
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180322_152308.jpg",
+"groesse": 12687364
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133243.jpg",
+"groesse": 9065179
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160818.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160818.jpg",
+"photoTakenTime": {
+"timestamp": "1521817697"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_124701.jpg",
+"groesse": 8686345
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_145722.jpg",
+"groesse": 8200327
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092246.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092246.jpg",
+"photoTakenTime": {
+"timestamp": "1521879766"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_135303.jpg",
+"groesse": 6884394
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_135259.jpg",
+"groesse": 6818648
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_094955_HDR.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_094955_HDR.jpg",
+"photoTakenTime": {
+"timestamp": "1521881394"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125419.jpg",
+"groesse": 9496118
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092235.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092235.jpg",
+"photoTakenTime": {
+"timestamp": "1521879755"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_135257.jpg",
+"groesse": 6530053
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160848.jpg",
+"groesse": 7926243
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092243.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092243.jpg",
+"photoTakenTime": {
+"timestamp": "1521879763"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104250.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104250.jpg",
+"photoTakenTime": {
+"timestamp": "1521884570"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092234.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092234.jpg",
+"photoTakenTime": {
+"timestamp": "1521879753"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135449.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135449.jpg",
+"photoTakenTime": {
+"timestamp": "1521896089"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_145728.jpg",
+"groesse": 4741506
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104105.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104105.jpg",
+"photoTakenTime": {
+"timestamp": "1521884465"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_193652.jpg",
+"groesse": 6255701
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_125436.jpg",
+"groesse": 9943427
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194218.jpg",
+"groesse": 5699117
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154625_1.jpg",
+"groesse": 7208154
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104128.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104128.jpg",
+"photoTakenTime": {
+"timestamp": "1521884488"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_094956.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_094956.jpg",
+"photoTakenTime": {
+"timestamp": "1521881396"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135500.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135500.jpg",
+"photoTakenTime": {
+"timestamp": "1521896100"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154629.jpg",
+"groesse": 7477820
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_094941_HDR.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_094941_HDR.jpg",
+"photoTakenTime": {
+"timestamp": "1521881381"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154625.jpg",
+"groesse": 7889861
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/Metadaten.json",
+"json": {
+"title": "Baum fällt"
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143911.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143911.jpg",
+"photoTakenTime": {
+"timestamp": "1521898751"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135454.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135454.jpg",
+"photoTakenTime": {
+"timestamp": "1521896094"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160848.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180323_160848.jpg",
+"photoTakenTime": {
+"timestamp": "1521817728"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104106.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104106.jpg",
+"photoTakenTime": {
+"timestamp": "1521884466"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151926.jpg",
+"groesse": 8527440
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104104.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_104104.jpg",
+"photoTakenTime": {
+"timestamp": "1521884464"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200905.jpg",
+"groesse": 6216738
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143941.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143941.jpg",
+"photoTakenTime": {
+"timestamp": "1521898781"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_194235.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_194235.JPG",
+"photoTakenTime": {
+"timestamp": "1474134155"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151922.jpg",
+"groesse": 9099867
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_200903.jpg",
+"groesse": 6247470
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_202208.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_202208.JPG",
+"photoTakenTime": {
+"timestamp": "1474136528"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143918.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143918.jpg",
+"photoTakenTime": {
+"timestamp": "1521898758"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_194159.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_194159.JPG",
+"photoTakenTime": {
+"timestamp": "1474134119"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143928.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143928.jpg",
+"photoTakenTime": {
+"timestamp": "1521898768"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193709.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193709.JPG",
+"photoTakenTime": {
+"timestamp": "1474133829"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193731.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193731.JPG",
+"photoTakenTime": {
+"timestamp": "1474133851"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154634.jpg",
+"groesse": 7296170
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135500.jpg",
+"groesse": 11490082
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193814.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193814.JPG",
+"photoTakenTime": {
+"timestamp": "1474133894"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133219.jpg",
+"groesse": 9429415
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191707.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191707.JPG",
+"photoTakenTime": {
+"timestamp": "1474132627"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_202228.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_202228.JPG",
+"photoTakenTime": {
+"timestamp": "1474136548"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_194409.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_194409.JPG",
+"photoTakenTime": {
+"timestamp": "1474134249"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_154657.jpg",
+"groesse": 7288530
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092235.jpg",
+"groesse": 13416065
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_133229.jpg",
+"groesse": 9365980
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191015.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191015.JPG",
+"photoTakenTime": {
+"timestamp": "1474132215"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143936.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_143936.jpg",
+"photoTakenTime": {
+"timestamp": "1521898776"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191649.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191649.JPG",
+"photoTakenTime": {
+"timestamp": "1474132609"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193926.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193926.JPG",
+"photoTakenTime": {
+"timestamp": "1474133966"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_190134.jpg",
+"groesse": 5669439
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092228.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_092228.jpg",
+"photoTakenTime": {
+"timestamp": "1521879748"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151931.jpg",
+"groesse": 10678953
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143936.jpg",
+"groesse": 11598384
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_182436.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_182436.JPG",
+"photoTakenTime": {
+"timestamp": "1474129476"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_185659.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_185659.JPG",
+"photoTakenTime": {
+"timestamp": "1474131419"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_202228.JPG",
+"groesse": 4918831
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151928.jpg",
+"groesse": 9971960
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_174931.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_174931.JPG",
+"photoTakenTime": {
+"timestamp": "1474127371"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135510.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135510.jpg",
+"photoTakenTime": {
+"timestamp": "1521896110"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135522.jpg.supplemental-metadata.json",
+"json": {
+"title": "IMG_20180324_135522.jpg",
+"photoTakenTime": {
+"timestamp": "1521896122"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173139.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173139.JPG",
+"photoTakenTime": {
+"timestamp": "1474126299"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190406.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190406.JPG",
+"photoTakenTime": {
+"timestamp": "1474131846"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_202208.JPG",
+"groesse": 4930896
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_194159.JPG",
+"groesse": 5018881
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193926.JPG",
+"groesse": 4544051
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_194235.JPG",
+"groesse": 4656200
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191707.JPG",
+"groesse": 4955972
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_194409.JPG",
+"groesse": 4578125
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_174925.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_174925.JPG",
+"photoTakenTime": {
+"timestamp": "1474127365"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173150.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173150.JPG",
+"photoTakenTime": {
+"timestamp": "1474126310"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190412.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190412.JPG",
+"photoTakenTime": {
+"timestamp": "1474131852"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160818_1.jpg",
+"groesse": 9665186
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173112.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173112.JPG",
+"photoTakenTime": {
+"timestamp": "1474126272"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194703.jpg",
+"groesse": 5832100
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190422.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190422.JPG",
+"photoTakenTime": {
+"timestamp": "1474131862"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_174935.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_174935.JPG",
+"photoTakenTime": {
+"timestamp": "1474127375"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190412.JPG",
+"groesse": 4917325
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173110.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173110.JPG",
+"photoTakenTime": {
+"timestamp": "1474126270"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2019/IMG_20190602_194712.jpg",
+"groesse": 6219145
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193709.JPG",
+"groesse": 4807928
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193731.JPG",
+"groesse": 5025619
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173103.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173103.JPG",
+"photoTakenTime": {
+"timestamp": "1474126263"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_151918.jpg",
+"groesse": 9003764
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191015.JPG",
+"groesse": 4602111
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173202.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173202.JPG",
+"photoTakenTime": {
+"timestamp": "1474126322"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135449.jpg",
+"groesse": 11652319
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191649.JPG",
+"groesse": 4559070
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191721.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191721.JPG",
+"photoTakenTime": {
+"timestamp": "1474132641"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_174931.JPG",
+"groesse": 4396442
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142234.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142234.JPG",
+"photoTakenTime": {
+"timestamp": "1474114954"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_182436.JPG",
+"groesse": 4568936
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142005.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142005.JPG",
+"photoTakenTime": {
+"timestamp": "1474114805"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142242.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142242.JPG",
+"photoTakenTime": {
+"timestamp": "1474114962"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_183228.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_183228.JPG",
+"photoTakenTime": {
+"timestamp": "1474129948"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_191721.JPG",
+"groesse": 5010993
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142014.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142014.JPG",
+"photoTakenTime": {
+"timestamp": "1474114814"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190347.JPG",
+"groesse": 4609576
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143941.jpg",
+"groesse": 14691347
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190422.JPG",
+"groesse": 4964883
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141944.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141944.JPG",
+"photoTakenTime": {
+"timestamp": "1474114784"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_183228.JPG",
+"groesse": 4580456
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190406.JPG",
+"groesse": 4969457
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173130.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173130.JPG",
+"photoTakenTime": {
+"timestamp": "1474126290"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_193814.JPG",
+"groesse": 4996188
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_185659.JPG",
+"groesse": 4861625
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173202.JPG",
+"groesse": 4498503
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173112.JPG",
+"groesse": 4623854
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141229.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141229.JPG",
+"photoTakenTime": {
+"timestamp": "1474114349"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141935.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141935.JPG",
+"photoTakenTime": {
+"timestamp": "1474114775"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_190347.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190347.JPG",
+"photoTakenTime": {
+"timestamp": "1474131827"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141927.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141927.JPG",
+"photoTakenTime": {
+"timestamp": "1474114767"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_194712.jpg",
+"groesse": 6219145
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_133350.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_133350.JPG",
+"photoTakenTime": {
+"timestamp": "1474112030"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141957.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141957.JPG",
+"photoTakenTime": {
+"timestamp": "1474114797"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104105.jpg",
+"groesse": 9606444
+},
+{
+"pfad": "Takeout/Google Fotos/Aichbergmesse 2019/IMG_20190602_200903.jpg",
+"groesse": 6247470
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_094941_HDR.jpg",
+"groesse": 9969107
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173103.JPG",
+"groesse": 4668162
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173110.JPG",
+"groesse": 4594192
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_133038.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_133038.JPG",
+"photoTakenTime": {
+"timestamp": "1474111838"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173130.JPG",
+"groesse": 4805607
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141155.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141155.JPG",
+"photoTakenTime": {
+"timestamp": "1474114315"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132247.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132247.JPG",
+"photoTakenTime": {
+"timestamp": "1474111367"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132243.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132243.JPG",
+"photoTakenTime": {
+"timestamp": "1474111363"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173032.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173032.JPG",
+"photoTakenTime": {
+"timestamp": "1474126232"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_174935.JPG",
+"groesse": 4611809
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142005.JPG",
+"groesse": 4655888
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141944.JPG",
+"groesse": 4660508
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173040.JPG",
+"groesse": 4947522
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173150.JPG",
+"groesse": 4743090
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_174925.JPG",
+"groesse": 4586964
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141957.JPG",
+"groesse": 4670362
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142242.JPG",
+"groesse": 5255734
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092230.jpg",
+"groesse": 12232010
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142014.JPG",
+"groesse": 4662233
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132238.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132238.JPG",
+"photoTakenTime": {
+"timestamp": "1474111358"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_133042.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_133042.JPG",
+"photoTakenTime": {
+"timestamp": "1474111842"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160818.jpg",
+"groesse": 8841121
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_130451.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_130451.JPG",
+"photoTakenTime": {
+"timestamp": "1474110291"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141243.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141243.JPG",
+"photoTakenTime": {
+"timestamp": "1474114363"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_130445.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_130445.JPG",
+"photoTakenTime": {
+"timestamp": "1474110285"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173032.JPG",
+"groesse": 4981220
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141147.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141147.JPG",
+"photoTakenTime": {
+"timestamp": "1474114307"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_121237.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_121237.JPG",
+"photoTakenTime": {
+"timestamp": "1474107157"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_121248.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_121248.JPG",
+"photoTakenTime": {
+"timestamp": "1474107168"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173040.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173040.JPG",
+"photoTakenTime": {
+"timestamp": "1474126240"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_142234.JPG",
+"groesse": 4934580
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141229.JPG",
+"groesse": 4709576
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132235.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132235.JPG",
+"photoTakenTime": {
+"timestamp": "1474111355"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132240.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132240.JPG",
+"photoTakenTime": {
+"timestamp": "1474111360"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113500.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113500.JPG",
+"photoTakenTime": {
+"timestamp": "1474104900"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_125753.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_125753.JPG",
+"photoTakenTime": {
+"timestamp": "1474109873"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141155.JPG",
+"groesse": 4760053
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_173139.JPG",
+"groesse": 4609859
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132243.JPG",
+"groesse": 4900023
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113333.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113333.JPG",
+"photoTakenTime": {
+"timestamp": "1474104813"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_125758.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_125758.JPG",
+"photoTakenTime": {
+"timestamp": "1474109878"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141243.JPG",
+"groesse": 4712656
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_133042.JPG",
+"groesse": 4788463
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_133038.JPG",
+"groesse": 4787473
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112654.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112654.JPG",
+"photoTakenTime": {
+"timestamp": "1474104414"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_133350.JPG",
+"groesse": 4875256
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112717.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112717.JPG",
+"photoTakenTime": {
+"timestamp": "1474104437"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112642.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112642.JPG",
+"photoTakenTime": {
+"timestamp": "1474104402"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104128.jpg",
+"groesse": 11795898
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112618.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112618.JPG",
+"photoTakenTime": {
+"timestamp": "1474104378"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141147.JPG",
+"groesse": 4721861
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141935.JPG",
+"groesse": 5146420
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132247.JPG",
+"groesse": 4874203
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113512.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113512.JPG",
+"photoTakenTime": {
+"timestamp": "1474104912"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112544.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112544.JPG",
+"photoTakenTime": {
+"timestamp": "1474104344"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_141927.JPG",
+"groesse": 4716421
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113715.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113715.JPG",
+"photoTakenTime": {
+"timestamp": "1474105035"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_094956.jpg",
+"groesse": 8797147
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132238.JPG",
+"groesse": 4769117
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112554.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112554.JPG",
+"photoTakenTime": {
+"timestamp": "1474104354"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105421.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105421.JPG",
+"photoTakenTime": {
+"timestamp": "1474102461"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132235.JPG",
+"groesse": 5125277
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_121248.JPG",
+"groesse": 5110591
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105433.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105433.JPG",
+"photoTakenTime": {
+"timestamp": "1474102473"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113715.JPG",
+"groesse": 5069696
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_132240.JPG",
+"groesse": 4572481
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112606.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112606.JPG",
+"photoTakenTime": {
+"timestamp": "1474104366"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102534.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102534.JPG",
+"photoTakenTime": {
+"timestamp": "1474100734"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160818.jpg",
+"groesse": 8841121
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_125753.JPG",
+"groesse": 4665385
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160813.jpg",
+"groesse": 9151425
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113333.JPG",
+"groesse": 5029800
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180323_160845.jpg",
+"groesse": 7614859
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_130451.JPG",
+"groesse": 4915451
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_125758.JPG",
+"groesse": 4573255
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102346.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102346.JPG",
+"photoTakenTime": {
+"timestamp": "1474100626"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_130445.JPG",
+"groesse": 4757445
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105427.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105427.JPG",
+"photoTakenTime": {
+"timestamp": "1474102467"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102337.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102337.JPG",
+"photoTakenTime": {
+"timestamp": "1474100617"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112533.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112533.JPG",
+"photoTakenTime": {
+"timestamp": "1474104333"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112717.JPG",
+"groesse": 4758329
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102230.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102230.JPG",
+"photoTakenTime": {
+"timestamp": "1474100550"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102546.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102546.JPG",
+"photoTakenTime": {
+"timestamp": "1474100746"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105418.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105418.JPG",
+"photoTakenTime": {
+"timestamp": "1474102458"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_121237.JPG",
+"groesse": 5127316
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113500.JPG",
+"groesse": 4612711
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102100.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102100.JPG",
+"photoTakenTime": {
+"timestamp": "1474100460"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102150.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102150.JPG",
+"photoTakenTime": {
+"timestamp": "1474100510"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092243.jpg",
+"groesse": 12855784
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102529.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102529.JPG",
+"photoTakenTime": {
+"timestamp": "1474100729"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102154.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102154.JPG",
+"photoTakenTime": {
+"timestamp": "1474100514"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135522.jpg",
+"groesse": 11619469
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_113512.JPG",
+"groesse": 5148778
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143918.jpg",
+"groesse": 14503444
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101333.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101333.JPG",
+"photoTakenTime": {
+"timestamp": "1474100013"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102319.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102319.JPG",
+"photoTakenTime": {
+"timestamp": "1474100599"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102221.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102221.JPG",
+"photoTakenTime": {
+"timestamp": "1474100541"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112642.JPG",
+"groesse": 4527217
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112631.JPG",
+"groesse": 4628468
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102058.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102058.JPG",
+"photoTakenTime": {
+"timestamp": "1474100458"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112631.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112631.JPG",
+"photoTakenTime": {
+"timestamp": "1474104391"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105433.JPG",
+"groesse": 4853506
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102044.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102044.JPG",
+"photoTakenTime": {
+"timestamp": "1474100444"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112533.JPG",
+"groesse": 4793331
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112606.JPG",
+"groesse": 4747581
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102051.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102051.JPG",
+"photoTakenTime": {
+"timestamp": "1474100451"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101314.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101314.JPG",
+"photoTakenTime": {
+"timestamp": "1474099994"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101307.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101307.JPG",
+"photoTakenTime": {
+"timestamp": "1474099987"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092228.jpg",
+"groesse": 12805740
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105427.JPG",
+"groesse": 4680571
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102534.JPG",
+"groesse": 2376661
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102546.JPG",
+"groesse": 4793314
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102529.JPG",
+"groesse": 4692586
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100743.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100743.JPG",
+"photoTakenTime": {
+"timestamp": "1474099663"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102447.JPG",
+"groesse": 4833367
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102337.JPG",
+"groesse": 4925361
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102154.JPG",
+"groesse": 4987302
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100721.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100721.JPG",
+"photoTakenTime": {
+"timestamp": "1474099641"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101449.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101449.JPG",
+"photoTakenTime": {
+"timestamp": "1474100089"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101228.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101228.JPG",
+"photoTakenTime": {
+"timestamp": "1474099948"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101934.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101934.JPG",
+"photoTakenTime": {
+"timestamp": "1474100374"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102447.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102447.JPG",
+"photoTakenTime": {
+"timestamp": "1474100687"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104104.jpg",
+"groesse": 10348469
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102150.JPG",
+"groesse": 4940505
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112544.JPG",
+"groesse": 4742924
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112554.JPG",
+"groesse": 4631175
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101209.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101209.JPG",
+"photoTakenTime": {
+"timestamp": "1474099929"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100810.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100810.JPG",
+"photoTakenTime": {
+"timestamp": "1474099690"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102319.JPG",
+"groesse": 4859906
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112654.JPG",
+"groesse": 4663302
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100604.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100604.JPG",
+"photoTakenTime": {
+"timestamp": "1474099564"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102230.JPG",
+"groesse": 5143502
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102221.JPG",
+"groesse": 4847645
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100523.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100523.JPG",
+"photoTakenTime": {
+"timestamp": "1474099523"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101324.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101324.JPG",
+"photoTakenTime": {
+"timestamp": "1474100004"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100527.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100527.JPG",
+"photoTakenTime": {
+"timestamp": "1474099527"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_154657.jpg",
+"groesse": 7288530
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102346.JPG",
+"groesse": 4838290
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105421.JPG",
+"groesse": 4746388
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102044.JPG",
+"groesse": 4787042
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100557.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100557.JPG",
+"photoTakenTime": {
+"timestamp": "1474099557"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101314.JPG",
+"groesse": 5042982
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101307.JPG",
+"groesse": 4856976
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102058.JPG",
+"groesse": 4743817
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100117.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100117.JPG",
+"photoTakenTime": {
+"timestamp": "1474099277"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100139.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100139.JPG",
+"photoTakenTime": {
+"timestamp": "1474099299"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_105418.JPG",
+"groesse": 4724538
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100402.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100402.JPG",
+"photoTakenTime": {
+"timestamp": "1474099442"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100510.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100510.JPG",
+"photoTakenTime": {
+"timestamp": "1474099510"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101228.JPG",
+"groesse": 4798763
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100757.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100757.JPG",
+"photoTakenTime": {
+"timestamp": "1474099677"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100538.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100538.JPG",
+"photoTakenTime": {
+"timestamp": "1474099538"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100721.JPG",
+"groesse": 4893738
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101333.JPG",
+"groesse": 4805310
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101449.JPG",
+"groesse": 4721842
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100538.JPG",
+"groesse": 4814080
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100516.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100516.JPG",
+"photoTakenTime": {
+"timestamp": "1474099516"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100527.JPG",
+"groesse": 5013801
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101934.JPG",
+"groesse": 4943518
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100139.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100139.JPG",
+"photoTakenTime": {
+"timestamp": "1474099299"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100406.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100406.JPG",
+"photoTakenTime": {
+"timestamp": "1474099446"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102051.JPG",
+"groesse": 4949283
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100743.JPG",
+"groesse": 4791406
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101209.JPG",
+"groesse": 4954008
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104250.jpg",
+"groesse": 13828321
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100123.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100123.JPG",
+"photoTakenTime": {
+"timestamp": "1474099283"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100402.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100402.JPG",
+"photoTakenTime": {
+"timestamp": "1474099442"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100810.JPG",
+"groesse": 4892136
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_135454.jpg",
+"groesse": 12873336
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_070900.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_070900.JPG",
+"photoTakenTime": {
+"timestamp": "1474088940"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100757.JPG",
+"groesse": 4865709
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100117.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100117.JPG",
+"photoTakenTime": {
+"timestamp": "1474099277"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100604.JPG",
+"groesse": 5218271
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_070900.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_070900.JPG",
+"photoTakenTime": {
+"timestamp": "1474088940"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_102100.JPG",
+"groesse": 4712189
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100123.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100123.JPG",
+"photoTakenTime": {
+"timestamp": "1474099283"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100743.JPG",
+"groesse": 4791406
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092234.jpg",
+"groesse": 12033557
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092246.jpg",
+"groesse": 12376366
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092235.jpg",
+"groesse": 13416065
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_070900.JPG",
+"groesse": 4894787
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100557.JPG",
+"groesse": 4846117
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100757.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100757.JPG",
+"photoTakenTime": {
+"timestamp": "1474099677"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100523.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100523.JPG",
+"photoTakenTime": {
+"timestamp": "1474099523"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100810.JPG",
+"groesse": 4892136
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_094941_HDR.jpg",
+"groesse": 9969107
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100510.JPG",
+"groesse": 4862638
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100538.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100538.JPG",
+"photoTakenTime": {
+"timestamp": "1474099538"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_092234.jpg",
+"groesse": 12033557
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100406.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100406.JPG",
+"photoTakenTime": {
+"timestamp": "1474099446"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100523.JPG",
+"groesse": 4986515
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100406.JPG",
+"groesse": 4665668
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100123.JPG",
+"groesse": 4798120
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100510.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100510.JPG",
+"photoTakenTime": {
+"timestamp": "1474099510"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_112618.JPG",
+"groesse": 4992906
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100604.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100604.JPG",
+"photoTakenTime": {
+"timestamp": "1474099564"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100743.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100743.JPG",
+"photoTakenTime": {
+"timestamp": "1474099663"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135454.jpg",
+"groesse": 12873336
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101228.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101228.JPG",
+"photoTakenTime": {
+"timestamp": "1474099948"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100117.JPG",
+"groesse": 4975302
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_070900.JPG",
+"groesse": 4894787
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100516.JPG",
+"groesse": 4771265
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101209.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101209.JPG",
+"photoTakenTime": {
+"timestamp": "1474099929"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100516.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100516.JPG",
+"photoTakenTime": {
+"timestamp": "1474099516"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100402.JPG",
+"groesse": 4714799
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100557.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100557.JPG",
+"photoTakenTime": {
+"timestamp": "1474099557"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100117.JPG",
+"groesse": 4975302
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100139.JPG",
+"groesse": 4997067
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101324.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101324.JPG",
+"photoTakenTime": {
+"timestamp": "1474100004"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100123.JPG",
+"groesse": 4798120
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100527.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100527.JPG",
+"photoTakenTime": {
+"timestamp": "1474099527"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_101324.JPG",
+"groesse": 4938740
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100402.JPG",
+"groesse": 4714799
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100139.JPG",
+"groesse": 4997067
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101314.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101314.JPG",
+"photoTakenTime": {
+"timestamp": "1474099994"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2016/IMG_20160917_100406.JPG",
+"groesse": 4665668
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100810.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100810.JPG",
+"photoTakenTime": {
+"timestamp": "1474099690"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100523.JPG",
+"groesse": 4986515
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102058.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102058.JPG",
+"photoTakenTime": {
+"timestamp": "1474100458"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100516.JPG",
+"groesse": 4771265
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100527.JPG",
+"groesse": 5013801
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102150.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102150.JPG",
+"photoTakenTime": {
+"timestamp": "1474100510"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102154.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102154.JPG",
+"photoTakenTime": {
+"timestamp": "1474100514"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102100.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102100.JPG",
+"photoTakenTime": {
+"timestamp": "1474100460"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101307.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101307.JPG",
+"photoTakenTime": {
+"timestamp": "1474099987"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100757.JPG",
+"groesse": 4865709
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092243.jpg",
+"groesse": 12855784
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101228.JPG",
+"groesse": 4798763
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101934.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101934.JPG",
+"photoTakenTime": {
+"timestamp": "1474100374"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_094956.jpg",
+"groesse": 8797147
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101324.JPG",
+"groesse": 4938740
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102044.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102044.JPG",
+"photoTakenTime": {
+"timestamp": "1474100444"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101209.JPG",
+"groesse": 4954008
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102337.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102337.JPG",
+"photoTakenTime": {
+"timestamp": "1474100617"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100604.JPG",
+"groesse": 5218271
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101449.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101449.JPG",
+"photoTakenTime": {
+"timestamp": "1474100089"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100721.JPG",
+"groesse": 4893738
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101333.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_101333.JPG",
+"photoTakenTime": {
+"timestamp": "1474100013"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100510.JPG",
+"groesse": 4862638
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160813.jpg",
+"groesse": 9151425
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101307.JPG",
+"groesse": 4856976
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102546.JPG",
+"groesse": 4793314
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101314.JPG",
+"groesse": 5042982
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102221.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102221.JPG",
+"photoTakenTime": {
+"timestamp": "1474100541"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102534.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102534.JPG",
+"photoTakenTime": {
+"timestamp": "1474100734"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102051.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102051.JPG",
+"photoTakenTime": {
+"timestamp": "1474100451"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102100.JPG",
+"groesse": 4712189
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102346.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102346.JPG",
+"photoTakenTime": {
+"timestamp": "1474100626"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102051.JPG",
+"groesse": 4949283
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102529.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102529.JPG",
+"photoTakenTime": {
+"timestamp": "1474100729"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102058.JPG",
+"groesse": 4743817
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101449.JPG",
+"groesse": 4721842
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102319.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102319.JPG",
+"photoTakenTime": {
+"timestamp": "1474100599"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105433.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105433.JPG",
+"photoTakenTime": {
+"timestamp": "1474102473"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105418.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105418.JPG",
+"photoTakenTime": {
+"timestamp": "1474102458"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112618.JPG",
+"groesse": 4992906
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105421.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105421.JPG",
+"photoTakenTime": {
+"timestamp": "1474102461"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112606.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112606.JPG",
+"photoTakenTime": {
+"timestamp": "1474104366"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105427.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_105427.JPG",
+"photoTakenTime": {
+"timestamp": "1474102467"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100721.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_100721.JPG",
+"photoTakenTime": {
+"timestamp": "1474099641"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100538.JPG",
+"groesse": 4814080
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102230.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102230.JPG",
+"photoTakenTime": {
+"timestamp": "1474100550"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112631.JPG",
+"groesse": 4628468
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102044.JPG",
+"groesse": 4787042
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102447.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102447.JPG",
+"photoTakenTime": {
+"timestamp": "1474100687"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_100557.JPG",
+"groesse": 4846117
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102150.JPG",
+"groesse": 4940505
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112544.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112544.JPG",
+"photoTakenTime": {
+"timestamp": "1474104344"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112554.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112554.JPG",
+"photoTakenTime": {
+"timestamp": "1474104354"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112533.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112533.JPG",
+"photoTakenTime": {
+"timestamp": "1474104333"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101333.JPG",
+"groesse": 4805310
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102221.JPG",
+"groesse": 4847645
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112618.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112618.JPG",
+"photoTakenTime": {
+"timestamp": "1474104378"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102546.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_102546.JPG",
+"photoTakenTime": {
+"timestamp": "1474100746"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113500.JPG",
+"groesse": 4612711
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113333.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113333.JPG",
+"photoTakenTime": {
+"timestamp": "1474104813"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104105.jpg",
+"groesse": 9606444
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112717.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112717.JPG",
+"photoTakenTime": {
+"timestamp": "1474104437"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_101934.JPG",
+"groesse": 4943518
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102346.JPG",
+"groesse": 4838290
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112654.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112654.JPG",
+"photoTakenTime": {
+"timestamp": "1474104414"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102319.JPG",
+"groesse": 4859906
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105418.JPG",
+"groesse": 4724538
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102534.JPG",
+"groesse": 2376661
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112642.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112642.JPG",
+"photoTakenTime": {
+"timestamp": "1474104402"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113512.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113512.JPG",
+"photoTakenTime": {
+"timestamp": "1474104912"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102230.JPG",
+"groesse": 5143502
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113500.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113500.JPG",
+"photoTakenTime": {
+"timestamp": "1474104900"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105421.JPG",
+"groesse": 4746388
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102337.JPG",
+"groesse": 4925361
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112631.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_112631.JPG",
+"photoTakenTime": {
+"timestamp": "1474104391"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_121248.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_121248.JPG",
+"photoTakenTime": {
+"timestamp": "1474107168"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102447.JPG",
+"groesse": 4833367
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102154.JPG",
+"groesse": 4987302
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_125753.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_125753.JPG",
+"photoTakenTime": {
+"timestamp": "1474109873"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112544.JPG",
+"groesse": 4742924
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112606.JPG",
+"groesse": 4747581
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113715.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_113715.JPG",
+"photoTakenTime": {
+"timestamp": "1474105035"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_130451.JPG",
+"groesse": 4915451
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143936.jpg",
+"groesse": 11598384
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_130445.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_130445.JPG",
+"photoTakenTime": {
+"timestamp": "1474110285"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_102529.JPG",
+"groesse": 4692586
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112554.JPG",
+"groesse": 4631175
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143911.jpg",
+"groesse": 14328605
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_121237.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_121237.JPG",
+"photoTakenTime": {
+"timestamp": "1474107157"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132235.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132235.JPG",
+"photoTakenTime": {
+"timestamp": "1474111355"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105433.JPG",
+"groesse": 4853506
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_105427.JPG",
+"groesse": 4680571
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_130451.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_130451.JPG",
+"photoTakenTime": {
+"timestamp": "1474110291"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132240.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132240.JPG",
+"photoTakenTime": {
+"timestamp": "1474111360"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_143928.jpg",
+"groesse": 11698355
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113333.JPG",
+"groesse": 5029800
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112533.JPG",
+"groesse": 4793331
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112642.JPG",
+"groesse": 4527217
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_125758.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_125758.JPG",
+"photoTakenTime": {
+"timestamp": "1474109878"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141147.JPG",
+"groesse": 4721861
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132238.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132238.JPG",
+"photoTakenTime": {
+"timestamp": "1474111358"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135449.jpg",
+"groesse": 11652319
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160848.jpg",
+"groesse": 7926243
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_094955_HDR.jpg",
+"groesse": 10397038
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132247.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132247.JPG",
+"photoTakenTime": {
+"timestamp": "1474111367"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_121237.JPG",
+"groesse": 5127316
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113512.JPG",
+"groesse": 5148778
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132243.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_132243.JPG",
+"photoTakenTime": {
+"timestamp": "1474111363"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_133038.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_133038.JPG",
+"photoTakenTime": {
+"timestamp": "1474111838"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_133042.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_133042.JPG",
+"photoTakenTime": {
+"timestamp": "1474111842"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141927.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141927.JPG",
+"photoTakenTime": {
+"timestamp": "1474114767"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141155.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141155.JPG",
+"photoTakenTime": {
+"timestamp": "1474114315"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141935.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141935.JPG",
+"photoTakenTime": {
+"timestamp": "1474114775"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141147.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141147.JPG",
+"photoTakenTime": {
+"timestamp": "1474114307"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_113715.JPG",
+"groesse": 5069696
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173032.JPG",
+"groesse": 4981220
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142242.JPG",
+"groesse": 5255734
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112717.JPG",
+"groesse": 4758329
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_133350.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_133350.JPG",
+"photoTakenTime": {
+"timestamp": "1474112030"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160845.jpg",
+"groesse": 7614859
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132235.JPG",
+"groesse": 5125277
+},
+{
+"pfad": "Takeout/Google Fotos/Fotos von 2018/IMG_20180324_104250.jpg",
+"groesse": 13828321
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_121248.JPG",
+"groesse": 5110591
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_125753.JPG",
+"groesse": 4665385
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132240.JPG",
+"groesse": 4572481
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092230.jpg",
+"groesse": 12232010
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142234.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142234.JPG",
+"photoTakenTime": {
+"timestamp": "1474114954"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173130.JPG",
+"groesse": 4805607
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_125758.JPG",
+"groesse": 4573255
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132238.JPG",
+"groesse": 4769117
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142242.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142242.JPG",
+"photoTakenTime": {
+"timestamp": "1474114962"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173103.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173103.JPG",
+"photoTakenTime": {
+"timestamp": "1474126263"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132243.JPG",
+"groesse": 4900023
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173040.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173040.JPG",
+"photoTakenTime": {
+"timestamp": "1474126240"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_112654.JPG",
+"groesse": 4663302
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173032.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173032.JPG",
+"photoTakenTime": {
+"timestamp": "1474126232"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142005.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142005.JPG",
+"photoTakenTime": {
+"timestamp": "1474114805"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_133038.JPG",
+"groesse": 4787473
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141243.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141243.JPG",
+"photoTakenTime": {
+"timestamp": "1474114363"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173110.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173110.JPG",
+"photoTakenTime": {
+"timestamp": "1474126270"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142014.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_142014.JPG",
+"photoTakenTime": {
+"timestamp": "1474114814"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141229.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141229.JPG",
+"photoTakenTime": {
+"timestamp": "1474114349"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141155.JPG",
+"groesse": 4760053
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_133042.JPG",
+"groesse": 4788463
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141957.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141957.JPG",
+"photoTakenTime": {
+"timestamp": "1474114797"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_174935.JPG",
+"groesse": 4611809
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141944.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_141944.JPG",
+"photoTakenTime": {
+"timestamp": "1474114784"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_133350.JPG",
+"groesse": 4875256
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173139.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173139.JPG",
+"photoTakenTime": {
+"timestamp": "1474126299"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_174925.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_174925.JPG",
+"photoTakenTime": {
+"timestamp": "1474127365"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141229.JPG",
+"groesse": 4709576
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141243.JPG",
+"groesse": 4712656
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173112.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173112.JPG",
+"photoTakenTime": {
+"timestamp": "1474126272"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_132247.JPG",
+"groesse": 4874203
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180323_160818_1.jpg",
+"groesse": 9665186
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173150.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173150.JPG",
+"photoTakenTime": {
+"timestamp": "1474126310"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141927.JPG",
+"groesse": 4716421
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_174931.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_174931.JPG",
+"photoTakenTime": {
+"timestamp": "1474127371"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141935.JPG",
+"groesse": 5146420
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_174935.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_174935.JPG",
+"photoTakenTime": {
+"timestamp": "1474127375"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_185659.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_185659.JPG",
+"photoTakenTime": {
+"timestamp": "1474131419"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190406.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190406.JPG",
+"photoTakenTime": {
+"timestamp": "1474131846"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173202.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173202.JPG",
+"photoTakenTime": {
+"timestamp": "1474126322"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_182436.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_182436.JPG",
+"photoTakenTime": {
+"timestamp": "1474129476"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_130445.JPG",
+"groesse": 4757445
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191649.JPG",
+"groesse": 4559070
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173040.JPG",
+"groesse": 4947522
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190412.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190412.JPG",
+"photoTakenTime": {
+"timestamp": "1474131852"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_183228.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_183228.JPG",
+"photoTakenTime": {
+"timestamp": "1474129948"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142005.JPG",
+"groesse": 4655888
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190347.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190347.JPG",
+"photoTakenTime": {
+"timestamp": "1474131827"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173130.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_173130.JPG",
+"photoTakenTime": {
+"timestamp": "1474126290"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191649.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191649.JPG",
+"photoTakenTime": {
+"timestamp": "1474132609"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143918.jpg",
+"groesse": 14503444
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173112.JPG",
+"groesse": 4623854
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141944.JPG",
+"groesse": 4660508
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191707.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191707.JPG",
+"photoTakenTime": {
+"timestamp": "1474132627"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104128.jpg",
+"groesse": 11795898
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190422.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_190422.JPG",
+"photoTakenTime": {
+"timestamp": "1474131862"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_141957.JPG",
+"groesse": 4670362
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191015.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191015.JPG",
+"photoTakenTime": {
+"timestamp": "1474132215"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191721.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_191721.JPG",
+"photoTakenTime": {
+"timestamp": "1474132641"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/Metadaten.json",
+"json": {
+"title": "Feuerwehr Ausflug"
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193731.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193731.JPG",
+"photoTakenTime": {
+"timestamp": "1474133851"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142014.JPG",
+"groesse": 4662233
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173110.JPG",
+"groesse": 4594192
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193709.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193709.JPG",
+"photoTakenTime": {
+"timestamp": "1474133829"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191721.JPG",
+"groesse": 5010993
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193926.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193926.JPG",
+"photoTakenTime": {
+"timestamp": "1474133966"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173202.JPG",
+"groesse": 4498503
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_142234.JPG",
+"groesse": 4934580
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_183228.JPG",
+"groesse": 4580456
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173103.JPG",
+"groesse": 4668162
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_194235.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_194235.JPG",
+"photoTakenTime": {
+"timestamp": "1474134155"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_194409.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_194409.JPG",
+"photoTakenTime": {
+"timestamp": "1474134249"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135510.jpg",
+"groesse": 10763321
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190406.JPG",
+"groesse": 4969457
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143928.jpg",
+"groesse": 11698355
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191015.JPG",
+"groesse": 4602111
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_202228.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_202228.JPG",
+"photoTakenTime": {
+"timestamp": "1474136548"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_185659.JPG",
+"groesse": 4861625
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104106.jpg",
+"groesse": 10198950
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_174931.JPG",
+"groesse": 4396442
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190412.JPG",
+"groesse": 4917325
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_182436.JPG",
+"groesse": 4568936
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_202208.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_202208.JPG",
+"photoTakenTime": {
+"timestamp": "1474136528"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_174925.JPG",
+"groesse": 4586964
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193814.JPG",
+"groesse": 4996188
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193814.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_193814.JPG",
+"photoTakenTime": {
+"timestamp": "1474133894"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_194159.JPG.supplemental-metadata.json",
+"json": {
+"title": "IMG_20160917_194159.JPG",
+"photoTakenTime": {
+"timestamp": "1474134119"
+}
+}
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173150.JPG",
+"groesse": 4743090
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193709.JPG",
+"groesse": 4807928
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_191707.JPG",
+"groesse": 4955972
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190422.JPG",
+"groesse": 4964883
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_194159.JPG",
+"groesse": 5018881
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092228.jpg",
+"groesse": 12805740
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_194409.JPG",
+"groesse": 4578125
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_202208.JPG",
+"groesse": 4930896
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193926.JPG",
+"groesse": 4544051
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135500.jpg",
+"groesse": 11490082
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143911.jpg",
+"groesse": 14328605
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_202228.JPG",
+"groesse": 4918831
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_194235.JPG",
+"groesse": 4656200
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_173139.JPG",
+"groesse": 4609859
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_193731.JPG",
+"groesse": 5025619
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_143941.jpg",
+"groesse": 14691347
+},
+{
+"pfad": "Takeout/Google Fotos/Feuerwehr Ausflug/IMG_20160917_190347.JPG",
+"groesse": 4609576
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_104104.jpg",
+"groesse": 10348469
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_092246.jpg",
+"groesse": 12376366
+},
+{
+"pfad": "Takeout/Google Fotos/Baum fällt/IMG_20180324_135522.jpg",
+"groesse": 11619469
+}
+]
+}

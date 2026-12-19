@@ -354,6 +354,82 @@ class Durchsicht(unittest.TestCase):
         self.assertEqual(gelesen, [])
 
 
+class EchterExport(unittest.TestCase):
+    """Aufbau eines echten Exports (tests/daten/takeout_echt.json: Ordner, Dateinamen, Größen, Titel, Aufnahmezeiten -
+    ohne Bilder, GPS und Beschreibungen). Die Fotos werden als kleine Platzhalter nachgebaut, Kopien desselben Fotos mit
+    gleichem Inhalt. Jahresordner „Fotos von …“, Album-Angaben in „Metadaten.json“, jedes Foto doppelt."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daten", "takeout_echt.json"),
+                  encoding="utf-8") as f:
+            cls.eintraege = json.load(f)["eintraege"]
+        cls.tmp = tempfile.mkdtemp()
+        cls.quelle = os.path.join(cls.tmp, "takeout-20261219T061228Z-1-001")      # wie von Windows entpackt
+        cls.erwartet = {}
+        for e in cls.eintraege:
+            teile = e["pfad"].split("/")
+            p = os.path.join(cls.quelle, *teile)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            if "json" in e:
+                with open(p, "w", encoding="utf-8") as f:
+                    json.dump(e["json"], f, ensure_ascii=False)
+            else:
+                with open(p, "wb") as f:                     # 1/1000 der echten Größe (sonst 2,7 GB unter Windows);
+                    kopf = f"{teile[-1]}|{e['groesse']}".encode()            # Kopien bleiben gleich
+                    f.write(kopf + b"\0" * max(0, e["groesse"] // 1000 - len(kopf)))
+                if not teile[-2].startswith("Fotos von"):
+                    cls.erwartet.setdefault(teile[-2], set()).add(teile[-1])
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, True)
+
+    def t(self, quelle):
+        t = to.Takeout(quelle, aufnahmezeiten=lambda fotos, stopp=None: {}, speicher=os.path.join(self.tmp, "g.json"))
+        self.addCleanup(t.schliessen)
+        t.anmelden()
+        return t
+
+    def test_alben_und_kopien(self):
+        t = self.t(self.quelle)
+        self.assertEqual(t.alben(), ["Aichbergmesse 2019", "Baum fällt", "Feuerwehr Ausflug"])
+        for album, namen in self.erwartet.items():
+            self.assertEqual(sorted(t.album_inhalt(album).values()), sorted(namen), album)
+        self.assertEqual((len(t._dateien), len({d.schluessel for d in t._dateien})), (418, 209))
+        self.assertTrue(all(d.zeit for d in t._dateien))
+
+    def test_als_zip(self):
+        z = os.path.join(self.tmp, "zip", "takeout-20261219T061228Z-1-001.zip")
+        os.makedirs(os.path.dirname(z), exist_ok=True)
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as f:
+            for e in self.eintraege:
+                p = os.path.join(self.quelle, *e["pfad"].split("/"))
+                f.write(p, e["pfad"])
+        a, b = self.t(self.quelle), self.t(z)
+        self.assertEqual(a.alben(), b.alben())
+        for album in a.alben():
+            self.assertEqual(a.album_inhalt(album), b.album_inhalt(album))
+
+    def test_fotos_am_pc(self):
+        t = self.t(self.quelle)
+        pc = os.path.join(self.tmp, "PC")
+        os.makedirs(pc, exist_ok=True)
+        erg_soll = {}
+        for album, namen in sorted(self.erwartet.items()):
+            n = sorted(namen)[0]
+            d = next(d for d in t._dateien if d.name == n)
+            with d.oeffnen() as q:
+                inhalt = q.read()
+            for name in (n, "kopie_" + n):
+                with open(os.path.join(pc, name), "wb") as f:
+                    f.write(inhalt)
+                erg_soll[os.path.join(pc, name)] = album
+        erg = t.finden(list(erg_soll))
+        for p, album in erg_soll.items():
+            self.assertIn(erg[p].id, t.album_inhalt(album), os.path.basename(p))
+
+
 class Ablauf(unittest.TestCase):
     """„Google Fotos → Fotos“ von Anfang bis Ende: Takeout lesen, Fotos am PC zuordnen, Album-Tags schreiben (ExifTool)."""
 
