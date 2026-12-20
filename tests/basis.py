@@ -1,4 +1,4 @@
-"""Gemeinsame Grundlage der Tests: nachgestellter Server und ein kleiner Nextcloud-Ordner (braucht openssl).
+"""Gemeinsame Grundlage der Tests: nachgestellter Server und ein kleiner Nextcloud-Ordner (Testzertifikat aus tests\\daten).
 Alle Tests:  python -m unittest discover -s tests"""
 import os
 import sys

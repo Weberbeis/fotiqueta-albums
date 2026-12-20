@@ -1,14 +1,17 @@
 """Kleine nachgestellte Nextcloud (https) für Tests - nach den Regeln aus „Referenz\\Nextcloud_Photos_34“.
-Kein Ersatz für den Versuch am echten Server. Braucht openssl für das Testzertifikat."""
+Kein Ersatz für den Versuch am echten Server. Das Testzertifikat liegt fertig in tests\\daten (nur für 127.0.0.1,
+nur für diese Tests) - so braucht es kein openssl, das unter Windows meist fehlt."""
 import base64
 import json
 import ssl
-import subprocess
+import os
+import shutil
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PASSWORT = "abcde-fghij-klmno"
+DATEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daten")   # Testzertifikat (gültig bis 2126)
 
 
 class Wolke:
@@ -20,9 +23,8 @@ class Wolke:
         self.stoerung = {}                       # {Methode: Status}
         self.luegen = False                      # COPY meldet Erfolg, tut aber nichts
         self.cert = ordner + "/cert.pem"
-        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost",
-                        "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", ordner + "/key.pem", "-out", self.cert],
-                       check=True, capture_output=True)
+        for name, ziel in (("test_cert.pem", self.cert), ("test_key.pem", ordner + "/key.pem")):
+            shutil.copyfile(os.path.join(DATEN, name), ziel)
         wolke = self
 
         class H(BaseHTTPRequestHandler):
