@@ -14,7 +14,8 @@
     "schreiben": "Writing album tags",
     "kontrolle": "Verifying written photos …",
     "umbenennen": "Renaming album in Nextcloud …",
-    "export_lesen": "Reading the Google Takeout export"
+    "export_lesen": "Reading the Google Takeout export",
+    "warten_fotiqueta": "Fotiqueta is writing to the photos right now – this continues as soon as it is done"
   },
   "grund": {
     "noch_nicht": "not in Nextcloud yet",

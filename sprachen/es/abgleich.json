@@ -14,7 +14,8 @@
     "schreiben": "Escribiendo etiquetas de álbum",
     "kontrolle": "Comprobando las fotos escritas …",
     "umbenennen": "Cambiando el nombre del álbum en Nextcloud …",
-    "export_lesen": "Leyendo la exportación de Google Takeout"
+    "export_lesen": "Leyendo la exportación de Google Takeout",
+    "warten_fotiqueta": "Fotiqueta está escribiendo en las fotos – continuará en cuanto termine"
   },
   "grund": {
     "noch_nicht": "aún no está en Nextcloud",

@@ -6,6 +6,7 @@ import os
 import queue
 import sys
 import threading
+import time
 import tkinter as tk
 import traceback
 from tkinter import filedialog, ttk
@@ -18,6 +19,7 @@ import nc_schnittstelle as nc
 import sicherung
 import sprache
 import stil as S
+import uebergabe
 import uebertragung as ue
 import verknuepfung
 from seite_alben import AlbenSeite
@@ -41,8 +43,9 @@ def unter():
 
 
 class App:
-    def __init__(self, root, konten=None):
+    def __init__(self, root, konten=None, uebergabe_start=None):
         self.root, self.post, self.exe = root, queue.Queue(), EXE
+        self._eingang_zeit = 0.0                     # wann zuletzt im Übergabe-Eingang nachgesehen wurde
         self.laeuft, self.arbeitet, self.schliesst, self.version = False, None, False, None
         self.stopp, self._probe, self.schreibt, self._sucht = threading.Event(), 0, False, False
         self.konten = nc.client_konten() if konten is None else konten
@@ -79,6 +82,9 @@ class App:
         self.auffrischen()
         start = "google" if self.nur_lesen() else "hin"
         self.zeige(start if self.verbindungen.bereit(self.verbindungen.aktiv_id) else "verbindungen")
+        liegt = uebergabe.abholen("albums")         # beim Start mitgegeben oder vorher abgelegt (gleicher Inhalt)
+        if uebergabe_start or liegt:
+            self.root.after(300, lambda: self.uebergabe_anwenden(uebergabe_start or liegt))
         self.verbindung_proben()
         self.seiten["sicherungen"].einlesen()        # Zahl im Menü
         # im Explorer gelöschte Verknüpfung, neuer Lauf in Fotiqueta: beim Zurückkommen stimmt die Anzeige wieder
@@ -119,6 +125,10 @@ class App:
                              ("neuigkeiten", lambda: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.neuigkeiten()))),
                              ("updates", self.nach_updates_suchen)):
             S.link(z, T("links", schl), befehl, T("links", schl + "_hinweis")).pack(side="left", padx=(px(12), 0))
+        z2 = tk.Frame(m, bg=S.KARTE)                 # Übergabe an Fotiqueta: nur der Bilderordner (uebergabe.py)
+        z2.grid(row=1, column=4, sticky="e", padx=(px(12), 0))
+        self.l_fotiqueta = S.link(z2, T("uebergabe", "oeffnen"), self.in_fotiqueta_oeffnen, T("uebergabe", "oeffnen_hinweis"))
+        self.l_fotiqueta.pack(side="right")
         self.root.bind("<F1>", lambda e: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.anleitung())))
 
     def nach_updates_suchen(self):
@@ -242,6 +252,67 @@ class App:
                 self.verbindungen.aktiv["ordner"] = self.ordner.get()
                 self.verbindungen.speichern()
             self._alles_veraltet(T("ordner_gewaehlt"))
+
+    # ---- Übergabe zwischen Fotiqueta und Fotiqueta Albums (uebergabe.py) ---------------------------------------------
+    # Nur Bilderordner, Ziel und Albumname gehen hin und her - nie Zugangsdaten (Grenze: Nutzer 19.12.2026).
+    def in_fotiqueta_oeffnen(self):
+        ordner = self.ordner.get()
+        if self.laeuft:
+            return
+        if not ordner or not os.path.isdir(ordner):
+            return S.rueckfrage(self.root, T("uebergabe", "oeffnen"), [("text", T("uebergabe", "kein_ordner"))], None,
+                                sprache.text("allgemein", "schliessen"), stufe="gelb")
+        exe = uebergabe.programm_finden("fotiqueta", verknuepfung)
+        if not exe:
+            return S.rueckfrage(self.root, T("uebergabe", "oeffnen"), [("text", T("uebergabe", "fotiqueta_fehlt"))], None,
+                                sprache.text("allgemein", "schliessen"), stufe="gelb")
+        try:
+            uebergabe.senden("albums", "fotiqueta", ordner, ziel="editor", exe=exe)
+        except (OSError, uebergabe.UebergabeFehler) as e:
+            S.rueckfrage(self.root, T("uebergabe", "oeffnen"), [("text", T("uebergabe", "fehler", grund=str(e)))], None,
+                         sprache.text("allgemein", "schliessen"), stufe="rot")
+
+    def uebergabe_anwenden(self, d):
+        """Bilderordner von Fotiqueta übernehmen: die Verbindung, zu der er gehört, und die gewünschte Seite zeigen."""
+        if self.laeuft or self.schliesst:
+            return
+        try:
+            self.root.deiconify()
+            self.root.lift()
+            self.root.focus_force()
+        except tk.TclError:
+            pass
+        ordner, ziel = d["ordner"], d.get("ziel") or "zurueck"
+        art = "takeout" if ziel == "google" else "nextcloud"
+        v = self.verbindungen
+        gleich = [x for x in v.liste if x["ordner"] and os.path.normcase(os.path.normpath(x["ordner"])) == os.path.normcase(ordner)]
+        if gleich:                                   # gehört schon zu einer Verbindung: die nehmen
+            x = next((x for x in gleich if x["art"] == art), gleich[0])
+            if x["id"] != v.aktiv_id:
+                self.verbindung_waehlen(x["id"])
+            return self.zeige("google" if x["art"] == "takeout" else ziel if ziel != "google" else "zurueck")
+        belegt = v.ordner_belegt(ordner)
+        if belegt:                                   # liegt in oder über dem Ordner einer anderen Verbindung
+            return S.rueckfrage(self.root, T("uebergabe", "titel"), [("text", T("uebergabe", "belegt", ordner=ordner,
+                                                                                name=belegt["name"]))], None,
+                                sprache.text("allgemein", "schliessen"), stufe="gelb")
+        kennung = self._verbindung_der_art(art)
+        if kennung is None:                          # noch keine Verbindung dieser Art: einrichten, Ordner kommt danach dazu
+            self.ordner.set(ordner)
+            return self.zeige(ziel)
+        x = v.nach_id(kennung)
+        if not S.rueckfrage(self.root, T("uebergabe", "titel"), [
+                ("text", T("uebergabe", "frage", ordner=ordner, name=x["name"])),
+                ("klein", T("uebergabe", "bisher", ordner=x["ordner"]) if x["ordner"] else T("uebergabe", "bisher_keiner"))],
+                T("uebergabe", "ja"), sprache.text("allgemein", "abbrechen")):
+            return
+        if kennung != v.aktiv_id:
+            self.verbindung_waehlen(kennung)
+        self.ordner.set(ordner)
+        v.aktiv["ordner"] = ordner
+        v.speichern()
+        self._alles_veraltet(T("ordner_gewaehlt"))
+        self.zeige(ziel)
 
     def _alles_veraltet(self, grund=None):
         for k in ("hin", "zurueck", "alben"):
@@ -420,6 +491,12 @@ class App:
         threading.Thread(target=lauf, daemon=True).start()
 
     def _post_holen(self):
+        if not self.laeuft and time.monotonic() - self._eingang_zeit > 1:      # Übergabe von Fotiqueta (offenes Fenster)
+            self._eingang_zeit = time.monotonic()
+            if os.path.exists(uebergabe.eingang("albums")):
+                d = uebergabe.abholen("albums")
+                if d:
+                    self.uebergabe_anwenden(d)
         self._letzter = None
         while True:
             try:
@@ -535,7 +612,8 @@ def main():
             except (OSError, AttributeError):
                 pass
     sprache.beim_start(merker.lesen().get(sprache.EINSTELLUNG))
-    if schon_offen():
+    start = uebergabe.argumente(sys.argv[1:], "albums", "fotiqueta")     # von Fotiqueta: --ordner, --ziel (nur lokal)
+    if schon_offen():                                # eine Übergabe liegt dann schon im Eingang des offenen Fensters
         if not vorhandenes_fenster_zeigen(sprache.text("allgemein", "titel")) and os.name == "nt":
             import ctypes
             ctypes.windll.user32.MessageBoxW(None, sprache.text("allgemein", "laeuft_schon"), sprache.text("allgemein", "titel"),
@@ -544,7 +622,7 @@ def main():
     if EXE:
         verknuepfung.alte_ersetzen(EXE)              # „Fotiqueta Alben“ heißt seit 18.12.2026 „Fotiqueta Albums“
     root = tk.Tk()
-    App(root)
+    App(root, uebergabe_start=start)
     root.mainloop()
 
 

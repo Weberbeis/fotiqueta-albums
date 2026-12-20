@@ -14,6 +14,7 @@ import nc_schnittstelle as nc
 import ordner_angaben as oa
 import sicherung as si
 import sprache
+import uebergabe
 
 T = sprache.bereich("abgleich")
 
@@ -284,7 +285,17 @@ def _inhalt_gleich(foto, sicherung):
         return False
 
 
+def _sperre(melden, stopp=lambda: False):
+    """Gemeinsame Schreibsperre mit Fotiqueta: nie beide zugleich in dieselben Fotos (uebergabe.Schreibsperre)"""
+    return uebergabe.Schreibsperre(warten=lambda: melden(T("melden", "warten_fotiqueta")), stopp=stopp, abbruch=at.Gestoppt)
+
+
 def _tags_schreiben(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz=None, lauf=None):
+    with _sperre(melden, stopp):
+        return _tags_schreiben_gesperrt(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz, lauf)
+
+
+def _tags_schreiben_gesperrt(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz=None, lauf=None):
     """auftraege = [(Foto, Alben dazu, Alben weg, Gewicht für den Fortschritt)]. Je Foto: frisch lesen, sichern, schreiben. Am
     Ende werden alle geschriebenen Fotos noch einmal gelesen und mit dem Plan verglichen.
     -> (Ordner der Sicherung oder None, {erledigte Fotos}, {Foto: Fehler}, gestoppt, Abbruch-Fehler oder None)"""
@@ -500,7 +511,8 @@ def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, 
             except db.DienstFehler as e:
                 return T("zurueck", "nicht_zurueck", name=neu, fehler=e)
         return ""
-    return (*si.mehrere_zuruecknehmen(basis, kennungen, melden, danach), hinweise)
+    with _sperre(melden):
+        return (*si.mehrere_zuruecknehmen(basis, kennungen, melden, danach), hinweise)
 
 
 def _in_nextcloud_umbenennen(wolke, album, name, melden):

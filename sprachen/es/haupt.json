@@ -71,5 +71,18 @@
   "dienste_kurz": {
     "nextcloud": "Nextcloud",
     "takeout": "Google"
+  },
+  "uebergabe": {
+    "oeffnen": "Abrir en Fotiqueta",
+    "oeffnen_hinweis": "Abre la carpeta de imágenes en Fotiqueta. Solo se pasa la carpeta, ningún dato de acceso.",
+    "kein_ordner": "Elija primero una carpeta de imágenes.",
+    "fotiqueta_fehlt": "No se encontró Fotiqueta en este PC. Se busca el acceso directo «Fotiqueta» en el menú Inicio o en el escritorio.",
+    "fehler": "No se pudo abrir Fotiqueta: {grund}",
+    "titel": "Carpeta de Fotiqueta",
+    "frage": "Fotiqueta envió la carpeta «{ordner}». ¿Debe trabajar con ella la conexión «{name}»?",
+    "bisher": "Hasta ahora: {ordner}",
+    "bisher_keiner": "Todavía no hay ninguna carpeta de imágenes elegida.",
+    "ja": "Usar carpeta",
+    "belegt": "Fotiqueta envió la carpeta «{ordner}». Está dentro del ámbito de la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes, así que no se cambió nada."
   }
 }

@@ -14,7 +14,8 @@
     "schreiben": "Album-Tags werden geschrieben",
     "kontrolle": "Geschriebene Fotos werden kontrolliert …",
     "umbenennen": "Album in Nextcloud wird umbenannt …",
-    "export_lesen": "Google-Takeout-Export wird gelesen"
+    "export_lesen": "Google-Takeout-Export wird gelesen",
+    "warten_fotiqueta": "Fotiqueta schreibt gerade in die Fotos – es geht weiter, sobald es fertig ist"
   },
   "grund": {
     "noch_nicht": "noch nicht in Nextcloud",

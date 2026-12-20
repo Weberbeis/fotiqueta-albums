@@ -71,5 +71,18 @@
   "dienste_kurz": {
     "nextcloud": "Nextcloud",
     "takeout": "Google"
+  },
+  "uebergabe": {
+    "oeffnen": "In Fotiqueta öffnen",
+    "oeffnen_hinweis": "Öffnet den Bilderordner in Fotiqueta. Übergeben wird nur der Ordner, keine Zugangsdaten.",
+    "kein_ordner": "Wählen Sie zuerst einen Bilderordner.",
+    "fotiqueta_fehlt": "Fotiqueta wurde auf diesem PC nicht gefunden. Gesucht wird die Verknüpfung „Fotiqueta“ im Startmenü oder auf dem Desktop.",
+    "fehler": "Fotiqueta ließ sich nicht öffnen: {grund}",
+    "titel": "Ordner von Fotiqueta",
+    "frage": "Fotiqueta hat den Ordner „{ordner}“ geschickt. Soll die Verbindung „{name}“ damit arbeiten?",
+    "bisher": "Bisher: {ordner}",
+    "bisher_keiner": "Bisher ist dort kein Bilderordner gewählt.",
+    "ja": "Ordner übernehmen",
+    "belegt": "Fotiqueta hat den Ordner „{ordner}“ geschickt. Er liegt im Bereich der Verbindung „{name}“. Je Bilderordner arbeitet das Programm nur mit einem Dienst, deshalb wurde nichts geändert."
   }
 }

@@ -71,5 +71,18 @@
   "dienste_kurz": {
     "nextcloud": "Nextcloud",
     "takeout": "Google"
+  },
+  "uebergabe": {
+    "oeffnen": "Open in Fotiqueta",
+    "oeffnen_hinweis": "Opens the picture folder in Fotiqueta. Only the folder is passed on, no credentials.",
+    "kein_ordner": "Choose a picture folder first.",
+    "fotiqueta_fehlt": "Fotiqueta was not found on this PC. The program looks for the “Fotiqueta” shortcut in the Start menu or on the desktop.",
+    "fehler": "Fotiqueta could not be opened: {grund}",
+    "titel": "Folder from Fotiqueta",
+    "frage": "Fotiqueta sent the folder “{ordner}”. Should the connection “{name}” work with it?",
+    "bisher": "Until now: {ordner}",
+    "bisher_keiner": "No picture folder has been chosen there yet.",
+    "ja": "Use folder",
+    "belegt": "Fotiqueta sent the folder “{ordner}”. It lies within the area of the connection “{name}”. The program works with only one service per picture folder, so nothing was changed."
   }
 }
