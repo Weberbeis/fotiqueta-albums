@@ -325,6 +325,7 @@ class Menue(tk.Frame):
         super().__init__(eltern, bg=SEITE_LINIE, width=px(MENUE_BREITE) + 1)
         self.pack_propagate(False)
         self.teile, self.schilder, self.aktiv = {}, {}, None
+        self._reihe = []                         # [(Widget, pack-Angaben, Schlüssel oder None für Überschrift, Gruppe)] oben
         innen = tk.Frame(self, bg=SEITE)
         innen.pack(side="left", fill="both", expand=True, padx=(0, 1))
         unten = tk.Frame(innen, bg=SEITE)
@@ -335,12 +336,18 @@ class Menue(tk.Frame):
             if gruppe != gruppe_vorher:
                 if ziel is unten:
                     tk.Frame(ziel, bg=SEITE_LINIE, height=1).pack(fill="x", padx=px(16))
-                tk.Label(ziel, text=sprache.text("haupt", "gruppen", gruppe), font=(SCHRIFT, 8, "bold"), fg=SEITE_TITEL, bg=SEITE, anchor="w").pack(
-                    fill="x", padx=px(20), pady=(px(16) if ziel is innen else px(12), px(6)))
+                kopf = tk.Label(ziel, text=sprache.text("haupt", "gruppen", gruppe), font=(SCHRIFT, 8, "bold"), fg=SEITE_TITEL,
+                                bg=SEITE, anchor="w")
+                angaben = dict(fill="x", padx=px(20), pady=(px(16) if ziel is innen else px(12), px(6)))
+                kopf.pack(**angaben)
+                if ziel is innen:
+                    self._reihe.append((kopf, angaben, None, gruppe))
                 gruppe_vorher = gruppe
             z = tk.Frame(ziel, bg=SEITE, cursor="hand2", takefocus=1, highlightthickness=1, highlightbackground=SEITE,
                          highlightcolor=AKZENT)
             z.pack(fill="x", padx=px(12), pady=1)
+            if ziel is innen:
+                self._reihe.append((z, dict(fill="x", padx=px(12), pady=1), schl, gruppe))
             zeichen, schrift = symbol(z, symbol_name, 12)
             s = tk.Label(z, text=zeichen, font=schrift, fg=TEXT, bg=SEITE)
             s.pack(side="left", padx=(px(10), px(8)), pady=px(6))
@@ -355,6 +362,16 @@ class Menue(tk.Frame):
             for taste in ("<Return>", "<space>"):
                 z.bind(taste, lambda e, k=schl: geklickt(k))
             self.teile[schl], self.schilder[schl] = (z, s, t), zahl
+
+    def ausblenden(self, versteckt):
+        """Nutzer 21.12.2026: diese Einträge (Schlüssel) nicht zeigen; eine Gruppe ohne sichtbaren Eintrag verliert auch
+        ihre Überschrift. Die Reihenfolge bleibt."""
+        for w, _a, _s, _g in self._reihe:
+            w.pack_forget()
+        da = {(g, schl) for _w, _a, schl, g in self._reihe if schl and schl not in versteckt}
+        for w, angaben, schl, g in self._reihe:
+            if (schl is None and any(g2 == g for g2, _ in da)) or (g, schl) in da:
+                w.pack(**angaben)
 
     def _farbe(self, schl, darueber=False):
         z, s, t = self.teile[schl]

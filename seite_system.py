@@ -13,6 +13,7 @@ import verknuepfung
 
 T = sprache.bereich("system")
 VERKNUEPFUNGEN = {"Desktop": "desktop", "Startmenü": "startmenue"}     # Name in verknuepfung.py -> Schlüssel der Texte
+AUSBLENDBAR = ("zurueck", "google")      # Import-Einträge, die man im Menü abwählen kann (Nutzer 21.12.2026)
 
 
 class SystemSeite(tk.Frame):
@@ -65,6 +66,17 @@ class SystemSeite(tk.Frame):
                            command=lambda n=name: self.verknuepfung_umschalten(n))
             b.pack(side="left", padx=(0, px(6)))
             self.k_verknuepfung[name] = b
+        # Nutzer 21.12.2026: Import-Einträge, die man nie verwendet, im Menü ausblenden
+        r = tk.Frame(k.innen, bg=S.KARTE)
+        r.pack(fill="x", pady=(px(8), 0))
+        ttk.Label(r, text=T("menue_import")).pack(side="left", padx=(0, px(10)))
+        self.menue_an = {}
+        for schl in AUSBLENDBAR:
+            var = tk.BooleanVar(self, value=schl not in self.app.menue_aus())
+            ttk.Checkbutton(r, text=self.app._menuetitel(schl), variable=var,
+                            command=self.menue_gewaehlt).pack(side="left", padx=(0, px(14)))
+            self.menue_an[schl] = var
+        ttk.Label(r, text=T("menue_hinweis"), foreground=S.GRAU).pack(side="left", padx=px(4))
         self.hinweis = tk.Label(k.innen, font=(S.SCHRIFT, 9), fg=S.GRAU, bg=S.KARTE, anchor="w", justify="left")
         self.hinweis.pack(fill="x", pady=(px(8), 0))
         self.version = tk.Label(k.innen, text=T("version", version=ue.VERSION.split()[-1]), font=(S.SCHRIFT, 9), fg=S.GRAU, bg=S.KARTE, anchor="w")
@@ -120,6 +132,14 @@ class SystemSeite(tk.Frame):
                                    fg=S.ROT if fehler else S.GRAU)
             self.auffrischen()
             self.app.seiten["sicherungen"].einlesen()
+
+    # ---- Menü (Nutzer 21.12.2026) ----------------------------------------------------------------------------------
+    def menue_gewaehlt(self):
+        """Abgewählte Import-Einträge merken und das Menü anpassen. Verbindungen bleiben erhalten."""
+        aus = [schl for schl, var in self.menue_an.items() if not var.get()]
+        if not merker.merken("menue_aus", aus):
+            self.hinweis.configure(text=sprache.text("haupt", "nicht_gespeichert"), fg=S.ROT)
+        self.app.menue_anpassen()
 
     # ---- Verknüpfungen ---------------------------------------------------------------------------------------------
     def verknuepfung_umschalten(self, name):

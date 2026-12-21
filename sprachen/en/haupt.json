@@ -85,5 +85,11 @@
     "bisher_keiner": "No picture folder has been chosen there yet.",
     "ja": "Use folder",
     "belegt": "Fotiqueta sent the folder “{ordner}”. It lies within the area of the connection “{name}”. The program works with only one service per picture folder, so nothing was changed."
+  },
+  "ohne_verbindung": {
+    "kopf": "No connection yet",
+    "nextcloud": "No Nextcloud connection has been set up for “{seite}” yet. You will need the server address, your user name and an app password.",
+    "takeout": "No Google Takeout export has been set up for “{seite}” yet. You will need an export of your Google Photos from takeout.google.com – as an extracted folder or a ZIP file.",
+    "einrichten": "Set up now …"
   }
 }

@@ -33,5 +33,7 @@
   "exiftool_waehlen": "Elegir exiftool.exe",
   "kein_exiftool": "Esto no es un ExifTool que funcione. La elección se ha quedado como estaba.",
   "exiftool_ok": "ExifTool aplicado.",
-  "sicherung_gewaehlt": "Carpeta de copias elegida. Las copias antiguas se quedan en la carpeta anterior."
+  "sicherung_gewaehlt": "Carpeta de copias elegida. Las copias antiguas se quedan en la carpeta anterior.",
+  "menue_import": "Mostrar en el menú bajo «Importar»:",
+  "menue_hinweis": "Las entradas desmarcadas solo desaparecen del menú."
 }

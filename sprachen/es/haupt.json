@@ -85,5 +85,11 @@
     "bisher_keiner": "Todavía no hay ninguna carpeta de imágenes elegida.",
     "ja": "Usar carpeta",
     "belegt": "Fotiqueta envió la carpeta «{ordner}». Está dentro del ámbito de la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes, así que no se cambió nada."
+  },
+  "ohne_verbindung": {
+    "kopf": "Aún no hay conexión",
+    "nextcloud": "Todavía no hay ninguna conexión con Nextcloud para «{seite}». Necesitará la dirección del servidor, su nombre de usuario y una contraseña de aplicación.",
+    "takeout": "Todavía no hay ninguna exportación de Google Takeout para «{seite}». Necesitará una exportación de sus Google Fotos desde takeout.google.com, como carpeta descomprimida o archivo ZIP.",
+    "einrichten": "Configurar ahora …"
   }
 }

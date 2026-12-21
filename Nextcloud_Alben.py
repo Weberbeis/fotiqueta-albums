@@ -24,7 +24,7 @@ import uebertragung as ue
 import verknuepfung
 from seite_alben import AlbenSeite
 from seite_sicherungen import SicherungenSeite
-from seite_system import SystemSeite
+from seite_system import AUSBLENDBAR, SystemSeite
 from seite_umbenennen import UmbenennenSeite
 from seite_verbindungen import VerbindungenSeite
 from verbindungen import Verbindungen
@@ -36,6 +36,7 @@ EXE = os.path.abspath(sys.executable) if getattr(sys, "frozen", False) else None
 SEITEN = (("hin", "hoch", "export"), ("zurueck", "runter", "import"), ("google", "runter", "import"),   # Nutzer 21.12.2026
           ("alben", "album", "werkzeuge"),
           ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "wolke", "system"), ("system", "zahnrad", "system"))
+BRAUCHT_VERBINDUNG = {"hin": "nextcloud", "zurueck": "nextcloud", "google": "takeout"}   # Menü-Eintrag -> Art der Verbindung
 
 
 def unter():
@@ -68,7 +69,7 @@ class App:
         self._zuletzt = {}                           # je Art die zuletzt gewählte Verbindung (für den Wechsel übers Menü)
         if self.verbindungen.aktiv:
             self._zuletzt[self.verbindungen.aktiv["art"]] = self.verbindungen.aktiv_id
-        self.menue = S.Menue(mitte, [(k, s, self._menuetitel(k), g) for k, s, g in SEITEN], self.zeige)
+        self.menue = S.Menue(mitte, [(k, s, self._menuetitel(k), g) for k, s, g in SEITEN], self.menue_geklickt)
         self.menue.pack(side="left", fill="y")
         self.flaeche = tk.Frame(mitte, bg=S.BG)
         self.flaeche.pack(side="left", fill="both", expand=True)
@@ -80,6 +81,7 @@ class App:
         self.exiftool_pruefen()
         self.verbunden(None)
         self.auffrischen()
+        self.menue.ausblenden(self.menue_aus())     # Nutzer 21.12.2026: abgewählte Import-Einträge
         start = "google" if self.nur_lesen() else "hin"
         self.zeige(start if self.verbindungen.bereit(self.verbindungen.aktiv_id) else "verbindungen")
         liegt = uebergabe.abholen("albums")         # beim Start mitgegeben oder vorher abgelegt (gleicher Inhalt)
@@ -159,6 +161,34 @@ class App:
         return None
 
     # ---- Seiten und Anzeige ------------------------------------------------------------------------------------------
+    def menue_geklickt(self, schluessel):
+        """Klick im Menü. Nutzer 21.12.2026: Fehlt für „Fotos → Nextcloud“, „Nextcloud → Fotos“ oder „Google → Fotos“ noch
+        die passende Verbindung, erst ein Hinweis - nicht stillschweigend zur Einrichtung. Andere Wege (Übergabe aus
+        Fotiqueta, Start) gehen weiter direkt über zeige()."""
+        art = BRAUCHT_VERBINDUNG.get(schluessel)
+        if art and not self.laeuft and self._verbindung_der_art(art) is None:
+            if not S.rueckfrage(self.root, T("ohne_verbindung", "kopf"),
+                                [("text", T("ohne_verbindung", art, seite=self._menuetitel(schluessel)))],
+                                T("ohne_verbindung", "einrichten"), sprache.text("allgemein", "abbrechen"), stufe="info"):
+                return None
+            self._seite_zeigen("verbindungen")
+            return self.seiten["verbindungen"].neu(art=art, danach=schluessel)
+        return self.zeige(schluessel)
+
+    def menue_anpassen(self):
+        """Nutzer 21.12.2026: Import-Einträge, die in „Technik & System“ abgewählt sind, nicht im Menü zeigen. Steht die
+        Seite gerade auf einem davon, geht sie zu „Fotos → Nextcloud“."""
+        aus = self.menue_aus()
+        self.menue.ausblenden(aus)
+        if self.seite and self._menuepunkt(self.seite) in aus and not self.laeuft:
+            self.zeige("hin")
+
+    @staticmethod
+    def menue_aus():
+        """-> abgewählte Import-Einträge (Menge von Schlüsseln aus AUSBLENDBAR)"""
+        gemerkt = merker.lesen().get("menue_aus")
+        return set(gemerkt if isinstance(gemerkt, list) else ()) & set(AUSBLENDBAR)
+
     def zeige(self, schluessel):
         """Seite zeigen. „google“ = „zurueck“ mit einer Google-Verbindung; die Einträge „Fotos → Nextcloud“ und
         „Nextcloud → Fotos“ wechseln umgekehrt zurück zu einer Verbindung, die Alben ändern kann."""

@@ -33,5 +33,7 @@
   "exiftool_waehlen": "exiftool.exe wählen",
   "kein_exiftool": "Das ist kein lauffähiges ExifTool. Die Auswahl blieb, wie sie war.",
   "exiftool_ok": "ExifTool übernommen.",
-  "sicherung_gewaehlt": "Sicherungsordner gewählt. Alte Sicherungen bleiben im bisherigen Ordner."
+  "sicherung_gewaehlt": "Sicherungsordner gewählt. Alte Sicherungen bleiben im bisherigen Ordner.",
+  "menue_import": "Im Menü unter „Import“ zeigen:",
+  "menue_hinweis": "Abgewählte Einträge verschwinden nur aus dem Menü."
 }

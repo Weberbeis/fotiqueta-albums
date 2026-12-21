@@ -33,5 +33,7 @@
   "exiftool_waehlen": "Choose exiftool.exe",
   "kein_exiftool": "This is not a working ExifTool. The choice stayed as it was.",
   "exiftool_ok": "ExifTool taken over.",
-  "sicherung_gewaehlt": "Backup folder chosen. Old backups stay in the previous folder."
+  "sicherung_gewaehlt": "Backup folder chosen. Old backups stay in the previous folder.",
+  "menue_import": "Show in the menu under “Import”:",
+  "menue_hinweis": "Unchecked entries are only removed from the menu."
 }
