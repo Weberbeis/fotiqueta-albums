@@ -11,6 +11,7 @@ import sprache
 SCHRIFT = "Segoe UI"
 SCHRIFT_HALBFETT = "Segoe UI Semibold"             # unter Windows vorhanden; sonst nimmt Tk eine Ersatzschrift
 BG, KARTE, RAND, TEXT, GRAU, HELLGRAU = "#f3f5f9", "#ffffff", "#e2e6ee", "#1d2433", "#667085", "#98a2b3"
+GESPERRT_GRUND = "#f3f4f6"             # gesperrte Knöpfe aller Arten, Schrift HELLGRAU (wie Fotiqueta)
 AKZENT, AKZENT_DUNKEL, AKZENT_HELL, TITEL_BLAU = "#2a5ea8", "#204b87", "#e7eefa", "#1f4b8f"
 EINGABE_RAND = "#9fb6d9"                             # Rand der hellblauen Inhalts-Eingabefelder (wie Fotiqueta)
 GRUEN, GRUEN_HELL, ROT, ROT_HELL = "#166534", "#e7f6ec", "#c62828", "#fde8e8"
@@ -116,9 +117,11 @@ def einrichten(root):
                                            ("Stopp.TButton", ROT, "#a51f1f", "#e05a5a")):
         st.configure(name, background=farbe, foreground="white", bordercolor=farbe, lightcolor=farbe, darkcolor=farbe,
                      focuscolor=farbe, font=(SCHRIFT, 9, "bold"))
-        flaeche = [("disabled", "#c9d3e3"), ("pressed", gedrueckt), ("active", dunkel)]
+        # wie Fotiqueta Schritt 469 (Regel „gesperrt … nie hellblau“): gesperrt grau mit hellgrauer Schrift
+        flaeche = [("disabled", GESPERRT_GRUND), ("pressed", gedrueckt), ("active", dunkel)]
         st.map(name, background=flaeche, lightcolor=flaeche, darkcolor=flaeche,
-               bordercolor=flaeche + [("focus", AKZENT_DUNKEL)], foreground=[("disabled", "white"), ("active", "white")])
+               bordercolor=[("disabled", KNOPF_RAND), ("pressed", gedrueckt), ("active", dunkel), ("focus", AKZENT_DUNKEL)],
+               foreground=[("disabled", HELLGRAU), ("active", "white")])
         st.configure("Gross." + name, font=(SCHRIFT, 11, "bold"), padding=(16, 6))
     st.configure("Gross.TButton", font=(SCHRIFT, 11), padding=(16, 6))
     st.configure("Horizontal.TProgressbar", troughcolor=BALKEN_GRUND, background=BALKEN_GRUEN, bordercolor=BALKEN_GRUND,

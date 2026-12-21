@@ -168,8 +168,9 @@ class App:
         art = BRAUCHT_VERBINDUNG.get(schluessel)
         if art and not self.laeuft and self._verbindung_der_art(art) is None:
             if not S.rueckfrage(self.root, T("ohne_verbindung", "kopf"),
-                                [("text", T("ohne_verbindung", art, seite=self._menuetitel(schluessel)))],
-                                T("ohne_verbindung", "einrichten"), sprache.text("allgemein", "abbrechen"), stufe="info"):
+                                [("text", T("ohne_verbindung", art, seite=self._menuetitel(schluessel))),
+                                 ("klein", T("ohne_verbindung", art + "_braucht"))],
+                                T("ohne_verbindung", "einrichten"), sprache.text("allgemein", "abbrechen")):
                 return None
             self._seite_zeigen("verbindungen")
             return self.seiten["verbindungen"].neu(art=art, danach=schluessel)

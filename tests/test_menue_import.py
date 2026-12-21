@@ -69,7 +69,8 @@ class Menue(tu.MehrereVerbindungen):
         self.assertEqual(len(self.gefragt), 1)
         kopf, abschnitte, ja = self.gefragt[0]
         self.assertIn("Google → Fotos", abschnitte[0][1])
-        self.assertIn("takeout.google.com", abschnitte[0][1])
+        self.assertIn("takeout.google.com", abschnitte[1][1])
+        self.assertEqual([a for a, _ in abschnitte], ["text", "klein"], "ein Satz, Nebensächliches klein")
         self.assertEqual(app.seite, seite, "Abbrechen: Seite bleibt")
         self.antwort = True
         app.menue_geklickt("google")
@@ -82,7 +83,7 @@ class Menue(tu.MehrereVerbindungen):
             self.gefragt.clear()
             app.menue_geklickt(schl)
             self.assertEqual(len(self.gefragt), 1, schl)
-            self.assertIn("App-Passwort", self.gefragt[0][1][0][1])
+            self.assertIn("App-Passwort", self.gefragt[0][1][1][1])
 
     def test_mit_verbindung_kein_hinweis(self):
         app = self.app_mit()

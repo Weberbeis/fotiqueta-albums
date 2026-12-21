@@ -88,8 +88,10 @@
   },
   "ohne_verbindung": {
     "kopf": "Aún no hay conexión",
-    "nextcloud": "Todavía no hay ninguna conexión con Nextcloud para «{seite}». Necesitará la dirección del servidor, su nombre de usuario y una contraseña de aplicación.",
-    "takeout": "Todavía no hay ninguna exportación de Google Takeout para «{seite}». Necesitará una exportación de sus Google Fotos desde takeout.google.com, como carpeta descomprimida o archivo ZIP.",
-    "einrichten": "Configurar ahora …"
+    "nextcloud": "Todavía no hay ningún Nextcloud configurado para «{seite}».",
+    "takeout": "Todavía no hay ninguna exportación de Google Takeout para «{seite}».",
+    "einrichten": "Configurar ahora …",
+    "nextcloud_braucht": "Necesitará la dirección del servidor, su nombre de usuario y una contraseña de aplicación.",
+    "takeout_braucht": "Necesitará una exportación de sus Google Fotos desde takeout.google.com, como carpeta o archivo ZIP."
   }
 }

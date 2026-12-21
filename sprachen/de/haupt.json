@@ -88,8 +88,10 @@
   },
   "ohne_verbindung": {
     "kopf": "Noch keine Verbindung",
-    "nextcloud": "Für „{seite}“ ist noch keine Verbindung zu Nextcloud eingerichtet. Dafür brauchen Sie die Server-Adresse, Ihren Benutzernamen und ein App-Passwort.",
-    "takeout": "Für „{seite}“ ist noch kein Google-Takeout-Export eingerichtet. Dafür brauchen Sie einen Export Ihrer Google Fotos von takeout.google.com – als entpackten Ordner oder ZIP-Datei.",
-    "einrichten": "Jetzt einrichten …"
+    "nextcloud": "Für „{seite}“ ist noch keine Nextcloud eingerichtet.",
+    "takeout": "Für „{seite}“ ist noch kein Google-Takeout-Export eingerichtet.",
+    "einrichten": "Jetzt einrichten …",
+    "nextcloud_braucht": "Dafür brauchen Sie die Server-Adresse, Ihren Benutzernamen und ein App-Passwort.",
+    "takeout_braucht": "Dafür brauchen Sie einen Export Ihrer Google Fotos von takeout.google.com, als Ordner oder ZIP-Datei."
   }
 }
