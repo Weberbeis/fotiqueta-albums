@@ -1,7 +1,8 @@
 {
   "_info": "Hauptfenster: Kopf, Menü, Links, Meldungen der Anmeldung",
   "gruppen": {
-    "abgleich": "ABGLEICH",
+    "export": "EXPORT",
+    "import": "IMPORT",
     "werkzeuge": "WERKZEUGE",
     "system": "SYSTEM"
   },

@@ -1,7 +1,8 @@
 {
   "_info": "Main window: header, menu, links, sign-in messages",
   "gruppen": {
-    "abgleich": "SYNC",
+    "export": "EXPORT",
+    "import": "IMPORT",
     "werkzeuge": "TOOLS",
     "system": "SYSTEM"
   },

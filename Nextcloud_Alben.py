@@ -33,7 +33,7 @@ NAME = "Fotiqueta"                                     # wie im Kopf von Fotique
 T = sprache.bereich("haupt")
 EXE = os.path.abspath(sys.executable) if getattr(sys, "frozen", False) else None
 # „google“ ist keine eigene Seite: Es zeigt die Seite „zurueck“ mit einer Google-Verbindung (Takeout, nur lesen)
-SEITEN = (("hin", "hoch", "abgleich"), ("zurueck", "runter", "abgleich"), ("google", "runter", "abgleich"),
+SEITEN = (("hin", "hoch", "export"), ("zurueck", "runter", "import"), ("google", "runter", "import"),   # Nutzer 21.12.2026
           ("alben", "album", "werkzeuge"),
           ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "wolke", "system"), ("system", "zahnrad", "system"))
 
@@ -127,8 +127,11 @@ class App:
             S.link(z, T("links", schl), befehl, T("links", schl + "_hinweis")).pack(side="left", padx=(px(12), 0))
         z2 = tk.Frame(m, bg=S.KARTE)                 # Übergabe an Fotiqueta: nur der Bilderordner (uebergabe.py)
         z2.grid(row=1, column=4, sticky="e", padx=(px(12), 0))
-        self.l_fotiqueta = S.link(z2, T("uebergabe", "oeffnen"), self.in_fotiqueta_oeffnen, T("uebergabe", "oeffnen_hinweis"))
-        self.l_fotiqueta.pack(side="right")
+        # Nutzer 21.12.2026: deutlich sichtbarer Knopf statt Link
+        self.k_fotiqueta = ttk.Button(z2, text=T("uebergabe", "oeffnen"), style="Primaer.TButton",
+                                      command=self.in_fotiqueta_oeffnen)
+        self.k_fotiqueta.pack(side="right")
+        self.k_fotiqueta.hinweis = S.Hinweis(self.k_fotiqueta, T("uebergabe", "oeffnen_hinweis"))
         self.root.bind("<F1>", lambda e: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.anleitung())))
 
     def nach_updates_suchen(self):
@@ -209,6 +212,7 @@ class App:
         self.auswahl.set(v.aktiv["name"] if v.aktiv else T("keine_verbindung_liste"))
         self.auswahl.configure(state="readonly" if v.liste and not self.laeuft else "disabled")
         S.an(self.k_ordner, not self.laeuft)
+        S.an(self.k_fotiqueta, not self.laeuft)
         for k in ("hin", "zurueck"):
             self.menue.titel(k, self._menuetitel(k))
         if self.seite:

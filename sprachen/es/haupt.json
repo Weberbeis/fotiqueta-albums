@@ -1,7 +1,8 @@
 {
   "_info": "Ventana principal: cabecera, menú, enlaces, mensajes del inicio de sesión",
   "gruppen": {
-    "abgleich": "SINCRONIZAR",
+    "export": "EXPORTAR",
+    "import": "IMPORTAR",
     "werkzeuge": "HERRAMIENTAS",
     "system": "SISTEMA"
   },
