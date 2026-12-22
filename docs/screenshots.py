@@ -25,12 +25,13 @@ tresor.vergessen = lambda ziel=tresor.ZIEL: FACH.pop(ziel, None)
 import Nextcloud_Alben as n                          # noqa: E402
 
 ORDNER, SICHERUNG = r"D:\Nextcloud\Fotos", r"C:\Users\<Benutzer>\Fotiqueta_Sicherung"
+ORDNER_GOOGLE = r"D:\Google Fotos"
 DEMO = {"de": {"alben": ("Städtereisen", "Unser Garten", "Wanderungen", "Weihnachten 2025", "Italien/Italien 2024", "Sommerfest"),
-              "handy": "Vom Handy", "neu": "Wanderungen Alpen", "alt": "Wandern", "verbindungen": ("Zuhause", "Verein")},
+              "handy": "Vom Handy", "neu": "Wanderungen Alpen", "alt": "Wandern", "verbindungen": ("Zuhause", "Verein"), "google": ("Urlaub am Meer", "Geburtstag", "Familienfest")},
         "en": {"alben": ("City trips", "Our garden", "Hikes", "Christmas 2025", "Italy/Italy 2024", "Summer party"),
-               "handy": "From my phone", "neu": "Alpine hikes", "alt": "Hiking", "verbindungen": ("Home", "Club")},
+               "handy": "From my phone", "neu": "Alpine hikes", "alt": "Hiking", "verbindungen": ("Home", "Club"), "google": ("Seaside holiday", "Birthday", "Family party")},
         "es": {"alben": ("Viajes urbanos", "Nuestro jardín", "Excursiones", "Navidad 2025", "Italia/Italia 2024", "Fiesta de verano"),
-               "handy": "Desde el móvil", "neu": "Excursiones Alpes", "alt": "Senderismo", "verbindungen": ("Casa", "Asociación")}}
+               "handy": "Desde el móvil", "neu": "Excursiones Alpes", "alt": "Senderismo", "verbindungen": ("Casa", "Asociación"), "google": ("Vacaciones en el mar", "Cumpleaños", "Fiesta familiar")}}
 ZAHLEN = ((214, 214), (86, 86), (341, 120), (58, 0), (173, 173), (42, 40))
 n.ue.verbinden = lambda *a: (None, "34.0.6", [])
 n.at.version = lambda: "13.66"
@@ -208,6 +209,20 @@ def eine_sprache(code):
     t.version.pack_forget()                          # keine Versionsnummer in Bildern (Doku-Regel wie Fotiqueta)
     t.knoepfe()
     aufnehmen(root, "seite_technik")
+    # Google → Fotos (seit 26.12.22): erfundener Takeout-Export, eigener Bilderordner (je Ordner nur ein Dienst)
+    g, _ = app.verbindungen.aufnehmen(None, "Google", r"D:\Takeout\takeout-20261219.zip", "", "", False, art="takeout")
+    g["ordner"] = ORDNER_GOOGLE
+    app.zeige("google")
+    app.ordner.set(ORDNER_GOOGLE)
+    app.verbunden(None)
+    z = [album(a, f, 0, True) for a, f in zip(demo["google"], (64, 118, 23))]
+    for a in z:
+        a["gewaehlt"], a["fertig"] = a is z[0], False
+    s["zurueck"].stand = stand(z, zurueck=True, ordner=ORDNER_GOOGLE, version=None, nur_dort={})
+    s["zurueck"].auffrischen()
+    s["zurueck"]._plan_melden()
+    app._schilder()
+    aufnehmen(root, "seite_google_fotos")
     app._zerstoeren()
 
 

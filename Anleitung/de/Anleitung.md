@@ -6,6 +6,10 @@
 
 Fotiqueta schreibt Alben als Tag in die Fotos, zum Beispiel **„Album/Städtereisen“**. Nextcloud liest diese Tags nicht. Dieses
 Programm gleicht beides ab: Aus den Tags werden Alben in Ihrer Nextcloud, und Alben aus Nextcloud kommen als Tag in die Fotos.
+Alben aus **Google Fotos** übernimmt es über einen Google-Takeout-Export in die Fotos.
+
+Links im Menü stehen unter **Export** die Richtung „Fotos → Nextcloud“ und unter **Import** „Nextcloud → Fotos“ und
+„Google → Fotos“.
 
 - **In Nextcloud werden Fotos nur verknüpft.** Es entstehen keine Kopien, nichts wird hochgeladen und nichts gelöscht.
 - **Fotos am PC ändern sich nur nach einer Rückfrage.** Jedes Foto wird vorher gesichert.
@@ -19,6 +23,7 @@ Programm gleicht beides ab: Aus den Tags werden Alben in Ihrer Nextcloud, und Al
 - Nextcloud mit der App „Fotos“ (getestet mit Nextcloud 34)
 - Den Nextcloud-Client am PC. Der Bilderordner liegt in seinem Ordner, und die Fotos sind fertig hochgeladen.
 - Ein **App-Passwort** nur für Fotiqueta Albums. Wie Sie es erstellen, steht unter „Verbindung einrichten“.
+- Für Google Fotos statt Nextcloud: einen **Export von takeout.google.com**, als entpackten Ordner oder ZIP-Datei.
 
 ExifTool ist bei der EXE schon dabei.
 
@@ -60,6 +65,20 @@ klicken.
 
 Ihr normales Nextcloud-Passwort wird nie gebraucht. Der Benutzername ist der, den Nextcloud beim App-Passwort anzeigt.
 
+**Google Fotos (Takeout-Export):** Google lässt keine Programme mehr Ihre Alben lesen. Darum liest Fotiqueta Albums einen Export:
+
+1. Unter takeout.google.com nur **Google Fotos** auswählen und den Export anlegen. Google schickt einen Link per E-Mail.
+2. Im Programm unter **Verbindungen** bei **Dienst** „Google Fotos (Takeout-Export)“ wählen.
+3. Bei **Takeout-Export** den entpackten Ordner (**Ordner …**) oder die ZIP-Datei (**ZIP-Datei …**) angeben. Besteht der Export
+   aus mehreren ZIP-Dateien, alle in einen Ordner legen und den Ordner wählen.
+4. **Prüfen und speichern** klicken. Der Export wird nur gelesen. In Google ändert sich nichts.
+
+**Je Bilderordner ein Dienst:** Ein Bilderordner gehört zu genau einer Verbindung. Für Google-Alben nehmen Sie also einen
+eigenen Ordner.
+
+Klicken Sie im Menü auf einen Abgleich, für den es noch keine passende Verbindung gibt, fragt das Programm, ob Sie sie jetzt
+einrichten möchten.
+
 ## Fotos → Nextcloud
 
 Legt aus den Album-Tags Alben in Nextcloud an. Die Fotos am PC werden dabei nur gelesen.
@@ -90,7 +109,19 @@ wie Fotiqueta. Es kommen nur Tags dazu, keine fallen weg, und das Dateidatum ble
 2. **In die Fotos schreiben …** klicken. Die Rückfrage nennt die Zahl der Fotos und den Platz für die Sicherung.
 3. Danach wird jedes Foto kontrolliert. Der Nextcloud-Client lädt die geänderten Fotos neu hoch.
 
-Fotiqueta sollte währenddessen nicht schreiben.
+Schreibt Fotiqueta gerade in die Fotos, wartet das Programm, bis Fotiqueta fertig ist. Umgekehrt genauso.
+
+## Google → Fotos
+
+Übernimmt die Alben aus Ihrem Google-Takeout-Export als Tag „Album/Name“ in die Fotos am PC. Es funktioniert wie „Nextcloud →
+Fotos“: erst **Prüfen**, dann Alben auswählen und **In die Fotos schreiben …**. Jedes Foto wird vorher gesichert.
+
+![Seite „Google → Fotos“](../../docs/bilder/seite_google_fotos.png)
+
+- Das Programm findet die Fotos am PC über den Namen, die Größe, den Inhalt oder die Aufnahmezeit. Fotos, die es nicht sicher
+  zuordnen kann, zeigt **Ausgelassene ansehen …** mit dem Grund.
+- **Nur Alben:** Die Jahresordner im Export („Photos from 2024“) sind keine Alben und werden übergangen.
+- In Google ändert sich nichts. Neue Alben bei Google kommen erst mit einem neuen Export dazu.
 
 ## Alben umbenennen
 
@@ -106,6 +137,17 @@ Die Seite **Alben** zeigt alle Alben aus den Fotos und aus Nextcloud. Umbenannt 
 
 Steht das Album in den Ordner-Angaben von Fotiqueta, wird der Name auch dort angepasst. Geändert werden nur Fotos im gewählten
 Bilderordner.
+
+## Zusammenarbeit mit Fotiqueta
+
+Beide Programme können sich einen Bilderordner zuspielen:
+
+- **In Fotiqueta öffnen** (blauer Knopf oben rechts): Fotiqueta öffnet den Bilderordner im Tag-Editor. Ist der Ordner dort schon
+  offen, liest Fotiqueta ihn neu ein.
+- In Fotiqueta öffnet im Fenster „Alben“ der Knopf **Mit Cloud abgleichen …** dieses Programm mit dem Ordner und der gewählten
+  Richtung. Gehört der Ordner zu einer Verbindung, wird sie gewählt. Sonst fragt das Programm, ob die Verbindung damit arbeiten soll.
+
+Übergeben wird nur der Ordner, nie Zugangsdaten. Mit Nextcloud und Google spricht nur Fotiqueta Albums.
 
 ## Sicherungen und Rückgängig
 
@@ -130,6 +172,9 @@ Vor jeder Änderung an Fotos legt das Programm eine Sicherung an. Ohne Sicherung
 
 Hier stehen die Pfade, die Knöpfe für Desktop-Verknüpfung und Startmenü und die Version.
 
+**Im Menü unter „Import“ zeigen:** Was Sie nie brauchen, etwa „Google → Fotos“, wählen Sie hier ab. Der Eintrag verschwindet
+nur aus dem Menü, die Verbindungen bleiben.
+
 **Sprache:** Das Programm gibt es auf Deutsch, Englisch und Spanisch. Beim ersten Start nimmt es die Sprache von Fotiqueta, sonst
 die von Windows. Ändern lässt sie sich hier; sie gilt nach einem Neustart. Neue Album-Tags bekommen den Zweig der Sprache
 („Album“, auf Spanisch „Álbum“), wie in Fotiqueta. Erkannt werden beide.
@@ -150,11 +195,13 @@ Oben rechts im Programm finden Sie drei Links:
 | **noch nicht in Nextcloud** | Warten, bis der Nextcloud-Client fertig ist, dann noch einmal prüfen. |
 | **nur online** | Das Foto liegt nur auf dem Server. Im Explorer mit „Immer auf diesem Gerät behalten“ herunterladen. |
 | **nicht im gewählten Ordner** | Als Bilderordner den Ordner wählen, der alle Fotos enthält. |
+| **Export nicht lesbar** | Unter „Verbindungen“ prüfen, ob der Takeout-Export noch dort liegt. Eine beschädigte ZIP-Datei bei Google neu herunterladen. |
 
 ## Gut zu wissen
 
 - Nach einem großen Nextcloud-Update zuerst mit einem kleinen Album testen. Die Alben-Schnittstelle ist nicht offiziell dokumentiert
   und kann sich ändern.
 - Fotos, die andere mit Ihnen teilen, nimmt Nextcloud nicht in Ihre Alben auf.
+- **Videos** werden beim Abgleich übergangen. Alben bekommen nur Fotos.
 - Eigenständiges Programm, nicht Teil von Fotiqueta und nicht mit der Nextcloud GmbH verbunden. „Nextcloud“ ist eine Marke der
   Nextcloud GmbH.

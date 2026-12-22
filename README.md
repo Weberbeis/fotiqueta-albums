@@ -2,7 +2,7 @@
 
 # Fotiqueta Albums
 
-Syncs the album tags in your photos with the albums in your Nextcloud. A companion to
+Syncs the album tags in your photos with the albums in your Nextcloud and takes over albums from Google Photos. A companion to
 [Fotiqueta](https://github.com/Weberbeis/fotiqueta) that also works on its own. Available in English, German and Spanish.
 
 > Independent program, not part of Fotiqueta and not affiliated with Nextcloud GmbH. "Nextcloud" is a trademark of Nextcloud GmbH.
@@ -16,6 +16,8 @@ Syncs the album tags in your photos with the albums in your Nextcloud. A compani
 - **Photos → Nextcloud:** creates Nextcloud albums from album tags such as `Album/City trips`. Photos are only linked, not copied,
   and stay unchanged on your PC.
 - **Nextcloud → photos:** writes albums that exist only in Nextcloud into the photos as album tags.
+- **Google → Photos:** takes albums from a Google Takeout export into the photos as album tags. It only reads.
+- **Together with Fotiqueta:** the two programs pass a picture folder to each other. Credentials stay in Fotiqueta Albums.
 - **Albums:** list and rename albums, in Nextcloud and in the photos at the same time.
 - **Backups:** photos are backed up before every change. Each run can be undone.
 - **Several connections**, each with its own picture folder.

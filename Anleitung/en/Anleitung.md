@@ -6,6 +6,10 @@
 
 Fotiqueta writes albums as a tag into the photos, for example **“Album/City trips”**. Nextcloud does not read these tags. This
 program syncs both: the tags become albums in your Nextcloud, and albums from Nextcloud come into the photos as tags.
+Albums from **Google Photos** come into the photos through a Google Takeout export.
+
+In the menu on the left, **Export** holds “Photos → Nextcloud”, and **Import** holds “Nextcloud → Photos” and
+“Google → Photos”.
 
 - **In Nextcloud, photos are only linked.** No copies are made, nothing is uploaded and nothing is deleted.
 - **Photos on your PC only change after a confirmation.** Every photo is backed up first.
@@ -19,6 +23,7 @@ program syncs both: the tags become albums in your Nextcloud, and albums from Ne
 - Nextcloud with the “Photos” app (tested with Nextcloud 34)
 - The Nextcloud desktop client on your PC. The picture folder is inside its folder, and the photos are fully uploaded.
 - An **app password** just for Fotiqueta Albums. How to create it is explained under “Setting up a connection”.
+- For Google Photos instead of Nextcloud: an **export from takeout.google.com**, as an unpacked folder or a ZIP file.
 
 ExifTool is already included with the EXE.
 
@@ -58,6 +63,20 @@ Windows may warn at the first start because the EXE is not signed. Then click �
 
 Your normal Nextcloud password is never needed. The user name is the one Nextcloud shows with the app password.
 
+**Google Photos (Takeout export):** Google no longer lets programs read your albums. So Fotiqueta Albums reads an export:
+
+1. On takeout.google.com select only **Google Photos** and create the export. Google sends a link by e-mail.
+2. In the program, open **Connections** and choose “Google Photos (Takeout export)” as the **Service**.
+3. Under **Takeout export**, enter the unpacked folder (**Folder …**) or the ZIP file (**ZIP file …**). If the export consists
+   of several ZIP files, put them all into one folder and choose the folder.
+4. Click **Check and save**. The export is only read. Nothing changes in Google.
+
+**One service per picture folder:** a picture folder belongs to exactly one connection. For Google albums, use a folder of
+its own.
+
+If you click a sync entry in the menu for which there is no matching connection yet, the program asks whether you want to set
+it up now.
+
 ## Photos → Nextcloud
 
 Creates albums in Nextcloud from the album tags. The photos on your PC are only read.
@@ -88,7 +107,19 @@ Fotiqueta. Tags are only added, none are removed, and the file date stays the sa
 2. Click **Write into photos …**. The confirmation shows the number of photos and the space for the backup.
 3. Afterwards every photo is verified. The Nextcloud client uploads the changed photos again.
 
-Fotiqueta should not write at the same time.
+If Fotiqueta is writing to the photos, the program waits until Fotiqueta has finished. The same applies the other way round.
+
+## Google → Photos
+
+Takes the albums from your Google Takeout export into the photos on your PC as the tag “Album/Name”. It works like “Nextcloud →
+Photos”: first **Check**, then select albums and **Write into photos …**. Every photo is backed up first.
+
+![Page “Google → Photos”](../../docs/bilder/seite_google_fotos_en.png)
+
+- The program finds the photos on your PC by name, size, content or capture time. Photos it cannot match with certainty are
+  listed under **Show skipped …** with the reason.
+- **Albums only:** the year folders in the export (“Photos from 2024”) are not albums and are skipped.
+- Nothing changes in Google. New albums at Google only arrive with a new export.
 
 ## Renaming albums
 
@@ -103,6 +134,18 @@ The **Albums** page shows all albums from the photos and from Nextcloud. Both ar
 ![Confirmation before renaming](../../docs/bilder/fenster_umbenennen_en.png)
 
 If the album is in Fotiqueta's folder details, the name is changed there as well. Only photos in the chosen picture folder are changed.
+
+## Working with Fotiqueta
+
+The two programs can pass a picture folder to each other:
+
+- **Open in Fotiqueta** (blue button at the top right): Fotiqueta opens the picture folder in the tag editor. If the folder is
+  already open there, Fotiqueta reads it again.
+- In Fotiqueta, the **Sync with cloud …** button in the “Albums” window opens this program with the folder and the chosen
+  direction. If the folder belongs to a connection, that connection is selected. Otherwise the program asks whether the
+  connection should work with it.
+
+Only the folder is passed on, never credentials. Only Fotiqueta Albums talks to Nextcloud and Google.
 
 ## Backups and undo
 
@@ -127,6 +170,9 @@ Before every change to photos the program makes a backup. Without a backup it do
 
 Here you find the paths, the buttons for the desktop shortcut and the Start menu, and the version.
 
+**Show in the menu under “Import”:** uncheck what you never need, for example “Google → Photos”. The entry only disappears from
+the menu; the connections stay.
+
 **Language:** The program is available in German, English and Spanish. At the first start it uses Fotiqueta's language, otherwise
 the Windows language. You can change it here; it takes effect after a restart. New album tags get the branch of the language
 (“Album”, in Spanish “Álbum”), as in Fotiqueta. Both are recognised.
@@ -147,10 +193,12 @@ At the top right of the program there are three links:
 | **not in Nextcloud yet** | Wait until the Nextcloud client is done, then check again. |
 | **online only** | The photo is only on the server. Download it in Explorer with “Always keep on this device”. |
 | **not in the chosen folder** | Choose the folder that contains all photos as the picture folder. |
+| **export cannot be read** | Check under “Connections” that the Takeout export is still there. Download a damaged ZIP file from Google again. |
 
 ## Good to know
 
 - After a major Nextcloud update, test with a small album first. The albums interface is not officially documented and may change.
 - Nextcloud does not add photos that others share with you to your albums.
+- **Videos** are skipped when syncing. Albums only get photos.
 - Independent program, not part of Fotiqueta and not affiliated with Nextcloud GmbH. “Nextcloud” is a trademark of
   Nextcloud GmbH.

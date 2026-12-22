@@ -2,6 +2,36 @@
 Fotiqueta Albums – Notas de la versión
 ======================================
 
+
+Versión 26.12.22
+================
+
+Lo más importante
+-----------------
+
+- Google → Fotos: los álbumes de Google Fotos llegan a sus fotos como etiqueta de álbum. Google ya
+  no deja que los programas lean los álbumes; por eso Fotiqueta Albums lee una exportación de
+  takeout.google.com, como carpeta o archivo ZIP. En Google no cambia nada.
+- Junto con Fotiqueta: «Abrir en Fotiqueta» (arriba a la derecha) abre la carpeta de imágenes en el
+  editor de etiquetas de Fotiqueta. En Fotiqueta, «Sincronizar con la nube …» de la ventana
+  «Álbumes» abre este programa con la carpeta. Solo se pasa la carpeta, nunca datos de acceso. Para
+  ello hace falta la versión 26.12.22 de Fotiqueta, publicada a la vez.
+- No escribir a la vez: si Fotiqueta está escribiendo etiquetas en las fotos, este programa espera,
+  y al revés.
+
+Además
+------
+
+- Menú: a la izquierda aparecen ahora Exportar («Fotos → Nextcloud») e Importar («Nextcloud →
+  Fotos», «Google → Fotos»).
+- Ocultar entradas de importación: desmarque en «Técnica y sistema» lo que nunca necesite.
+- Aviso sin conexión: si para una sincronización aún no hay una conexión adecuada, el programa
+  pregunta si quiere configurarla.
+- Un servicio por carpeta de imágenes: una carpeta de imágenes pertenece a una sola conexión.
+- Los vídeos se omiten al sincronizar. Los álbumes solo reciben fotos.
+- Los botones desactivados son grises en lugar de azul claro, como en Fotiqueta.
+
+
 Versión 26.12.18 (primera publicación)
 ======================================
 

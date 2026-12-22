@@ -2,7 +2,7 @@
 
 # Fotiqueta Albums
 
-Sincroniza las etiquetas de álbum de sus fotos con los álbumes de su Nextcloud. Complemento de
+Sincroniza las etiquetas de álbum de sus fotos con los álbumes de su Nextcloud y toma los álbumes de Google Fotos. Complemento de
 [Fotiqueta](https://github.com/Weberbeis/fotiqueta), pero también funciona sin él.
 
 > Programa independiente, no forma parte de Fotiqueta ni está vinculado a Nextcloud GmbH. «Nextcloud» es una marca de Nextcloud GmbH.
@@ -16,6 +16,8 @@ Sincroniza las etiquetas de álbum de sus fotos con los álbumes de su Nextcloud
 - **Fotos → Nextcloud:** crea álbumes en Nextcloud a partir de etiquetas de álbum como `Álbum/Viajes urbanos`. Las fotos solo se
   vinculan, no se copian, y no cambian en el PC.
 - **Nextcloud → Fotos:** escribe en las fotos, como etiqueta de álbum, los álbumes que solo existen en Nextcloud.
+- **Google → Fotos:** lleva a las fotos, como etiqueta de álbum, los álbumes de una exportación de Google Takeout. Solo lee.
+- **Junto con Fotiqueta:** los dos programas se pasan una carpeta de imágenes. Los datos de acceso se quedan en Fotiqueta Albums.
 - **Álbumes:** ver todos los álbumes y cambiarles el nombre, en Nextcloud y en las fotos a la vez.
 - **Copias de seguridad:** antes de cada cambio se hace una copia. Cada pasada se puede deshacer.
 - **Varias conexiones**, cada una con su propia carpeta de imágenes.

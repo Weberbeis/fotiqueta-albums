@@ -1,5 +1,26 @@
 # Fotiqueta Albums – Release-Notes
 
+## Version 26.12.22
+
+### Das Wichtigste in Kürze
+
+- **Google → Fotos:** Alben aus Google Fotos kommen als Album-Tag in Ihre Fotos. Google lässt keine Programme mehr Alben lesen,
+  darum liest Fotiqueta Albums einen Export von takeout.google.com, als Ordner oder ZIP-Datei. In Google ändert sich nichts.
+- **Zusammen mit Fotiqueta:** „In Fotiqueta öffnen“ (oben rechts) öffnet den Bilderordner im Tag-Editor von Fotiqueta. In
+  Fotiqueta öffnet „Mit Cloud abgleichen …“ im Fenster „Alben“ dieses Programm mit dem Ordner. Übergeben wird nur der Ordner,
+  nie Zugangsdaten. Dafür braucht es die gleichzeitig erschienene Fotiqueta-Version 26.12.22.
+- **Nicht gleichzeitig schreiben:** Schreibt Fotiqueta gerade Tags in die Fotos, wartet dieses Programm, und umgekehrt.
+
+### Außerdem
+
+- **Menü:** Links stehen jetzt **Export** („Fotos → Nextcloud“) und **Import** („Nextcloud → Fotos“, „Google → Fotos“).
+- **Import-Einträge ausblenden:** Was Sie nie brauchen, wählen Sie unter „Technik & System“ ab.
+- **Hinweis ohne Verbindung:** Fehlt für einen Abgleich die passende Verbindung, fragt das Programm, ob Sie sie einrichten
+  möchten.
+- **Je Bilderordner ein Dienst:** Ein Bilderordner gehört zu genau einer Verbindung.
+- **Videos** werden beim Abgleich übergangen. Alben bekommen nur Fotos.
+- **Gesperrte Knöpfe** sind grau statt hellblau, wie in Fotiqueta.
+
 ## Version 26.12.18 (erste Freigabe)
 
 ### Das Wichtigste in Kürze

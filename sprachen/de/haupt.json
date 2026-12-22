@@ -59,7 +59,7 @@
     "exiftool_pruefen": "ExifTool wird geprüft …",
     "exiftool": "ExifTool {version}",
     "exiftool_fehlt": "ExifTool fehlt",
-    "takeout": "Google-Takeout-Export bereit",
+    "takeout": "Takeout-Export bereit",
     "takeout_fehler": "Export nicht lesbar"
   },
   "exiftool_fehlt": "ExifTool fehlt. Ohne ExifTool lassen sich die Album-Tags nicht lesen. Bitte oben mit „Durchsuchen …“ wählen.",

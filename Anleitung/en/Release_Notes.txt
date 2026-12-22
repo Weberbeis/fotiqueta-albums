@@ -2,6 +2,36 @@
 Fotiqueta Albums – Release notes
 ================================
 
+
+Version 26.12.22
+================
+
+The most important points
+-------------------------
+
+- Google → Photos: albums from Google Photos come into your photos as album tags. Google no longer
+  lets programs read albums, so Fotiqueta Albums reads an export from takeout.google.com, as a
+  folder or a ZIP file. Nothing changes in Google.
+- Together with Fotiqueta: “Open in Fotiqueta” (top right) opens the picture folder in Fotiqueta's
+  tag editor. In Fotiqueta, “Sync with cloud …” in the “Albums” window opens this program with the
+  folder. Only the folder is passed on, never credentials. This needs Fotiqueta version 26.12.22,
+  released at the same time.
+- No writing at the same time: if Fotiqueta is writing tags to the photos, this program waits, and
+  the other way round.
+
+Also
+----
+
+- Menu: the left side now shows Export (“Photos → Nextcloud”) and Import (“Nextcloud → Photos”,
+  “Google → Photos”).
+- Hide import entries: uncheck what you never need under “Technology & system”.
+- Hint without a connection: if a sync has no matching connection yet, the program asks whether you
+  want to set it up.
+- One service per picture folder: a picture folder belongs to exactly one connection.
+- Videos are skipped when syncing. Albums only get photos.
+- Disabled buttons are grey instead of light blue, as in Fotiqueta.
+
+
 Version 26.12.18 (first release)
 ================================
 

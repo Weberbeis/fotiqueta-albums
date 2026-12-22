@@ -8,7 +8,7 @@ import urllib.request
 
 import sprache
 
-VERSION = "26.12.18"
+VERSION = "26.12.22"
 PROJEKT = "https://github.com/Weberbeis/fotiqueta-albums"
 ORDNER = "Anleitung"                                 # Anleitung\<Sprache>\Anleitung.pdf, wie in Fotiqueta (Anleitung\en\…)
 

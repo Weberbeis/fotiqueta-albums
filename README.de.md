@@ -2,7 +2,7 @@
 
 # Fotiqueta Albums
 
-Gleicht die Album-Tags in Ihren Fotos mit den Alben in Ihrer Nextcloud ab. Ergänzung zu
+Gleicht die Album-Tags in Ihren Fotos mit den Alben in Ihrer Nextcloud ab und übernimmt Alben aus Google Fotos. Ergänzung zu
 [Fotiqueta](https://github.com/Weberbeis/fotiqueta), läuft aber auch ohne.
 
 > Eigenständiges Programm, nicht Teil von Fotiqueta und nicht mit der Nextcloud GmbH verbunden. „Nextcloud“ ist eine Marke der Nextcloud GmbH.
@@ -16,6 +16,8 @@ Gleicht die Album-Tags in Ihren Fotos mit den Alben in Ihrer Nextcloud ab. Ergä
 - **Fotos → Nextcloud:** Legt aus Album-Tags wie `Album/Städtereisen` Alben in Nextcloud an. Die Fotos werden nur verknüpft, nicht
   kopiert, und am PC nicht verändert.
 - **Nextcloud → Fotos:** Schreibt Alben, die es nur in Nextcloud gibt, als Album-Tag in die Fotos.
+- **Google → Fotos:** Übernimmt Alben aus einem Google-Takeout-Export als Album-Tag in die Fotos. Es wird nur gelesen.
+- **Mit Fotiqueta zusammen:** Beide Programme spielen sich einen Bilderordner zu. Zugangsdaten bleiben in Fotiqueta Albums.
 - **Alben:** Alle Alben ansehen und umbenennen, in Nextcloud und in den Fotos zugleich.
 - **Sicherungen:** Vor jeder Änderung an Fotos wird gesichert. Jeder Lauf lässt sich rückgängig machen.
 - **Mehrere Verbindungen**, jede mit eigenem Bilderordner.

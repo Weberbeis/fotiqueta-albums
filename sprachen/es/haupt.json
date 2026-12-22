@@ -59,7 +59,7 @@
     "exiftool_pruefen": "comprobando ExifTool …",
     "exiftool": "ExifTool {version}",
     "exiftool_fehlt": "falta ExifTool",
-    "takeout": "Exportación de Google Takeout lista",
+    "takeout": "Takeout listo",
     "takeout_fehler": "exportación no legible"
   },
   "exiftool_fehlt": "Falta ExifTool. Sin ExifTool no se pueden leer las etiquetas de álbum. Elíjalo arriba con «Examinar …».",

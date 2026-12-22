@@ -6,7 +6,11 @@
 
 Fotiqueta escribe los álbumes como etiqueta en las fotos, por ejemplo **«Álbum/Viajes urbanos»**. Nextcloud no lee estas
 etiquetas. Este programa sincroniza ambas cosas: las etiquetas se convierten en álbumes de su Nextcloud, y los álbumes de Nextcloud
-llegan a las fotos como etiqueta.
+llegan a las fotos como etiqueta. Los álbumes de **Google Fotos** los lleva a las fotos a través de una exportación de Google
+Takeout.
+
+En el menú de la izquierda, **Exportar** contiene «Fotos → Nextcloud», e **Importar** contiene «Nextcloud → Fotos» y
+«Google → Fotos».
 
 - **En Nextcloud las fotos solo se vinculan.** No se crean copias, no se sube nada y no se borra nada.
 - **Las fotos del PC solo cambian tras una pregunta.** Antes se hace una copia de cada foto.
@@ -20,6 +24,7 @@ llegan a las fotos como etiqueta.
 - Nextcloud con la aplicación «Fotos» (probado con Nextcloud 34)
 - El cliente de escritorio de Nextcloud en el PC. La carpeta de imágenes está dentro de su carpeta y las fotos están ya subidas.
 - Una **contraseña de aplicación** solo para Fotiqueta Albums. Cómo crearla se explica en «Configurar una conexión».
+- Para Google Fotos en lugar de Nextcloud: una **exportación de takeout.google.com**, como carpeta descomprimida o archivo ZIP.
 
 ExifTool ya viene con el EXE.
 
@@ -61,6 +66,21 @@ todas formas».
 
 Su contraseña normal de Nextcloud nunca se necesita. El usuario es el que Nextcloud muestra junto a la contraseña de aplicación.
 
+**Google Fotos (exportación de Takeout):** Google ya no deja que los programas lean sus álbumes. Por eso Fotiqueta Albums lee
+una exportación:
+
+1. En takeout.google.com seleccione solo **Google Fotos** y cree la exportación. Google le envía un enlace por correo.
+2. En el programa, en **Conexiones**, elija «Google Fotos (exportación de Takeout)» como **Servicio**.
+3. En **Exportación de Takeout**, indique la carpeta descomprimida (**Carpeta …**) o el archivo ZIP (**Archivo ZIP …**). Si la
+   exportación tiene varios archivos ZIP, póngalos todos en una carpeta y elija la carpeta.
+4. Haga clic en **Comprobar y guardar**. La exportación solo se lee. En Google no cambia nada.
+
+**Un servicio por carpeta de imágenes:** una carpeta de imágenes pertenece a una sola conexión. Para los álbumes de Google, use
+una carpeta propia.
+
+Si en el menú hace clic en una sincronización para la que aún no hay una conexión adecuada, el programa le pregunta si quiere
+configurarla ahora.
+
 ## Fotos → Nextcloud
 
 Crea álbumes en Nextcloud a partir de las etiquetas de álbum. Las fotos del PC solo se leen.
@@ -91,7 +111,19 @@ Fotiqueta. Solo se añaden etiquetas, no se quita ninguna, y la fecha del archiv
 2. Pulse **Escribir en las fotos …**. La pregunta indica el número de fotos y el espacio para la copia.
 3. Después se comprueba cada foto. El cliente de Nextcloud vuelve a subir las fotos cambiadas.
 
-Mientras tanto, Fotiqueta no debería escribir.
+Si Fotiqueta está escribiendo en las fotos, el programa espera a que Fotiqueta termine. Y al revés, igual.
+
+## Google → Fotos
+
+Lleva los álbumes de su exportación de Google Takeout a las fotos del PC como etiqueta «Álbum/Nombre». Funciona como «Nextcloud →
+Fotos»: primero **Comprobar**, luego elegir los álbumes y **Escribir en las fotos …**. Antes se hace una copia de cada foto.
+
+![Página «Google → Fotos»](../../docs/bilder/seite_google_fotos_es.png)
+
+- El programa encuentra las fotos del PC por el nombre, el tamaño, el contenido o la hora de la toma. Las fotos que no puede
+  asignar con seguridad aparecen en **Ver omitidas …** con el motivo.
+- **Solo álbumes:** las carpetas por año de la exportación («Photos from 2024») no son álbumes y se omiten.
+- En Google no cambia nada. Los álbumes nuevos de Google solo llegan con una nueva exportación.
 
 ## Cambiar el nombre de álbumes
 
@@ -107,6 +139,18 @@ La página **Álbumes** muestra todos los álbumes de las fotos y de Nextcloud. 
 
 Si el álbum figura en los datos de carpeta de Fotiqueta, el nombre también se cambia allí. Solo se cambian las fotos de la carpeta
 de fotos elegida.
+
+## Trabajar con Fotiqueta
+
+Los dos programas pueden pasarse una carpeta de imágenes:
+
+- **Abrir en Fotiqueta** (botón azul arriba a la derecha): Fotiqueta abre la carpeta de imágenes en el editor de etiquetas. Si la
+  carpeta ya está abierta allí, Fotiqueta la vuelve a leer.
+- En Fotiqueta, el botón **Sincronizar con la nube …** de la ventana «Álbumes» abre este programa con la carpeta y la dirección
+  elegida. Si la carpeta pertenece a una conexión, se elige esa conexión. Si no, el programa pregunta si la conexión debe trabajar
+  con ella.
+
+Solo se pasa la carpeta, nunca datos de acceso. Con Nextcloud y Google solo habla Fotiqueta Albums.
 
 ## Copias de seguridad y deshacer
 
@@ -131,6 +175,9 @@ Antes de cada cambio en las fotos, el programa hace una copia. Sin copia no escr
 
 Aquí están las rutas, los botones para el acceso directo en el escritorio y en el menú Inicio, y la versión.
 
+**Mostrar en el menú bajo «Importar»:** desmarque lo que nunca necesite, por ejemplo «Google → Fotos». La entrada solo desaparece
+del menú; las conexiones se quedan.
+
 **Idioma:** El programa existe en alemán, inglés y español. En el primer inicio usa el idioma de Fotiqueta y, si no, el de Windows.
 Se puede cambiar aquí; tiene efecto tras reiniciar. Las etiquetas de álbum nuevas reciben la rama del idioma («Album», en español
 «Álbum»), como en Fotiqueta. Se reconocen las dos.
@@ -151,11 +198,13 @@ Arriba a la derecha del programa hay tres enlaces:
 | **aún no está en Nextcloud** | Espere a que el cliente de Nextcloud termine y vuelva a comprobar. |
 | **solo en línea** | La foto solo está en el servidor. Descárguela en el Explorador con «Mantener siempre en este dispositivo». |
 | **no está en la carpeta elegida** | Elija como carpeta de imágenes la que contiene todas las fotos. |
+| **exportación no legible** | Compruebe en «Conexiones» que la exportación de Takeout sigue ahí. Descargue de nuevo de Google un archivo ZIP dañado. |
 
 ## Conviene saber
 
 - Tras una actualización grande de Nextcloud, pruebe primero con un álbum pequeño. La interfaz de álbumes no está documentada
   oficialmente y puede cambiar.
 - Nextcloud no añade a sus álbumes las fotos que otros comparten con usted.
+- Los **vídeos** se omiten al sincronizar. Los álbumes solo reciben fotos.
 - Programa independiente, no forma parte de Fotiqueta ni está vinculado a Nextcloud GmbH. «Nextcloud» es una marca de
   Nextcloud GmbH.
