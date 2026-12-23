@@ -6,21 +6,22 @@
     "anmeldung": "Comprobando el inicio de sesión …",
     "suchen": "Buscando fotos …",
     "lesen": "Leyendo etiquetas de álbum",
-    "ordner": "Comparando carpetas en Nextcloud",
-    "alben": "Comparando álbumes en Nextcloud",
+    "ordner": "Comparando carpetas en {dienst}",
+    "alben": "Comparando álbumes en {dienst}",
     "nachzaehlen": "Contando de nuevo {album}",
     "alben_lesen": "Leyendo álbumes en {dienst}",
     "zuordnen": "Asignando fotos del PC",
     "schreiben": "Escribiendo etiquetas de álbum",
     "kontrolle": "Comprobando las fotos escritas …",
-    "umbenennen": "Cambiando el nombre del álbum en Nextcloud …",
+    "umbenennen": "Cambiando el nombre del álbum en {dienst} …",
     "export_lesen": "Leyendo la exportación de Google Takeout",
-    "warten_fotiqueta": "Fotiqueta está escribiendo en las fotos – continuará en cuanto termine"
+    "warten_fotiqueta": "Fotiqueta está escribiendo en las fotos – continuará en cuanto termine",
+    "auspacken": "Extrayendo fotos que faltan"
   },
   "grund": {
-    "noch_nicht": "aún no está en Nextcloud",
+    "noch_nicht": "aún no está en {dienst}",
     "fremd": "pertenece a otro usuario",
-    "nicht_im_album": "Nextcloud indica éxito, pero la foto no está en el álbum",
+    "nicht_im_album": "{dienst} indica éxito, pero la foto no está en el álbum",
     "weg": "renombrada, movida o eliminada desde la comprobación",
     "nicht_lesbar": "no legible",
     "nicht_im_ordner": "no está en la carpeta elegida",
@@ -31,7 +32,9 @@
     "gesichert": ", la copia existe",
     "kontrolle": "Comprobación: las etiquetas no están en la foto como estaba previsto",
     "keine_kontrolle": "escrito, pero la comprobación no fue posible ({grund})",
-    "online_ungelesen": "solo en línea, etiqueta de álbum no leída"
+    "online_ungelesen": "solo en línea, etiqueta de álbum no leída",
+    "mehrdeutig": "misma hora de toma que una foto del PC, pero no es seguro que sea la misma imagen: no asignada",
+    "format": "El tipo de archivo {endung} no recibe etiqueta de álbum (solo JPG, PNG, WebP)"
   },
   "name": {
     "leer": "Escriba un nombre, por favor.",
@@ -47,13 +50,17 @@
   "zurueck": {
     "pw_fehlt": "Para esto se necesita Nextcloud, pero falta la contraseña de aplicación. Escríbala primero en «Conexiones».",
     "andere": "El álbum pertenece a otro Nextcloud. Elija primero arriba la conexión correcta, por favor.",
-    "weg": "El álbum «{name}» ya no existe en Nextcloud.",
-    "wieder_da": "En Nextcloud vuelve a existir «{alt}», por eso el álbum sigue llamándose allí «{neu}».",
+    "weg": "El álbum «{name}» ya no existe en {dienst}.",
+    "wieder_da": "En {dienst} vuelve a existir «{alt}», por eso el álbum sigue llamándose allí «{neu}».",
     "nicht_zurueck": "No se ha devuelto el nombre del álbum «{name}»: {fehler}"
   },
   "nc": {
-    "weg": "El álbum ya no existe en Nextcloud. Vuelva a leer, por favor.",
-    "schon_da": "En Nextcloud ya existe un álbum con este nombre.",
-    "nicht_umbenannt": "Nextcloud no ha cambiado el nombre del álbum."
+    "weg": "El álbum ya no existe en {dienst}. Vuelva a leer, por favor.",
+    "schon_da": "En {dienst} ya existe un álbum con este nombre.",
+    "nicht_umbenannt": "{dienst} no ha cambiado el nombre del álbum."
+  },
+  "platz_auspacken": {
+    "braucht": "La extracción y la copia de seguridad necesitan {groesse}; hay {frei} libres.",
+    "reicht_nicht": "No es suficiente: siempre quedan {reserve} libres, y además se guarda una copia de cada foto."
   }
 }

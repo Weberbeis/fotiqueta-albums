@@ -35,5 +35,7 @@
   "exiftool_ok": "ExifTool taken over.",
   "sicherung_gewaehlt": "Backup folder chosen. Old backups stay in the previous folder.",
   "menue_import": "Show in the menu under “Import”:",
-  "menue_hinweis": "Unchecked entries are only removed from the menu."
+  "menue_hinweis": "Unchecked entries are only removed from the menu.",
+  "menue_export": "Show in the menu under “Export”:",
+  "menue_einer": "One entry always stays in the menu."
 }

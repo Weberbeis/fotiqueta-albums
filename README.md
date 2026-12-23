@@ -2,21 +2,22 @@
 
 # Fotiqueta Albums
 
-Syncs the album tags in your photos with the albums in your Nextcloud and takes over albums from Google Photos. A companion to
+Brings your albums from Nextcloud, Google Photos, OneDrive, iCloud and other services into the photos as album tags – so they belong to you – and creates them in Nextcloud if you like. A companion to
 [Fotiqueta](https://github.com/Weberbeis/fotiqueta) that also works on its own. Available in English, German and Spanish.
 
 > Independent program, not part of Fotiqueta and not affiliated with Nextcloud GmbH. "Nextcloud" is a trademark of Nextcloud GmbH.
 
-**[Manual](Anleitung/en/Anleitung.md)** · [What's new](Anleitung/en/Release_Notes.md) · [Download](https://github.com/Weberbeis/fotiqueta-albums/releases)
+**[Manual](Anleitung/en/00_Uebersicht.md)** · [What's new](Anleitung/en/Release_Notes.md) · [Download](https://github.com/Weberbeis/fotiqueta-albums/releases)
 
-![Photos → Nextcloud](docs/bilder/seite_fotos_nextcloud_en.png)
+![Import assistant](docs/bilder/import_quelle_en.png)
 
 ## Features
 
-- **Photos → Nextcloud:** creates Nextcloud albums from album tags such as `Album/City trips`. Photos are only linked, not copied,
-  and stay unchanged on your PC.
-- **Nextcloud → photos:** writes albums that exist only in Nextcloud into the photos as album tags.
-- **Google → Photos:** takes albums from a Google Takeout export into the photos as album tags. It only reads.
+- **Import assistant:** albums from Nextcloud, a Google Takeout export or album ZIPs (e.g. downloaded from OneDrive or iCloud, or
+  packed yourself) go into the photos as album tags such as `Album/City trips`. Missing photos are unpacked into a folder of your
+  choice. Photos renamed by Fotiqueta are found too.
+- **Export assistant:** creates Nextcloud albums from the album tags. Photos are only linked, not copied, and stay unchanged on
+  your PC.
 - **Together with Fotiqueta:** the two programs pass a picture folder to each other. Credentials stay in Fotiqueta Albums.
 - **Albums:** list and rename albums, in Nextcloud and in the photos at the same time.
 - **Backups:** photos are backed up before every change. Each run can be undone.
@@ -27,8 +28,8 @@ Syncs the album tags in your photos with the albums in your Nextcloud and takes 
 
 - Windows 10 or 11; Python 3.14 to run from source
 - [ExifTool](https://exiftool.org)
-- Nextcloud with the Photos app (tested with version 34)
-- The picture folder is inside the folder of the Nextcloud desktop client, and the photos are uploaded.
+- Only for syncing with Nextcloud: Nextcloud with the Photos app (tested with version 34); the picture folder is inside the
+  folder of the Nextcloud desktop client, and the photos are uploaded. Google exports and album ZIPs need no service.
 
 ## Getting started
 

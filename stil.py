@@ -20,7 +20,7 @@ KNOPF_GRUND, KNOPF_RAND, KNOPF_HOVER, KNOPF_GEDRUECKT = "#f1f4f9", "#b6c0cf", "#
 PRIMAER_GEDRUECKT, NUR_LESEN_GRUND = "#5b86c6", "#e9edf3"
 KPI_GRUND, KPI_LAUF_GRUND, KPI_LAUF_RAND = "#f7f9fc", "#d6e4fa", "#2a5ea8"
 SEITE, SEITE_HOVER, SEITE_AKTIV, SEITE_TITEL, SEITE_LINIE = "#e9edf3", "#dce2eb", "#1f4b8f", "#5b6577", "#d3d9e3"
-MENUE_BREITE = 220                                   # Pixel bei 100 %
+MENUE_BREITE = 232                                   # Pixel bei 100 %
 BALKEN_GRUEN, BALKEN_GRUND = "#16a34a", "#e6eaf2"
 
 ORDNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bilder")
@@ -237,15 +237,10 @@ def frage(eltern, text, grund=KARTE):
     return f
 
 
-def schrift_fuer_breite(widget, text, breite, familie=SCHRIFT):
-    """Schrift, in der „text“ möglichst genau so breit ist wie „breite“ Pixel (gemessen, stimmt bei jeder Skalierung)"""
-    groessen = range(px(8), px(30))
-    passend = min(groessen, key=lambda g: abs(tkfont.Font(widget, family=familie, size=-g).measure(text) - breite))
-    return (familie, -passend)                       # negativ = Pixel
-
-
-def marke(eltern, titel, unter, logo="logo", groesse=16, gleich_breit=False):
-    """Logo, Name in tiefem Blau und kleiner grauer Untertitel (Kopf jedes Fensters). gleich_breit: Untertitel so breit wie der Name"""
+def marke(eltern, titel, unter, logo="logo", groesse=16, programmname=False):
+    """Logo, Name in tiefem Blau und kleiner grauer Untertitel (Kopf jedes Fensters). programmname: Die zweite Zeile ist
+    Teil des Namens („Albums“) - fett im selben Blau, etwas kleiner als der Name, davor die Fotokarten aus dem Logo
+    (Nutzer 23.12.2026: vorher so breit gezogen wie „Fotiqueta“ und damit größer als der Name, das passte nicht zum Logo)."""
     m = tk.Frame(eltern, bg=KARTE)
     b = bild(logo)
     if b:
@@ -253,12 +248,30 @@ def marke(eltern, titel, unter, logo="logo", groesse=16, gleich_breit=False):
     t = tk.Frame(m, bg=KARTE)
     t.pack(side="left", padx=(px(8), 0))
     tk.Label(t, text=titel, font=(SCHRIFT, groesse, "bold"), fg=TITEL_BLAU, bg=KARTE).pack(anchor="w")
-    schrift, farbe = (SCHRIFT, 8), GRAU
-    if gleich_breit:                                 # Programmname „Albums“: groß, blau, halbfett (Nutzer 18.12.2026)
-        schrift = schrift_fuer_breite(t, unter, tkfont.Font(t, family=SCHRIFT, size=groesse, weight="bold").measure(titel),
-                                      SCHRIFT_HALBFETT)
-        farbe = TITEL_BLAU
-    tk.Label(t, text=unter, font=schrift, fg=farbe, bg=KARTE).pack(anchor="w")
+    m.symbol = None
+    if not programmname:
+        m.unter = tk.Label(t, text=unter, font=(SCHRIFT, 8), fg=GRAU, bg=KARTE)
+        m.unter.pack(anchor="w")
+        return m
+    # Zeile „Fotokarten + Albums“ genau so breit wie der Name darüber (gemessen - Segoe UI läuft breiter als andere
+    # Schriften, Nutzer 23.12.2026: „Albums“ stand rechts vor): Abstand nach Maß, notfalls die Schrift etwas kleiner
+    b2, breite = bild("album"), tkfont.Font(t, family=SCHRIFT, size=groesse, weight="bold").measure(titel)
+    symbol = b2.width() if b2 else 0
+    for g in range(groesse - 2, groesse - 6, -1):
+        schrift = tkfont.Font(t, family=SCHRIFT, size=g, weight="bold")
+        frei = breite - symbol - schrift.measure(unter)
+        if frei >= px(4) or not b2:
+            break
+    rand = 3                                         # so weit steht der Text eines Labels innen (Rahmen 2 + Abstand 1)
+    zeile = tk.Frame(t, bg=KARTE)
+    zeile.pack(anchor="w", padx=(rand, 0))
+    if b2:
+        m.symbol = tk.Label(zeile, image=b2, bg=KARTE, bd=0, padx=0)
+        m.symbol.pack(side="left", padx=(0, max(frei, px(4))))
+    m.unter = tk.Label(zeile, text=unter, font=schrift, fg=TITEL_BLAU, bg=KARTE, bd=0, padx=0)
+    m.unter.schrift = schrift                        # sonst räumt Tk die Schrift weg
+    m.unter.pack(side="left")
+    m.zeile, m.name_breite = zeile, breite
     return m
 
 

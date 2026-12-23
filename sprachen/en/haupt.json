@@ -13,7 +13,9 @@
     "alben": "Albums",
     "sicherungen": "Backups",
     "verbindungen": "Connections",
-    "system": "Technology & system"
+    "system": "Technology & system",
+    "export_assistent": "Export assistant",
+    "import_assistent": "Import assistant"
   },
   "fotoordner": "Picture folder",
   "nextcloud": "Connection",
@@ -50,7 +52,7 @@
   "verbindung_name": "Connection “{name}”.",
   "keine_verbindung": "No connection.",
   "schild": {
-    "verbunden": "Nextcloud {version} connected",
+    "verbunden": "{dienst} {version} connected",
     "fehler": "no connection",
     "noch_nicht": "not connected yet",
     "passwort_fehlt": "app password missing",
@@ -60,18 +62,28 @@
     "exiftool": "ExifTool {version}",
     "exiftool_fehlt": "ExifTool missing",
     "takeout": "Takeout export ready",
-    "takeout_fehler": "export cannot be read"
+    "takeout_fehler": "export cannot be read",
+    "zipalben": "Album ZIPs ready",
+    "zipalben_fehler": "Album ZIPs not readable"
   },
   "exiftool_fehlt": "ExifTool is missing. Without ExifTool the album tags cannot be read. Please choose it with “Browse …” at the top.",
   "programmfehler": "Program error ({art}, {datei} line {zeile}). Please send a picture of this message in the chat.",
   "ordner_belegt": "This folder already belongs to the connection “{name}”. The program works with only one service per picture folder.",
   "dienste": {
     "nextcloud": "Nextcloud",
-    "takeout": "Google Photos"
+    "takeout": "Google Photos",
+    "zipalben": "Album ZIPs",
+    "onedrive": "OneDrive",
+    "icloud": "iCloud",
+    "eigene": "Own albums"
   },
   "dienste_kurz": {
     "nextcloud": "Nextcloud",
-    "takeout": "Google"
+    "takeout": "Google",
+    "zipalben": "Album ZIPs",
+    "onedrive": "OneDrive",
+    "icloud": "iCloud",
+    "eigene": "Own albums"
   },
   "uebergabe": {
     "oeffnen": "Open in Fotiqueta",

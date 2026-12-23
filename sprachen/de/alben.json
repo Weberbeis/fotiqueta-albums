@@ -3,7 +3,7 @@
   "alle": "Alle markieren",
   "keine": "Auswahl aufheben",
   "hilfe": {
-    "hin": "Der Albumname ist die letzte Ebene des Album-Tags: „Venezuela › Venezuela 2019“ wird zu „Venezuela 2019“. Nextcloud verknüpft die Fotos nur mit dem Album, es entstehen keine Kopien. Wird ein Tag später entfernt, bleibt das Foto trotzdem im Nextcloud-Album.",
+    "hin": "Der Albumname ist die letzte Ebene des Album-Tags: „Venezuela › Venezuela 2019“ wird zu „Venezuela 2019“. {dienst} verknüpft die Fotos nur mit dem Album, es entstehen keine Kopien. Wird ein Tag später entfernt, bleibt das Foto trotzdem im {dienst}-Album.",
     "zurueck": "Für Alben, die Sie in {dienst} oder am Handy angelegt haben: Das Programm schreibt den Album-Tag „Album/Name“ in die Fotos am PC, genau wie Fotiqueta. Es kommen nur Tags dazu, keine fallen weg, und das Dateidatum bleibt."
   },
   "hin": {
@@ -20,7 +20,7 @@
     "da": "schon mit Tag",
     "unter": "Schreibt Alben aus {dienst} als Album-Tag in Ihre Fotos. Jedes Foto wird vorher gesichert."
   },
-  "info": "Weiter mit „Prüfen“. Beim Prüfen wird nur gelesen.",
+  "info": "Weiter mit „Plan erstellen“. Dabei wird nur gelesen.",
   "karte": "Alben",
   "spalten": {
     "album": "Album",
@@ -70,7 +70,7 @@
     "nimmt": "„Übertragen“ nimmt {fotos} in {alben} auf. Ein Klick auf eine Zeile wählt ein Album ab oder aus.",
     "keins_gewaehlt": "Kein Album ausgewählt. Ein Klick auf eine Zeile wählt es aus.",
     "nichts": "Nichts zu übertragen.",
-    "alles_da": "Alles schon in Nextcloud. Es gibt nichts zu übertragen.",
+    "alles_da": "Alles schon in {dienst}. Es gibt nichts zu übertragen.",
     "nicht": {
       "eins": "1 Foto lässt sich nicht übertragen, siehe „Ausgelassene ansehen“.",
       "mehr": "{anzahl} Fotos lassen sich nicht übertragen, siehe „Ausgelassene ansehen“."
@@ -87,13 +87,14 @@
     "kopf": "Album-Tag in {fotos} schreiben?",
     "alben": "Alben: {namen}",
     "sicherung": "Jedes Foto wird vorher gesichert. Rückgängig geht auf der Seite „Sicherungen“.",
-    "fotiqueta": "Fotiqueta sollte währenddessen nicht schreiben. Danach lädt der Nextcloud-Client die Fotos neu hoch.",
-    "ja": "In die Fotos schreiben"
+    "fotiqueta": "Fotiqueta sollte währenddessen nicht schreiben. Danach lädt der {dienst}-Client die Fotos neu hoch.",
+    "ja": "In die Fotos schreiben",
+    "fotiqueta_kurz": "Fotiqueta sollte währenddessen nicht schreiben."
   },
   "geschrieben": "{tags} geschrieben und kontrolliert.",
   "rueckgaengig": "Rückgängig auf der Seite „Sicherungen“.",
   "uebrige": "Die übrigen Fotos wurden nicht geändert.",
-  "aufgenommen": "{fotos} in {alben} aufgenommen und in Nextcloud nachgezählt.",
+  "aufgenommen": "{fotos} in {alben} aufgenommen und in {dienst} nachgezählt.",
   "nicht_fertig": "Die Übertragung ist nicht fertig. „Prüfen“ zeigt, was noch fehlt; nichts kommt doppelt.",
   "abgebrochen": "Abgebrochen",
   "gestoppt_text": "Gestoppt. {text} Derselbe Knopf macht mit dem Rest weiter.",
@@ -108,10 +109,132 @@
     "kopf": "Ausgelassene Fotos",
     "karte": "{eintraege} nicht übertragen",
     "zurueck": "„Nicht im gewählten Ordner“: Wählen Sie als Bilderordner den Ordner, der alle Fotos enthält.",
-    "hin": "Ist ein Foto noch nicht in Nextcloud, warten Sie das Hochladen ab und prüfen Sie dann noch einmal.",
+    "hin": "Ist ein Foto noch nicht in {dienst}, warten Sie das Hochladen ab und prüfen Sie dann noch einmal.",
     "foto": "Foto (im gewählten Ordner)",
     "album": "Album",
     "grund": "Grund"
   },
-  "nur_lesen": "Aus {dienst} liest das Programm nur, Alben kann es dort nicht anlegen. Für diese Verbindung gibt es „{zurueck}“."
+  "nur_lesen": "Aus {dienst} liest das Programm nur, Alben kann es dort nicht anlegen. Für diese Verbindung gibt es „{zurueck}“.",
+  "assistent": {
+    "titel_zurueck": "Import-Assistent",
+    "unter_zurueck": "Holt Alben aus Nextcloud, einem Google-Fotos-Export oder Album-ZIPs als Album-Tag in Ihre Fotos. Jedes Foto wird vorher gesichert.",
+    "titel_hin": "Export-Assistent",
+    "unter_hin": "Legt aus den Album-Tags Ihrer Fotos Alben in Nextcloud an. Ihre Fotos bleiben unverändert.",
+    "ablauf": "Ablauf",
+    "schritt_von": "Schritt {nr} von {n}",
+    "schritte": {
+      "quelle": {
+        "kurz": "Quelle wählen",
+        "titel": "Woher kommen die Alben?",
+        "text": "Wählen Sie, woher die Alben gelesen werden. Gelesen wird nur – an der Quelle ändert sich nichts."
+      },
+      "ziel": {
+        "kurz": "Ziel wählen",
+        "titel": "Wohin sollen die Alben?",
+        "text": "Wählen Sie die Nextcloud, in der aus den Album-Tags Ihrer Fotos Alben entstehen."
+      },
+      "plan": {
+        "kurz": "Plan erstellen",
+        "titel": "Plan erstellen",
+        "text": "Das Programm liest die Alben und sucht die passenden Fotos in Ihrem Bilderordner. Dabei ändert sich noch nichts."
+      },
+      "auswahl": {
+        "kurz": "Alben auswählen",
+        "titel": "Alben auswählen",
+        "text": "Haken setzen oder entfernen: Nur die angehakten Alben werden übernommen. Grau = nichts zu tun, gelb = Fotos fehlen."
+      },
+      "schreiben_zurueck": {
+        "kurz": "Album-Tags schreiben",
+        "titel": "Album-Tags in die Fotos schreiben",
+        "text": "Nach Ihrer Bestätigung wird jedes betroffene Foto gesichert und bekommt den Album-Tag. Das lässt sich unter „Sicherungen“ rückgängig machen."
+      },
+      "schreiben_hin": {
+        "kurz": "Alben anlegen",
+        "titel": "Alben in Nextcloud anlegen",
+        "text": "Legt die gewählten Alben in Nextcloud an und nimmt die Fotos auf. Ihre Fotos am PC bleiben unverändert, gelöscht wird nichts."
+      },
+      "fertig": {
+        "kurz": "Fertig",
+        "titel": "Fertig",
+        "text": "So ist der Durchgang ausgegangen."
+      }
+    },
+    "quellen": {
+      "nextcloud": "Nextcloud",
+      "takeout": "Google Fotos (Takeout-Export)",
+      "onedrive": "OneDrive (Album als ZIP herunterladen)",
+      "icloud": "iCloud-Fotos (Album als ZIP herunterladen)",
+      "eigene": "Eigene Alben (ZIP-Dateien oder Ordner)"
+    },
+    "quellen_kurz": {
+      "nextcloud": "Nextcloud",
+      "takeout": "Google Fotos",
+      "onedrive": "OneDrive",
+      "icloud": "iCloud",
+      "eigene": "Eigene Alben"
+    },
+    "quellen_hilfe": {
+      "takeout": "Unter takeout.google.com „Google Fotos“ exportieren; hier den entpackten Ordner oder die ZIP-Datei wählen.",
+      "onedrive": "Ein auf onedrive.com heruntergeladenes Album; der Name der ZIP-Datei ist der Albumname.",
+      "icloud": "Ein auf icloud.com heruntergeladenes Album („Unverändertes Original“); der Name der ZIP-Datei ist der Albumname.",
+      "eigene": "Jede ZIP-Datei ist ein Album, ihr Name ist der Albumname (bei einem Ordner auch jeder Unterordner). Die Fotos darin müssen dieselben Dateien sein wie im Bilderordner."
+    },
+    "waehlen": {
+      "takeout": "Google-Fotos-Export wählen",
+      "onedrive": "OneDrive-Alben (ZIP) wählen",
+      "icloud": "iCloud-Alben (ZIP) wählen",
+      "eigene": "Eigene Alben wählen"
+    },
+    "knoepfe": {
+      "weiter": "Weiter  →",
+      "zurueck": "←  Zurück",
+      "plan": "Plan erstellen",
+      "neu": "Neuer Durchgang",
+      "sicherungen": "Rückgängig machen …",
+      "ordner": "Ordner …",
+      "zip": "ZIP-Datei …",
+      "zips": "ZIP-Dateien …",
+      "einrichten": "Verbindung einrichten …",
+      "verwalten": "Verbindungen …"
+    },
+    "leer": "noch nichts gewählt",
+    "nc_waehlen": "Verbindung wählen",
+    "und_weitere": "und {anzahl} weitere",
+    "ordner_ziel": "Die Album-Tags kommen in die Fotos im Bilderordner {ordner} (oben änderbar).",
+    "ordner_quelle": "Die Album-Tags werden aus dem Bilderordner {ordner} gelesen (oben änderbar).",
+    "kein_ordner": "Bitte oben zuerst den Bilderordner wählen.",
+    "plan_von": "Quelle: {quelle}\nBilderordner: {ordner}",
+    "plan_nach": "Ziel: {quelle}\nBilderordner: {ordner}",
+    "info": {
+      "plan": "{alben}, {fotos}",
+      "auswahl": "{alben} gewählt",
+      "vorab": "durch die ZIP-Datei in Schritt 1 gewählt"
+    },
+    "auspacken_nach": "Fehlende Fotos nach:",
+    "auspacken_standard": "Album-Import",
+    "auspacken_hilfe": "Fotos aus der Quelle, die noch nicht im Bilderordner liegen, werden beim Schreiben hierher ausgepackt – je Album ein Unterordner – und bekommen dort den Album-Tag. Fotos, die schon im Bilderordner liegen, bekommen nur den Tag (keine Doppelten). Auch ein anderes Laufwerk ist möglich.",
+    "auspacken_waehlen": "Ordner für fehlende Fotos wählen",
+    "auspacken_plan": "{fotos} fehlen im Bilderordner und werden nach {ziel} ausgepackt (je Album ein Unterordner).",
+    "auspacken_frage": "{fotos} werden zuerst nach {ziel} ausgepackt.",
+    "ausgepackt": "{fotos} nach {ziel} ausgepackt.",
+    "so_gehts": {
+      "nextcloud": "So geht es mit Nextcloud:\n1. Wählen Sie unten Ihre Verbindung. Gibt es noch keine, richten Sie sie mit „Verbindung einrichten …“ ein – dafür brauchen Sie die Adresse Ihrer Nextcloud, Ihren Benutzernamen und ein App-Passwort.\n2. Klicken Sie auf „Weiter“. Das Programm liest die Alben, die Sie in Nextcloud oder am Handy angelegt haben, und zeigt, was es tun würde.\n3. Erst nach Ihrer Bestätigung bekommt jedes Foto am PC den Album-Tag. In Nextcloud ändert sich nichts.",
+      "takeout": "So geht es mit Google Fotos:\n1. Öffnen Sie takeout.google.com und melden Sie sich an. Klicken Sie auf „Auswahl aufheben“ und setzen Sie den Haken nur bei „Google Fotos“.\n2. Klicken Sie auf „Nächster Schritt“ und dann auf „Export erstellen“. Google schickt Ihnen eine E-Mail, sobald der Export fertig ist – das kann Stunden dauern.\n3. Laden Sie über den Link in der E-Mail alle ZIP-Dateien herunter. Bei mehreren Dateien legen Sie alle in einen eigenen Ordner.\n4. Wählen Sie hier mit „ZIP-Datei …“ die Datei oder mit „Ordner …“ den Ordner mit allen Teilen. Entpacken müssen Sie nichts.",
+      "onedrive": "So geht es mit OneDrive:\n1. Öffnen Sie onedrive.com, melden Sie sich an und gehen Sie links auf „Fotos“ und dann oben auf „Alben“.\n2. Öffnen Sie das Album. Haken Sie ein Foto an und drücken Sie Strg+A – damit sind alle Fotos des Albums markiert.\n3. Klicken Sie oben auf „Herunterladen“. Im Ordner „Downloads“ liegt danach eine Datei wie „OneDrive_1_22-12-2026.zip“.\n4. Benennen Sie die Datei so, wie das Album heißen soll, zum Beispiel „Urlaub am Meer.zip“. Der Dateiname wird der Albumname.\n5. Wählen Sie die Datei hier mit „ZIP-Dateien …“. Sie darf in „Downloads“ bleiben, entpacken müssen Sie nichts.\nFür jedes weitere Album wiederholen Sie die Schritte 2 bis 4; wählen können Sie dann alle ZIP-Dateien auf einmal.",
+      "icloud": "So geht es mit iCloud:\n1. Öffnen Sie icloud.com/photos und melden Sie sich mit Ihrem Apple-Account an.\n2. Klicken Sie links unter „Alben“ auf das Album.\n3. Klicken Sie ein Foto an und drücken Sie Strg+A – damit sind alle Fotos des Albums markiert (höchstens 1000 auf einmal).\n4. Klicken Sie oben rechts auf das Download-Symbol (Wolke mit Pfeil). Über die drei Punkte daneben können Sie „Unverändertes Original“ wählen.\n5. Im Ordner „Downloads“ liegt danach „iCloud Fotos.zip“. Benennen Sie die Datei so, wie das Album heißen soll, zum Beispiel „Urlaub am Meer.zip“.\n6. Wählen Sie die Datei hier mit „ZIP-Dateien …“. Sie darf in „Downloads“ bleiben, entpacken müssen Sie nichts.\nHinweis: Einen Album-Tag bekommen JPG, PNG und WebP. Fotos im Format HEIC meldet das Programm als ausgelassen.",
+      "eigene": "So geht es mit eigenen Alben:\n1. Markieren Sie im Explorer die Fotos, die zusammen ein Album sein sollen (Strg+Klick für einzelne, Strg+A für alle im Ordner).\n2. Rechtsklick auf die Auswahl und „Komprimieren in“ › „ZIP-Datei“ wählen. Sie können die Fotos auch einfach in einen Ordner kopieren.\n3. Benennen Sie die ZIP-Datei bzw. den Ordner so, wie das Album heißen soll.\n4. Wählen Sie hier mit „ZIP-Dateien …“ eine oder mehrere ZIP-Dateien – oder mit „Ordner …“ einen Ordner, in dem jede ZIP-Datei und jeder Unterordner ein Album ist. Dieser Ordner darf nicht im Bilderordner liegen.\nSo nehmen Sie Alben auch aus Diensten mit, die hier nicht genannt sind, oder von einem alten PC.",
+      "export_nextcloud": "So geht es:\n1. Wählen Sie unten die Verbindung zu Ihrer Nextcloud und klicken Sie auf „Weiter“.\n2. Das Programm liest die Album-Tags Ihrer Fotos und zeigt, welche Alben es in Nextcloud anlegen oder ergänzen würde.\n3. Erst nach Ihrer Bestätigung entstehen die Alben. Die Fotos werden dort nur verknüpft – am PC ändert sich nichts, und es wird nichts gelöscht."
+    },
+    "anleitung_link": "Ausführliche Anleitung öffnen (F1)",
+    "gewaehlt": "Gewählt:",
+    "alben_liste": "Alben: {namen}",
+    "kein_platz": "Zu wenig Platz zum Auspacken",
+    "fehlt": {
+      "verbindung": "Zuerst eine Verbindung wählen oder einrichten.",
+      "datei": "Zuerst bei „Gewählt:“ die ZIP-Datei oder den Ordner wählen.",
+      "ziel": "Der Ordner für fehlende Fotos darf nicht bei den Album-ZIPs liegen. Bitte einen anderen wählen."
+    },
+    "browser_link": "Im Browser öffnen: {adresse}",
+    "so_gehts_link": "So geht es …"
+  }
 }

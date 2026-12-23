@@ -3,7 +3,7 @@
   "hilfe": "La contraseña de aplicación se crea en Nextcloud en Ajustes › Seguridad. El nombre de usuario es el que Nextcloud muestra allí junto a la contraseña de aplicación. Su contraseña normal de Nextcloud nunca se necesita aquí.",
   "hilfe_merken": "Windows guarda la contraseña de aplicación cifrada en su Administrador de credenciales, vinculada a su cuenta de Windows. Sin la marca solo vale hasta que cierre el programa.",
   "titel": "Conexiones",
-  "unter": "Aquí se configura con qué servicio de fotos trabaja el programa: Nextcloud o Google Fotos. También pueden ser varios, uno por carpeta de imágenes.",
+  "unter": "Aquí configura la conexión con su Nextcloud. También puede tener varias, una por carpeta de imágenes. Las exportaciones de Google y los ZIP de álbumes no necesitan conexión: se eligen en el asistente de importación.",
   "gespeichert_karte": "Conexiones guardadas",
   "spalten": {
     "name": "Nombre",
@@ -22,14 +22,15 @@
     "benutzer": "Usuario:",
     "passwort": "Contraseña de aplicación:",
     "art": "Servicio:",
-    "export": "Exportación de Takeout:"
+    "export": "Exportación de Takeout:",
+    "zipalben": "Carpeta de álbumes:"
   },
   "feld_hilfe": {
     "name": "a su elección, p. ej. «Casa»",
     "server": "empieza por https://",
     "benutzer": "tal como Nextcloud lo muestra junto a la contraseña de aplicación",
     "passwort": "de Nextcloud › Ajustes › Seguridad",
-    "art": "de dónde vienen los álbumes"
+    "art": "guardada antes, solo lectura"
   },
   "merken": "Recordar contraseña de aplicación",
   "verschluesselt": "se guarda cifrada en Windows",
@@ -60,7 +61,8 @@
     "bleiben": "Sus álbumes y fotos de Nextcloud se quedan como están.",
     "selbst": "Si hace falta, borre la propia contraseña de aplicación en Nextcloud en Ajustes › Seguridad.",
     "ja": "Quitar",
-    "bleiben_takeout": "La exportación y sus álbumes en Google se quedan como están."
+    "bleiben_takeout": "La exportación y sus álbumes en Google se quedan como están.",
+    "bleiben_zipalben": "Los archivos ZIP y las carpetas se quedan como están."
   },
   "entfernt": "Conexión quitada.",
   "entfernt_pw": "Quitada, pero Windows no pudo borrar la contraseña de aplicación recordada.",
@@ -68,9 +70,13 @@
   "gespeichert_takeout": "Guardado. En la exportación: {alben}.",
   "arten": {
     "nextcloud": "Nextcloud",
+    "zipalben": "ZIP de álbumes (descargas)",
     "takeout": "Google Fotos (exportación de Takeout)"
   },
   "export_ordner": "Carpeta …",
   "export_zip": "Archivo ZIP …",
-  "export_waehlen": "Elegir exportación de Takeout"
+  "export_waehlen": "Elegir exportación de Takeout",
+  "hilfe_zipalben": "Cada archivo ZIP y cada subcarpeta de esta carpeta es un álbum; su nombre es el nombre del álbum. Las fotos deben ser los mismos archivos que en su carpeta de imágenes, p. ej. descargue un álbum en onedrive.com y cambie el nombre del ZIP, o empaquete un álbum usted mismo. Solo se lee.",
+  "export_waehlen_zipalben": "Elegir carpeta con ZIP de álbumes",
+  "gespeichert_zipalben": "Guardado. Encontrados: {alben}."
 }

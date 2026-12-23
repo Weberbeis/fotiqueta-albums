@@ -1,5 +1,36 @@
 # Fotiqueta Albums – Notas de la versión
 
+## Versión 26.12.23
+
+### Lo más importante
+
+- **Asistente de importación y asistente de exportación:** en lugar de una entrada de menú por servicio, ahora dos asistentes
+  le guían paso a paso: elegir el origen, crear el plan, elegir álbumes, escribir, listo. A la izquierda se ve siempre dónde
+  está. El asistente de importación es la página de inicio.
+- **Álbumes de OneDrive, iCloud y cualquier otro servicio:** descargue un álbum como archivo ZIP y dé al archivo el nombre del
+  álbum; el programa escribe la etiqueta de álbum en sus fotos. En «Álbumes propios» también puede reunir álbumes usted mismo
+  como archivo ZIP o carpeta. Para esto no hace falta ninguna conexión.
+- **Las fotos que faltan también llegan:** las fotos del ZIP que aún no están en su carpeta de imágenes se extraen a la carpeta
+  que usted elija, una subcarpeta por álbum, y reciben allí la etiqueta. Las fotos que ya tiene solo reciben la etiqueta, sin
+  duplicados.
+- **Instrucciones para cada origen:** el paso 1 muestra qué hacer con Nextcloud, Google Fotos, OneDrive, iCloud y los álbumes
+  propios, y abre la página del proveedor en el navegador si lo desea. El manual consta ahora de partes separadas con un
+  índice; cada origen tiene la suya.
+
+### Además
+
+- **Las fotos renombradas por Fotiqueta** se reconocen por la hora de toma, la cámara y el contenido de la imagen. Si no es
+  seguro que una foto sea la misma, no se etiqueta ni se extrae, sino que se indica en el plan.
+- **Exportación de Google sin conexión:** la exportación de takeout.google.com se elige directamente en el asistente de
+  importación.
+- **Archivos ZIP sueltos:** quien elige archivos ZIP sueltos ya ha elegido los álbumes; el paso «Elegir álbumes» se omite.
+- **Antes de extraer,** el programa comprueba si hay espacio suficiente. Las fotos extraídas conservan la fecha de archivo del ZIP.
+- **HEIC y otros tipos de archivo** que no pueden recibir etiqueta de álbum se indican en el plan por su nombre.
+- **Conexiones:** solo se puede configurar de nuevo Nextcloud. Las conexiones de Google guardadas antes se conservan.
+- **Carpeta de imágenes:** se recuerda también sin conexión.
+- **Cabecera y menú:** «Albums» aparece bajo «Fotiqueta» con las fichas de fotos del logotipo. Sin conexión, el menú ya no
+  muestra «!», y en lugar de una ventana de aviso, el paso 1 ofrece la configuración.
+
 ## Versión 26.12.22
 
 ### Lo más importante

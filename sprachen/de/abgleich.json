@@ -6,21 +6,22 @@
     "anmeldung": "Anmeldung wird geprüft …",
     "suchen": "Fotos werden gesucht …",
     "lesen": "Album-Tags werden gelesen",
-    "ordner": "Ordner in Nextcloud werden verglichen",
-    "alben": "Alben in Nextcloud werden verglichen",
+    "ordner": "Ordner in {dienst} werden verglichen",
+    "alben": "Alben in {dienst} werden verglichen",
     "nachzaehlen": "{album} wird nachgezählt",
     "alben_lesen": "Alben in {dienst} werden gelesen",
     "zuordnen": "Fotos am PC werden zugeordnet",
     "schreiben": "Album-Tags werden geschrieben",
     "kontrolle": "Geschriebene Fotos werden kontrolliert …",
-    "umbenennen": "Album in Nextcloud wird umbenannt …",
+    "umbenennen": "Album in {dienst} wird umbenannt …",
     "export_lesen": "Google-Takeout-Export wird gelesen",
-    "warten_fotiqueta": "Fotiqueta schreibt gerade in die Fotos – es geht weiter, sobald es fertig ist"
+    "warten_fotiqueta": "Fotiqueta schreibt gerade in die Fotos – es geht weiter, sobald es fertig ist",
+    "auspacken": "Fehlende Fotos auspacken"
   },
   "grund": {
-    "noch_nicht": "noch nicht in Nextcloud",
+    "noch_nicht": "noch nicht in {dienst}",
     "fremd": "gehört einem anderen Benutzer",
-    "nicht_im_album": "Nextcloud meldet Erfolg, das Foto steht aber nicht im Album",
+    "nicht_im_album": "{dienst} meldet Erfolg, das Foto steht aber nicht im Album",
     "weg": "seit dem Prüfen umbenannt, verschoben oder gelöscht",
     "nicht_lesbar": "nicht lesbar",
     "nicht_im_ordner": "nicht im gewählten Ordner",
@@ -31,7 +32,9 @@
     "gesichert": ", Sicherung ist vorhanden",
     "kontrolle": "Kontrolle: Die Tags stehen nicht wie geplant im Foto",
     "keine_kontrolle": "geschrieben, aber die Kontrolle war nicht möglich ({grund})",
-    "online_ungelesen": "nur online, Album-Tag nicht gelesen"
+    "online_ungelesen": "nur online, Album-Tag nicht gelesen",
+    "mehrdeutig": "gleiche Aufnahmezeit wie ein Foto am PC, aber nicht sicher dasselbe Bild – nicht zugeordnet",
+    "format": "Dateiart {endung} bekommt keinen Album-Tag (nur JPG, PNG, WebP)"
   },
   "name": {
     "leer": "Bitte einen Namen eingeben.",
@@ -47,13 +50,17 @@
   "zurueck": {
     "pw_fehlt": "Dafür wird die Nextcloud gebraucht, aber das App-Passwort fehlt. Bitte zuerst unter „Verbindungen“ eingeben.",
     "andere": "Das Album gehört zu einer anderen Nextcloud. Bitte zuerst oben die passende Verbindung wählen.",
-    "weg": "Das Album „{name}“ gibt es in Nextcloud nicht mehr.",
-    "wieder_da": "In Nextcloud gibt es „{alt}“ schon wieder, darum heißt das Album dort weiter „{neu}“.",
+    "weg": "Das Album „{name}“ gibt es in {dienst} nicht mehr.",
+    "wieder_da": "In {dienst} gibt es „{alt}“ schon wieder, darum heißt das Album dort weiter „{neu}“.",
     "nicht_zurueck": "Album „{name}“ nicht zurückbenannt: {fehler}"
   },
   "nc": {
-    "weg": "Das Album gibt es in Nextcloud nicht mehr. Bitte neu einlesen.",
-    "schon_da": "Ein Album mit diesem Namen gibt es in Nextcloud schon.",
-    "nicht_umbenannt": "Nextcloud hat das Album nicht umbenannt."
+    "weg": "Das Album gibt es in {dienst} nicht mehr. Bitte neu einlesen.",
+    "schon_da": "Ein Album mit diesem Namen gibt es in {dienst} schon.",
+    "nicht_umbenannt": "{dienst} hat das Album nicht umbenannt."
+  },
+  "platz_auspacken": {
+    "braucht": "Auspacken und Sicherung brauchen {groesse}, frei sind {frei}.",
+    "reicht_nicht": "Das reicht nicht: {reserve} bleiben immer frei, und jedes Foto wird zusätzlich gesichert."
   }
 }

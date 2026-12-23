@@ -51,5 +51,19 @@
     "kein_export": "No Google Photos export was found here. Choose the unpacked Takeout folder or the folder with the ZIP files.",
     "album_fehlt": "The album “{name}” is not in the export.",
     "zip_unlesbar": "ZIP file cannot be read: {name}"
+  },
+  "zipalben": {
+    "_info": "Albums from ZIP files or folders on the PC (read only)",
+    "quelle_fehlt": "The folder with the album ZIPs does not exist: {pfad}",
+    "keine_alben": "No albums found here. Every ZIP file and every subfolder with photos is an album.",
+    "album_fehlt": "The album “{name}” is not among the album ZIPs.",
+    "zip_unlesbar": "ZIP file not readable: {name}",
+    "umbenennen": "Skipped because the album name is missing: {namen}. Please rename the file to the album's name.",
+    "im_bilderordner": "The folder with the album ZIPs must not be inside the picture folder (or the other way round), otherwise the photos would be compared with themselves. Please choose a separate folder, e.g. in “Downloads”.",
+    "version": "Album ZIPs",
+    "mehrdeutig": {
+      "eins": "1 photo was not matched: the PC has a photo with the same capture time, but not certainly the same image.",
+      "mehr": "{anzahl} photos were not matched: the PC has photos with the same capture time, but not certainly the same images."
+    }
   }
 }

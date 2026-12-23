@@ -25,7 +25,7 @@ tresor.vergessen = lambda ziel=tresor.ZIEL: FACH.pop(ziel, None)
 import Nextcloud_Alben as n                          # noqa: E402
 
 ORDNER, SICHERUNG = r"D:\Nextcloud\Fotos", r"C:\Users\<Benutzer>\Fotiqueta_Sicherung"
-ORDNER_GOOGLE = r"D:\Google Fotos"
+DOWNLOADS = r"C:\Users\<Benutzer>\Downloads"
 DEMO = {"de": {"alben": ("Städtereisen", "Unser Garten", "Wanderungen", "Weihnachten 2025", "Italien/Italien 2024", "Sommerfest"),
               "handy": "Vom Handy", "neu": "Wanderungen Alpen", "alt": "Wandern", "verbindungen": ("Zuhause", "Verein"), "google": ("Urlaub am Meer", "Geburtstag", "Familienfest")},
         "en": {"alben": ("City trips", "Our garden", "Hikes", "Christmas 2025", "Italy/Italy 2024", "Summer party"),
@@ -159,21 +159,40 @@ def eine_sprache(code):
     app.auffrischen()
     warten(root, 1)
     s = app.seiten
+    # Import-Assistent, Schritt 1: Album-ZIPs aus „Downloads“ (seit dem Umbau zu Assistenten, Nutzer 22.12.2026)
+    imp = s["zurueck"]
+    imp.quelle_var.set("onedrive")
+    imp.quelle_art = "onedrive"
+    imp.pfade["onedrive"] = "\n".join(os.path.join(DOWNLOADS, a + ".zip") for a in demo["google"])
+    app.zeige("zurueck")
+    imp.gehe("quelle")
+    aufnehmen(root, "import_quelle")
+    # dieselbe Seite je Quelle: zu jedem Anbieter gehört in der Anleitung ein eigener Abschnitt (Nutzer 23.12.2026)
+    for art, bild_name, pfad in (("takeout", "import_google", os.path.join(DOWNLOADS, "takeout-20261222T101500Z-001.zip")),
+                                 ("icloud", "import_icloud", os.path.join(DOWNLOADS, demo["google"][0] + ".zip")),
+                                 ("eigene", "import_eigene", os.path.join(DOWNLOADS, "Alben"))):
+        imp.pfade[art] = pfad
+        imp.quelle_var.set(art)
+        imp._quelle_gewaehlt()
+        aufnehmen(root, bild_name)
+    imp.quelle_var.set("onedrive")
+    imp._quelle_gewaehlt()
+    # Schritt 3: Alben auswählen
+    z = [album(a, f, 0, True) for a, f in zip(demo["google"], (64, 118, 23))] + [album(demo["alben"][2], 341, 341, True)]
+    for a in z:
+        a["gewaehlt"], a["fertig"] = a is not z[-1], not a["neu"]
+    imp.stand = stand(z, zurueck=True, nur_dort={})
+    imp._plan_melden()
+    imp.gehe("auswahl")
+    app._schilder()
+    aufnehmen(root, "import_auswahl")
+    # Export-Assistent, Schritt 3
     s["hin"].stand = stand([album(*a, fehlt=2 if a is alben_demo[-1] else 0) for a in alben_demo], nur_dort={demo["handy"]: 27})
-    s["hin"].auffrischen()
     s["hin"]._plan_melden()
     app.zeige("hin")
+    s["hin"].gehe("auswahl")
     app._schilder()
-    aufnehmen(root, "seite_fotos_nextcloud")
-    z = [album(*a, zurueck=True) for a in alben_demo[:2]] + [album(demo["handy"], 27, 0, True), album(demo["alben"][2], 341, 341, True)]
-    for a in z:
-        a["gewaehlt"], a["fertig"] = a["name"] == demo["handy"], not a["neu"]
-    s["zurueck"].stand = stand(z, zurueck=True, nur_dort={demo["handy"]: 27})
-    s["zurueck"].auffrischen()
-    s["zurueck"]._plan_melden()
-    app.zeige("zurueck")
-    app._schilder()
-    aufnehmen(root, "seite_nextcloud_fotos")
+    aufnehmen(root, "export_auswahl")
     app.zeige("alben")
     i = next(i for i, a in enumerate(s["alben"].alben) if a["name"] == demo["alben"][2])
     s["alben"].liste.selection_set(str(i))
@@ -209,20 +228,6 @@ def eine_sprache(code):
     t.version.pack_forget()                          # keine Versionsnummer in Bildern (Doku-Regel wie Fotiqueta)
     t.knoepfe()
     aufnehmen(root, "seite_technik")
-    # Google → Fotos (seit 26.12.22): erfundener Takeout-Export, eigener Bilderordner (je Ordner nur ein Dienst)
-    g, _ = app.verbindungen.aufnehmen(None, "Google", r"D:\Takeout\takeout-20261219.zip", "", "", False, art="takeout")
-    g["ordner"] = ORDNER_GOOGLE
-    app.zeige("google")
-    app.ordner.set(ORDNER_GOOGLE)
-    app.verbunden(None)
-    z = [album(a, f, 0, True) for a, f in zip(demo["google"], (64, 118, 23))]
-    for a in z:
-        a["gewaehlt"], a["fertig"] = a is z[0], False
-    s["zurueck"].stand = stand(z, zurueck=True, ordner=ORDNER_GOOGLE, version=None, nur_dort={})
-    s["zurueck"].auffrischen()
-    s["zurueck"]._plan_melden()
-    app._schilder()
-    aufnehmen(root, "seite_google_fotos")
     app._zerstoeren()
 
 

@@ -13,7 +13,9 @@
     "alben": "Alben",
     "sicherungen": "Sicherungen",
     "verbindungen": "Verbindungen",
-    "system": "Technik & System"
+    "system": "Technik & System",
+    "export_assistent": "Export-Assistent",
+    "import_assistent": "Import-Assistent"
   },
   "fotoordner": "Bilderordner",
   "nextcloud": "Verbindung",
@@ -50,7 +52,7 @@
   "verbindung_name": "Verbindung „{name}“.",
   "keine_verbindung": "Keine Verbindung.",
   "schild": {
-    "verbunden": "Nextcloud {version} verbunden",
+    "verbunden": "{dienst} {version} verbunden",
     "fehler": "keine Verbindung",
     "noch_nicht": "noch nicht verbunden",
     "passwort_fehlt": "App-Passwort fehlt",
@@ -60,18 +62,28 @@
     "exiftool": "ExifTool {version}",
     "exiftool_fehlt": "ExifTool fehlt",
     "takeout": "Takeout-Export bereit",
-    "takeout_fehler": "Export nicht lesbar"
+    "takeout_fehler": "Export nicht lesbar",
+    "zipalben": "Album-ZIPs bereit",
+    "zipalben_fehler": "Album-ZIPs nicht lesbar"
   },
   "exiftool_fehlt": "ExifTool fehlt. Ohne ExifTool lassen sich die Album-Tags nicht lesen. Bitte oben mit „Durchsuchen …“ wählen.",
   "programmfehler": "Programmfehler ({art}, {datei} Zeile {zeile}). Bitte schicken Sie ein Bild davon in den Chat.",
   "ordner_belegt": "Dieser Ordner gehört schon zur Verbindung „{name}“. Je Bilderordner arbeitet das Programm nur mit einem Dienst.",
   "dienste": {
     "nextcloud": "Nextcloud",
-    "takeout": "Google Fotos"
+    "takeout": "Google Fotos",
+    "zipalben": "Album-ZIPs",
+    "onedrive": "OneDrive",
+    "icloud": "iCloud",
+    "eigene": "Eigene Alben"
   },
   "dienste_kurz": {
     "nextcloud": "Nextcloud",
-    "takeout": "Google"
+    "takeout": "Google",
+    "zipalben": "Album-ZIPs",
+    "onedrive": "OneDrive",
+    "icloud": "iCloud",
+    "eigene": "Eigene Alben"
   },
   "uebergabe": {
     "oeffnen": "In Fotiqueta öffnen",

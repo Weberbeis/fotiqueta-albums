@@ -6,21 +6,22 @@
     "anmeldung": "Checking sign-in …",
     "suchen": "Searching photos …",
     "lesen": "Reading album tags",
-    "ordner": "Comparing folders in Nextcloud",
-    "alben": "Comparing albums in Nextcloud",
+    "ordner": "Comparing folders in {dienst}",
+    "alben": "Comparing albums in {dienst}",
     "nachzaehlen": "Counting {album} again",
     "alben_lesen": "Reading albums in {dienst}",
     "zuordnen": "Matching photos on the PC",
     "schreiben": "Writing album tags",
     "kontrolle": "Verifying written photos …",
-    "umbenennen": "Renaming album in Nextcloud …",
+    "umbenennen": "Renaming album in {dienst} …",
     "export_lesen": "Reading the Google Takeout export",
-    "warten_fotiqueta": "Fotiqueta is writing to the photos right now – this continues as soon as it is done"
+    "warten_fotiqueta": "Fotiqueta is writing to the photos right now – this continues as soon as it is done",
+    "auspacken": "Unpacking missing photos"
   },
   "grund": {
-    "noch_nicht": "not in Nextcloud yet",
+    "noch_nicht": "not in {dienst} yet",
     "fremd": "belongs to another user",
-    "nicht_im_album": "Nextcloud reports success, but the photo is not in the album",
+    "nicht_im_album": "{dienst} reports success, but the photo is not in the album",
     "weg": "renamed, moved or deleted since the check",
     "nicht_lesbar": "not readable",
     "nicht_im_ordner": "not in the chosen folder",
@@ -31,7 +32,9 @@
     "gesichert": ", backup exists",
     "kontrolle": "Verification: the tags are not in the photo as planned",
     "keine_kontrolle": "written, but verification was not possible ({grund})",
-    "online_ungelesen": "online only, album tag not read"
+    "online_ungelesen": "online only, album tag not read",
+    "mehrdeutig": "same capture time as a photo on the PC, but not certainly the same image – not matched",
+    "format": "File type {endung} gets no album tag (only JPG, PNG, WebP)"
   },
   "name": {
     "leer": "Please enter a name.",
@@ -47,13 +50,17 @@
   "zurueck": {
     "pw_fehlt": "This needs Nextcloud, but the app password is missing. Please enter it under “Connections” first.",
     "andere": "The album belongs to another Nextcloud. Please choose the matching connection at the top first.",
-    "weg": "The album “{name}” no longer exists in Nextcloud.",
-    "wieder_da": "“{alt}” exists again in Nextcloud, so the album there keeps the name “{neu}”.",
+    "weg": "The album “{name}” no longer exists in {dienst}.",
+    "wieder_da": "“{alt}” exists again in {dienst}, so the album there keeps the name “{neu}”.",
     "nicht_zurueck": "Album “{name}” not renamed back: {fehler}"
   },
   "nc": {
-    "weg": "The album no longer exists in Nextcloud. Please read again.",
-    "schon_da": "An album with this name already exists in Nextcloud.",
-    "nicht_umbenannt": "Nextcloud did not rename the album."
+    "weg": "The album no longer exists in {dienst}. Please read again.",
+    "schon_da": "An album with this name already exists in {dienst}.",
+    "nicht_umbenannt": "{dienst} did not rename the album."
+  },
+  "platz_auspacken": {
+    "braucht": "Unpacking and backup need {groesse}; {frei} are free.",
+    "reicht_nicht": "That is not enough: {reserve} always stay free, and every photo is also backed up."
   }
 }

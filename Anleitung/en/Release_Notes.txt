@@ -3,6 +3,44 @@ Fotiqueta Albums – Release notes
 ================================
 
 
+Version 26.12.23
+================
+
+The most important points
+-------------------------
+
+- Import assistant and export assistant: instead of one menu entry per service, two assistants now
+  lead you step by step: choose the source, create the plan, choose albums, write, done. The left
+  side always shows where you are. The import assistant is the start page.
+- Albums from OneDrive, iCloud and any other service: download an album as a ZIP file and give the
+  file the name of the album – the program writes the album tag into your photos. Under “Your own
+  albums” you can also put albums together yourself as a ZIP file or folder. No connection is needed
+  for this.
+- Missing photos come along: photos from the ZIP that are not yet in your picture folder are
+  unpacked into a folder of your choice, one subfolder per album, and get the album tag there.
+  Photos you already have only get the tag – no duplicates.
+- Instructions for every source: step 1 shows what to do for Nextcloud, Google Photos, OneDrive,
+  iCloud and your own albums, and opens the provider's page in the browser if you wish. The manual
+  now consists of separate parts with an overview; each source has a part of its own.
+
+Also
+----
+
+- Photos renamed by Fotiqueta are recognised by capture time, camera and image content. If a photo
+  is not certainly the same, it is neither tagged nor unpacked but listed in the plan.
+- Google export without a connection: you choose the export from takeout.google.com directly in the
+  import assistant.
+- Single ZIP files: if you choose single ZIP files, you have already chosen the albums – the step
+  “Choose albums” is skipped.
+- Before unpacking, the program checks whether there is enough space. Unpacked photos keep the file
+  date from the ZIP.
+- HEIC and other file types that cannot get an album tag are named in the plan.
+- Connections: only Nextcloud can be set up anew. Google connections saved earlier are kept.
+- Picture folder: it is remembered even without a connection.
+- Header and menu: “Albums” stands below “Fotiqueta” with the photo cards from the logo. Without a
+  connection the menu no longer shows a “!”, and instead of a hint window, step 1 offers the setup.
+
+
 Version 26.12.22
 ================
 

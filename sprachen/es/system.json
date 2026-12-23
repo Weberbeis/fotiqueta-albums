@@ -35,5 +35,7 @@
   "exiftool_ok": "ExifTool aplicado.",
   "sicherung_gewaehlt": "Carpeta de copias elegida. Las copias antiguas se quedan en la carpeta anterior.",
   "menue_import": "Mostrar en el menú bajo «Importar»:",
-  "menue_hinweis": "Las entradas desmarcadas solo desaparecen del menú."
+  "menue_hinweis": "Las entradas desmarcadas solo desaparecen del menú.",
+  "menue_export": "Mostrar en el menú bajo «Exportar»:",
+  "menue_einer": "Una entrada se queda siempre en el menú."
 }

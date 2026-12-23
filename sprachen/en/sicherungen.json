@@ -33,7 +33,8 @@
   "vorgang": {
     "zurueck": "Nextcloud → Photos",
     "umbenannt": "“{alt}” renamed to “{neu}”",
-    "zurueck_takeout": "Google Photos → Photos"
+    "zurueck_takeout": "Google Photos → Photos",
+    "zurueck_zipalben": "Album ZIPs → Photos"
   },
   "art": {
     "eigen": "Fotiqueta Albums",
@@ -48,10 +49,10 @@
   "frage": {
     "kopf": "Reset {fotos} to the previous state?",
     "andere": "Changes that other programs have written into these photos since then will be lost.",
-    "nextcloud": "Renamed back in Nextcloud: {namen}.",
+    "nextcloud": "Renamed back in {dienst}: {namen}.",
     "paar": "“{neu}” to “{alt}”",
-    "nextcloud_bleibt": "The albums in Nextcloud stay as they are now.",
-    "hochladen": "Afterwards the Nextcloud client uploads the photos again.",
+    "nextcloud_bleibt": "The albums in {dienst} stay as they are now.",
+    "hochladen": "Afterwards the {dienst} client uploads the photos again.",
     "ja": "Undo"
   },
   "nichts_geaendert": "Nothing was changed.",
@@ -67,7 +68,7 @@
       "mehr": "{anzahl} photos are as they were before."
     },
     "keine_fotos": "No photos on the PC were affected.",
-    "album": "In Nextcloud, “{neu}” is called “{alt}” again.",
+    "album": "In {dienst}, “{neu}” is called “{alt}” again.",
     "angaben": {
       "eins": "Fotiqueta's folder details in 1 folder are as they were before.",
       "mehr": "Fotiqueta's folder details in {anzahl} folders are as they were before."

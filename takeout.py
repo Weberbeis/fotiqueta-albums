@@ -428,6 +428,73 @@ class Takeout:
         except OSError:
             pass                                     # nur eine Abkürzung für später, kein Fehler für den Nutzer
 
+    # ---- Fehlende Fotos auspacken (Import-Assistent, Nutzer 22.12.2026) ---------------------------------------------
+    def _datei(self, kennung):
+        """Foto zu einer ID; das Verzeichnis dazu wird einmal je Einlesen gebaut (nicht bei jedem Aufruf alles absuchen)"""
+        if self._alben is None:
+            self._einlesen()
+        if getattr(self, "_index_von", None) is not self._dateien:
+            self._index, self._index_von = {}, self._dateien
+            for d in self._dateien:
+                self._index.setdefault(d.schluessel, d)
+        return self._index.get(kennung)
+
+    def groesse(self, kennung):
+        """Bytes des Fotos mit dieser ID (0 = unbekannt), für die Platzprüfung vor dem Auspacken"""
+        d = self._datei(kennung)
+        return d.groesse if d is not None else 0
+
+    def auspacken(self, kennung, ziel):
+        """Foto mit dieser ID als Datei ablegen (Ordner werden angelegt). Erst unter einem Hilfsnamen, dann umbenannt:
+        Ein Abbruch hinterlässt keine halbe Datei unter dem richtigen Namen. Eine vorhandene Datei wird nie überschrieben."""
+        d = self._datei(kennung)
+        if d is None:
+            raise db.DienstFehler(T("takeout", "album_fehlt", name=kennung), 404)
+        if os.path.exists(ziel):
+            raise FileExistsError(ziel)
+        os.makedirs(os.path.dirname(ziel), exist_ok=True)
+        teil = ziel + ".teil"
+        try:
+            with d.oeffnen() as q, open(teil, "wb") as z:
+                while block := q.read(PAKET):
+                    z.write(block)
+            os.rename(teil, ziel)
+        finally:
+            if os.path.exists(teil):
+                os.remove(teil)
+        zeit = getattr(d, "mtime", None) or d.zeit   # Dateidatum wie in der Quelle bzw. Aufnahmezeit laut Google
+        if zeit:
+            try:
+                os.utime(ziel, (zeit, zeit))
+            except (OSError, OverflowError, ValueError):
+                pass
+
+    def gehoert(self, pfad, kennung):
+        """Ist die Datei am Ziel schon dieses Foto (früher ausgepackt)? Gemerkte Zuordnung oder gleiche Bytes."""
+        e = self._gemerkt_laden().get(os.path.normcase(os.path.abspath(pfad)))
+        try:
+            if isinstance(e, dict) and e.get("id") == kennung and abs(os.stat(pfad).st_mtime_ns - int(e["zeit"])) <= 15 * 10 ** 8:
+                return True
+        except (OSError, KeyError, TypeError, ValueError):
+            pass
+        d = self._datei(kennung)
+        try:
+            return d is not None and os.path.getsize(pfad) == d.groesse and sha1_datei(pfad) == d.sha1()
+        except OSError:
+            return False
+        finally:
+            self.schliessen()
+
+    def zuordnungen_merken(self, paare):
+        """{Foto am PC: ID} - z. B. nach dem Auspacken, denn mit Album-Tag stimmen die Bytes nicht mehr"""
+        gemerkt = self._gemerkt_laden()
+        for f, kennung in paare.items():
+            try:
+                gemerkt[os.path.normcase(os.path.abspath(f))] = {"id": kennung, "zeit": os.stat(f).st_mtime_ns}
+            except OSError:
+                continue
+        self._gemerkt_sichern(gemerkt)
+
     # ---- Fotos am PC finden -----------------------------------------------------------------------------------------
     def finden(self, fotos, online=(), auswahl=None, weiter=lambda i, n: None, aufrufen=lambda f: f()):
         try:

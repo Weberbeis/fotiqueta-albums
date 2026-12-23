@@ -1,5 +1,7 @@
 """Fotiqueta Albums: Seite „Verbindungen“ - mehrere Verbindungen anlegen, ändern, auswählen und entfernen.
-Dienste: Nextcloud (Server, Benutzer, App-Passwort) und Google Fotos über einen Takeout-Export (nur ein Pfad, nur lesen)."""
+Neu angelegt wird nur Nextcloud (Server, Benutzer, App-Passwort): Google-Exporte und Album-ZIPs wählt man direkt im
+Import-Assistenten, sie brauchen keine Verbindung. Früher gespeicherte Verbindungen zu einem Takeout-Export oder Album-Ordner
+(nur ein Pfad, nur lesen) bleiben gültig und lassen sich ändern und entfernen; ihr Dienst steht dann fest."""
 import os
 import tkinter as tk
 from tkinter import filedialog, ttk
@@ -12,7 +14,7 @@ import uebertragung as ue
 import verbindungen as vb
 
 T = sprache.bereich("verbindungen")
-ARTEN = ("nextcloud", "takeout")
+NEU = ("nextcloud",)                                 # nur dafür gibt es neue Verbindungen
 
 
 class VerbindungenSeite(tk.Frame):
@@ -66,13 +68,16 @@ class VerbindungenSeite(tk.Frame):
                 self.server_titel, self.server_hilfe = l, h
             elif titel != "name":
                 self.nur_nextcloud += [l, e, h]
-        ttk.Label(g, text=T("felder", "art")).grid(row=1, column=0, sticky="w", pady=px(3))
-        self.k_art = ttk.Combobox(g, state="readonly", font=(S.SCHRIFT, 9), values=[T("arten", a) for a in ARTEN])
+        art_titel = ttk.Label(g, text=T("felder", "art"))    # Zeile „Dienst“: nur bei früheren Verbindungen ohne Anmeldung
+        art_titel.grid(row=1, column=0, sticky="w", pady=px(3))
+        self.k_art = ttk.Combobox(g, state="readonly", font=(S.SCHRIFT, 9))
         self.k_art.grid(row=1, column=1, sticky="ew", padx=px(10))
-        self.k_art.bind("<<ComboboxSelected>>", lambda e: self.art.set(ARTEN[self.k_art.current()]))
+        self.k_art.bind("<<ComboboxSelected>>", lambda e: self.art.set(self._arten()[self.k_art.current()]))
         for rad in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
             self.k_art.bind(rad, lambda e: "break")
-        ttk.Label(g, text=T("feld_hilfe", "art"), foreground=S.GRAU).grid(row=1, column=2, sticky="w")
+        art_hilfe = ttk.Label(g, text=T("feld_hilfe", "art"), foreground=S.GRAU)
+        art_hilfe.grid(row=1, column=2, sticky="w")
+        self.art_zeile = (art_titel, self.k_art, art_hilfe)
         self.export_knoepfe = tk.Frame(g, bg=S.KARTE)             # bei Takeout statt der Hilfe neben dem Pfad
         self.k_export_ordner = ttk.Button(self.export_knoepfe, text=T("export_ordner"), command=lambda: self._export_waehlen(False))
         self.k_export_zip = ttk.Button(self.export_knoepfe, text=T("export_zip"), command=lambda: self._export_waehlen(True))
@@ -145,13 +150,28 @@ class VerbindungenSeite(tk.Frame):
         return werte != alt
 
     def _takeout(self):
+        """Dienst ohne Anmeldung (Takeout, Album-ZIPs): nur ein Ordner oder eine ZIP-Datei am PC"""
         return self.art.get() in vb.OHNE_PASSWORT
 
+    def _art_text(self, schluessel, art=None):
+        """Text des Dienstes: „…_zipalben“ bei Album-ZIPs, sonst der Takeout-Text"""
+        return schluessel + "_zipalben" if (art or self.art.get()) == "zipalben" else schluessel
+
+    def _arten(self):
+        """Dienste zur Auswahl: Nextcloud; bei einer früheren Verbindung ohne Anmeldung nur deren Dienst"""
+        return NEU if self.art.get() in NEU else (self.art.get(),)
+
     def _art_zeigen(self):
-        """Felder passend zum Dienst: Nextcloud mit Server, Benutzer und Passwort, Takeout nur mit dem Export"""
-        takeout = self._takeout()
-        self.k_art.current(ARTEN.index(self.art.get()))
-        self.server_titel.configure(text=T("felder", "export" if takeout else "server"))
+        """Felder passend zum Dienst: Nextcloud mit Server, Benutzer und Passwort, Takeout nur mit dem Export, Album-ZIPs nur
+        mit dem Ordner der Alben"""
+        takeout, zips = self._takeout(), self.art.get() == "zipalben"
+        arten = self._arten()
+        self.k_art.configure(values=[T("arten", a) for a in arten])
+        self.k_art.current(arten.index(self.art.get()))
+        for w in self.art_zeile:                     # eine Auswahl mit nur „Nextcloud“ sagt nichts
+            (w.grid if takeout else w.grid_remove)()
+        self.server_titel.configure(text=T("felder", "zipalben" if zips else "export" if takeout else "server"))
+        self.hilfe_text.configure(text=T("hilfe_zipalben" if zips else "hilfe_takeout"))
         for w in self.nur_nextcloud:
             (w.grid_remove if takeout else w.grid)()
         if takeout:
@@ -169,10 +189,11 @@ class VerbindungenSeite(tk.Frame):
         start = self.server.get().strip()
         start = start if os.path.isdir(start) else os.path.dirname(start) if start else os.path.expanduser("~")
         if zip_datei:
-            p = filedialog.askopenfilename(parent=self.app.root, title=T("export_waehlen"), initialdir=start,
+            p = filedialog.askopenfilename(parent=self.app.root, title=T(self._art_text("export_waehlen")), initialdir=start,
                                            filetypes=[("ZIP", "*.zip"), ("*", "*")])
         else:
-            p = filedialog.askdirectory(parent=self.app.root, title=T("export_waehlen"), initialdir=start, mustexist=True)
+            p = filedialog.askdirectory(parent=self.app.root, title=T(self._art_text("export_waehlen")), initialdir=start,
+                                        mustexist=True)
         if p:
             self.server.set(os.path.normpath(p))
 
@@ -218,7 +239,7 @@ class VerbindungenSeite(tk.Frame):
         """Neue Verbindung. art = gleich diesen Dienst vorwählen; danach = Menüeintrag, der nach dem Speichern mit der neuen
         Verbindung gezeigt wird (z. B. „google“, wenn man über „Google → Fotos“ kam)."""
         self._laden(None)
-        if art:
+        if art in NEU:
             self.art.set(art)
         self._danach = danach
         self.felder[1 if art in vb.OHNE_PASSWORT else 0].focus_set()
@@ -267,10 +288,12 @@ class VerbindungenSeite(tk.Frame):
             self.app.verbindung_geaendert(erg[1])
         self._laden(v["id"], meldung=False)
         if art in vb.OHNE_PASSWORT:
-            text = T("gespeichert_takeout", alben=sprache.anzahl("album", len(erg[2])))
+            text = T("gespeichert_zipalben" if art == "zipalben" else "gespeichert_takeout",
+                     alben=sprache.anzahl("album", len(erg[2])))
+            hinweise = list(getattr(erg[0], "hinweise", []))      # z. B. „OneDrive_1_….zip bitte umbenennen“
             if v["id"] != self.app.verbindungen.aktiv_id:
                 text += " " + T("mit_verwenden")
-            return self.meldung.setzen("fertig" if ok else "hinweis", text)
+            return self.meldung.setzen("fertig" if ok and not hinweise else "hinweis", " ".join([text, *hinweise]))
         text = T("gespeichert", version=erg[1], alben=sprache.anzahl("album", len(erg[2])))
         if not ok:
             return self.meldung.setzen("hinweis", text + " " + T("windows_nicht"))
@@ -282,7 +305,7 @@ class VerbindungenSeite(tk.Frame):
     def entfernen(self):
         v = self.app.verbindungen.nach_id(self.kennung)
         if not S.rueckfrage(self.app.root, T("frage", "kopf", name=v["name"]), [
-                ("text", T("frage", "nur_hier")), *([("sicherung", T("frage", "bleiben_takeout"))] if v["art"] in vb.OHNE_PASSWORT else
+                ("text", T("frage", "nur_hier")), *([("sicherung", T("frage", "bleiben_" + v["art"]))] if v["art"] in vb.OHNE_PASSWORT else
                                                     [("sicherung", T("frage", "bleiben")), ("klein", T("frage", "selbst"))])], T("frage", "ja"),
                 knopf="Gefahr.TButton", stufe="gelb"):
             return

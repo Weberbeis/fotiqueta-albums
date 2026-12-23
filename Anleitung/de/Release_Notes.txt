@@ -3,6 +3,47 @@ Fotiqueta Albums – Release-Notes
 ================================
 
 
+Version 26.12.23
+================
+
+Das Wichtigste in Kürze
+-----------------------
+
+- Import-Assistent und Export-Assistent: Statt eines Menüeintrags je Dienst führen jetzt zwei
+  Assistenten Schritt für Schritt: Quelle wählen, Plan erstellen, Alben auswählen, schreiben,
+  fertig. Links steht immer, wo Sie gerade sind. Der Import-Assistent ist die Startseite.
+- Alben aus OneDrive, iCloud und jedem anderen Dienst: Laden Sie ein Album als ZIP-Datei herunter
+  und geben Sie der Datei den Namen des Albums – das Programm schreibt den Album-Tag in Ihre Fotos.
+  Unter „Eigene Alben“ stellen Sie Alben auch selbst als ZIP-Datei oder Ordner zusammen. Eine
+  Verbindung braucht es dafür nicht.
+- Fehlende Fotos kommen mit: Fotos aus der ZIP, die noch nicht in Ihrem Bilderordner liegen, werden
+  in einen Ordner Ihrer Wahl ausgepackt, je Album ein Unterordner, und bekommen dort den Album-Tag.
+  Fotos, die Sie schon haben, bekommen nur den Tag – es entstehen keine Doppelten.
+- Anleitung zu jeder Quelle: Schritt 1 zeigt für Nextcloud, Google Fotos, OneDrive, iCloud und
+  Eigene Alben, was zu tun ist, und öffnet auf Wunsch die Seite des Anbieters im Browser. Die
+  Anleitung besteht jetzt aus einzelnen Teilen mit einer Übersicht; zu jeder Quelle gibt es einen
+  eigenen.
+
+Außerdem
+--------
+
+- Von Fotiqueta umbenannte Fotos erkennt der Import an Aufnahmezeit, Kamera und Bildinhalt wieder.
+  Ist ein Foto nicht sicher dasselbe, wird es weder getaggt noch ausgepackt, sondern im Plan
+  genannt.
+- Google-Export ohne Verbindung: Den Export von takeout.google.com wählen Sie direkt im
+  Import-Assistenten.
+- Einzelne ZIP-Dateien: Wer einzelne ZIP-Dateien wählt, hat die Alben schon gewählt – der Schritt
+  „Alben auswählen“ entfällt.
+- Vor dem Auspacken prüft das Programm, ob der Platz reicht. Ausgepackte Fotos behalten das
+  Dateidatum aus der ZIP.
+- HEIC und andere Dateiarten, die keinen Album-Tag bekommen können, nennt der Plan beim Namen.
+- Verbindungen: Neu einrichten lässt sich nur noch Nextcloud. Früher gespeicherte
+  Google-Verbindungen bleiben erhalten.
+- Bilderordner: Er bleibt auch ohne Verbindung gemerkt.
+- Kopf und Menü: „Albums“ steht mit den Fotokarten aus dem Logo unter „Fotiqueta“. Ohne Verbindung
+  zeigt das Menü kein „!“ mehr, und statt eines Hinweisfensters bietet Schritt 1 die Einrichtung an.
+
+
 Version 26.12.22
 ================
 

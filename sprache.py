@@ -119,12 +119,20 @@ def fuellen(vorlage, **werte):
         return vorlage
 
 
+def dienst_jetzt():
+    """Name des gewählten Fotodienstes für {dienst}, wenn der Aufruf keinen nennt. Das Hauptfenster ersetzt das."""
+    return "Nextcloud"
+
+
 def text(*pfad, **werte):
-    """Text unter pfad mit Platzhaltern {name}. {"eins", "mehr"}: anzahl=… wählt die Form; ganze Zahlen mit Tausenderzeichen."""
+    """Text unter pfad mit Platzhaltern {name}. {"eins", "mehr"}: anzahl=… wählt die Form; ganze Zahlen mit Tausenderzeichen.
+    {dienst} ohne Angabe = der gewählte Dienst (Nextcloud, Google Fotos …)."""
     wert = eintrag(*pfad)
     anzahl = werte.get("anzahl")
     if isinstance(wert, dict) and isinstance(wert.get("eins"), str) and isinstance(wert.get("mehr"), str):
         wert = wert["eins"] if anzahl == 1 else wert["mehr"]
+    if isinstance(wert, str) and "{dienst}" in wert and "dienst" not in werte:
+        werte["dienst"] = dienst_jetzt()
     for name, w in list(werte.items()):
         if isinstance(w, int) and not isinstance(w, bool):
             werte[name] = zahl(w)

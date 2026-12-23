@@ -2,21 +2,22 @@
 
 # Fotiqueta Albums
 
-Gleicht die Album-Tags in Ihren Fotos mit den Alben in Ihrer Nextcloud ab und übernimmt Alben aus Google Fotos. Ergänzung zu
+Holt Ihre Alben aus Nextcloud, Google Fotos, OneDrive, iCloud und anderen Diensten als Album-Tag in die Fotos – damit gehören sie Ihnen – und legt sie bei Bedarf in Nextcloud an. Ergänzung zu
 [Fotiqueta](https://github.com/Weberbeis/fotiqueta), läuft aber auch ohne.
 
 > Eigenständiges Programm, nicht Teil von Fotiqueta und nicht mit der Nextcloud GmbH verbunden. „Nextcloud“ ist eine Marke der Nextcloud GmbH.
 
-**[Anleitung](Anleitung/de/Anleitung.md)** · [Neuigkeiten](Anleitung/de/Release_Notes.md) · [Herunterladen](https://github.com/Weberbeis/fotiqueta-albums/releases)
+**[Anleitung](Anleitung/de/00_Uebersicht.md)** · [Neuigkeiten](Anleitung/de/Release_Notes.md) · [Herunterladen](https://github.com/Weberbeis/fotiqueta-albums/releases)
 
-![Fotos → Nextcloud](docs/bilder/seite_fotos_nextcloud.png)
+![Import-Assistent](docs/bilder/import_quelle.png)
 
 ## Was es kann
 
-- **Fotos → Nextcloud:** Legt aus Album-Tags wie `Album/Städtereisen` Alben in Nextcloud an. Die Fotos werden nur verknüpft, nicht
-  kopiert, und am PC nicht verändert.
-- **Nextcloud → Fotos:** Schreibt Alben, die es nur in Nextcloud gibt, als Album-Tag in die Fotos.
-- **Google → Fotos:** Übernimmt Alben aus einem Google-Takeout-Export als Album-Tag in die Fotos. Es wird nur gelesen.
+- **Import-Assistent:** Alben aus Nextcloud, einem Google-Takeout-Export oder Album-ZIPs (z. B. von OneDrive oder iCloud
+  heruntergeladen, oder selbst gepackt) kommen als Album-Tag wie `Album/Städtereisen` in die Fotos. Fehlende Fotos werden in einen
+  wählbaren Ordner ausgepackt. Auch von Fotiqueta umbenannte Fotos werden gefunden.
+- **Export-Assistent:** Legt aus den Album-Tags Alben in Nextcloud an. Die Fotos werden nur verknüpft, nicht kopiert, und am PC
+  nicht verändert.
 - **Mit Fotiqueta zusammen:** Beide Programme spielen sich einen Bilderordner zu. Zugangsdaten bleiben in Fotiqueta Albums.
 - **Alben:** Alle Alben ansehen und umbenennen, in Nextcloud und in den Fotos zugleich.
 - **Sicherungen:** Vor jeder Änderung an Fotos wird gesichert. Jeder Lauf lässt sich rückgängig machen.
@@ -27,8 +28,8 @@ Gleicht die Album-Tags in Ihren Fotos mit den Alben in Ihrer Nextcloud ab und ü
 
 - Windows 10 oder 11, für den Start aus dem Quellcode Python 3.14
 - [ExifTool](https://exiftool.org)
-- Nextcloud mit der App „Fotos“ (getestet mit Version 34)
-- Der Bilderordner liegt im Ordner des Nextcloud-Clients, die Fotos sind hochgeladen.
+- Nur für Abgleiche mit Nextcloud: Nextcloud mit der App „Fotos“ (getestet mit Version 34); der Bilderordner liegt im Ordner
+  des Nextcloud-Clients, die Fotos sind hochgeladen. Für Google-Exporte und Album-ZIPs braucht es keinen Dienst.
 
 ## Start
 

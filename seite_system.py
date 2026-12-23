@@ -13,7 +13,9 @@ import verknuepfung
 
 T = sprache.bereich("system")
 VERKNUEPFUNGEN = {"Desktop": "desktop", "Startmenü": "startmenue"}     # Name in verknuepfung.py -> Schlüssel der Texte
-AUSBLENDBAR = ("zurueck", "google")      # Import-Einträge, die man im Menü abwählen kann (Nutzer 21.12.2026)
+# Abgleich-Einträge, die man im Menü abwählen kann (Nutzer 21.12.2026 Import, 22.12.2026 auch Export); einer bleibt immer
+AUSBLENDBAR = ("zurueck", "hin")
+GRUPPEN = (("menue_import", ("zurueck",)), ("menue_export", ("hin",)))
 
 
 class SystemSeite(tk.Frame):
@@ -67,16 +69,19 @@ class SystemSeite(tk.Frame):
             b.pack(side="left", padx=(0, px(6)))
             self.k_verknuepfung[name] = b
         # Nutzer 21.12.2026: Import-Einträge, die man nie verwendet, im Menü ausblenden
-        r = tk.Frame(k.innen, bg=S.KARTE)
-        r.pack(fill="x", pady=(px(8), 0))
-        ttk.Label(r, text=T("menue_import")).pack(side="left", padx=(0, px(10)))
         self.menue_an = {}
-        for schl in AUSBLENDBAR:
-            var = tk.BooleanVar(self, value=schl not in self.app.menue_aus())
-            ttk.Checkbutton(r, text=self.app._menuetitel(schl), variable=var,
-                            command=self.menue_gewaehlt).pack(side="left", padx=(0, px(14)))
-            self.menue_an[schl] = var
-        ttk.Label(r, text=T("menue_hinweis"), foreground=S.GRAU).pack(side="left", padx=px(4))
+        m = tk.Frame(k.innen, bg=S.KARTE)                  # eine Tabelle: die Spalte der Beschriftung passt sich der Sprache an
+        m.pack(fill="x", pady=(px(8), 0))
+        for zeile, (text, schluessel) in enumerate(GRUPPEN):
+            ttk.Label(m, text=T(text)).grid(row=zeile, column=0, sticky="w", padx=(0, px(10)), pady=px(2))
+            r = tk.Frame(m, bg=S.KARTE)
+            r.grid(row=zeile, column=1, sticky="w")
+            for schl in schluessel:
+                var = tk.BooleanVar(self, value=schl not in self.app.menue_aus())
+                ttk.Checkbutton(r, text=self.app._menuetitel(schl), variable=var,
+                                command=lambda s_=schl: self.menue_gewaehlt(s_)).pack(side="left", padx=(0, px(14)))
+                self.menue_an[schl] = var
+        ttk.Label(k.innen, text=T("menue_hinweis"), foreground=S.GRAU).pack(anchor="w", pady=(px(4), 0))
         self.hinweis = tk.Label(k.innen, font=(S.SCHRIFT, 9), fg=S.GRAU, bg=S.KARTE, anchor="w", justify="left")
         self.hinweis.pack(fill="x", pady=(px(8), 0))
         self.version = tk.Label(k.innen, text=T("version", version=ue.VERSION.split()[-1]), font=(S.SCHRIFT, 9), fg=S.GRAU, bg=S.KARTE, anchor="w")
@@ -134,9 +139,14 @@ class SystemSeite(tk.Frame):
             self.app.seiten["sicherungen"].einlesen()
 
     # ---- Menü (Nutzer 21.12.2026) ----------------------------------------------------------------------------------
-    def menue_gewaehlt(self):
-        """Abgewählte Import-Einträge merken und das Menü anpassen. Verbindungen bleiben erhalten."""
+    def menue_gewaehlt(self, zuletzt=None):
+        """Abgewählte Abgleich-Einträge merken und das Menü anpassen. Verbindungen bleiben erhalten. Der letzte
+        sichtbare Eintrag lässt sich nicht abwählen (sein Häkchen kommt wieder)."""
         aus = [schl for schl, var in self.menue_an.items() if not var.get()]
+        if len(aus) == len(self.menue_an):
+            self.menue_an[zuletzt or AUSBLENDBAR[0]].set(True)
+            aus.remove(zuletzt or AUSBLENDBAR[0])
+            self.hinweis.configure(text=T("menue_einer"), fg=S.GRAU)
         if not merker.merken("menue_aus", aus):
             self.hinweis.configure(text=sprache.text("haupt", "nicht_gespeichert"), fg=S.ROT)
         self.app.menue_anpassen()

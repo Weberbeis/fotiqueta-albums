@@ -3,7 +3,7 @@
   "alle": "Select all",
   "keine": "Clear selection",
   "hilfe": {
-    "hin": "The album name is the last level of the album tag: “Venezuela › Venezuela 2019” becomes “Venezuela 2019”. Nextcloud only links the photos to the album, no copies are made. If a tag is removed later, the photo still stays in the Nextcloud album.",
+    "hin": "The album name is the last level of the album tag: “Venezuela › Venezuela 2019” becomes “Venezuela 2019”. {dienst} only links the photos to the album, no copies are made. If a tag is removed later, the photo still stays in the {dienst} album.",
     "zurueck": "For albums you created in {dienst} or on your phone: the program writes the album tag “Album/Name” into the photos on your PC, just like Fotiqueta. Tags are only added, none are removed, and the file date stays the same."
   },
   "hin": {
@@ -20,7 +20,7 @@
     "da": "already tagged",
     "unter": "Writes albums from {dienst} as album tags into your photos. Every photo is backed up first."
   },
-  "info": "Continue with “Check”. Checking only reads.",
+  "info": "Continue with “Create plan”. It is only read.",
   "karte": "Albums",
   "spalten": {
     "album": "Album",
@@ -70,7 +70,7 @@
     "nimmt": "“Transfer” adds {fotos} to {alben}. Click a row to deselect or select an album.",
     "keins_gewaehlt": "No album selected. Click a row to select it.",
     "nichts": "Nothing to transfer.",
-    "alles_da": "Everything is already in Nextcloud. There is nothing to transfer.",
+    "alles_da": "Everything is already in {dienst}. There is nothing to transfer.",
     "nicht": {
       "eins": "1 photo cannot be transferred, see “Show skipped”.",
       "mehr": "{anzahl} photos cannot be transferred, see “Show skipped”."
@@ -87,13 +87,14 @@
     "kopf": "Write album tag into {fotos}?",
     "alben": "Albums: {namen}",
     "sicherung": "Every photo is backed up first. You can undo it on the “Backups” page.",
-    "fotiqueta": "Fotiqueta should not write at the same time. Afterwards the Nextcloud client uploads the photos again.",
-    "ja": "Write into photos"
+    "fotiqueta": "Fotiqueta should not write at the same time. Afterwards the {dienst} client uploads the photos again.",
+    "ja": "Write into photos",
+    "fotiqueta_kurz": "Fotiqueta should not write at the same time."
   },
   "geschrieben": "{tags} written and verified.",
   "rueckgaengig": "Undo on the “Backups” page.",
   "uebrige": "The other photos were not changed.",
-  "aufgenommen": "{fotos} added to {alben} and counted again in Nextcloud.",
+  "aufgenommen": "{fotos} added to {alben} and counted again in {dienst}.",
   "nicht_fertig": "The transfer is not finished. “Check” shows what is still missing; nothing is added twice.",
   "abgebrochen": "Cancelled",
   "gestoppt_text": "Stopped. {text} The same button continues with the rest.",
@@ -108,10 +109,132 @@
     "kopf": "Skipped photos",
     "karte": "{eintraege} not transferred",
     "zurueck": "“Not in the chosen folder”: choose the folder that contains all photos as the picture folder.",
-    "hin": "If a photo is not in Nextcloud yet, wait for the upload and then check again.",
+    "hin": "If a photo is not in {dienst} yet, wait for the upload and then check again.",
     "foto": "Photo (in the chosen folder)",
     "album": "Album",
     "grund": "Reason"
   },
-  "nur_lesen": "The program only reads from {dienst}; it cannot create albums there. For this connection, use “{zurueck}”."
+  "nur_lesen": "The program only reads from {dienst}; it cannot create albums there. For this connection, use “{zurueck}”.",
+  "assistent": {
+    "titel_zurueck": "Import assistant",
+    "unter_zurueck": "Brings albums from Nextcloud, a Google Photos export or album ZIPs into your photos as album tags. Every photo is backed up first.",
+    "titel_hin": "Export assistant",
+    "unter_hin": "Creates albums in Nextcloud from the album tags of your photos. Your photos stay unchanged.",
+    "ablauf": "Steps",
+    "schritt_von": "Step {nr} of {n}",
+    "schritte": {
+      "quelle": {
+        "kurz": "Choose source",
+        "titel": "Where do the albums come from?",
+        "text": "Choose where the albums are read from. It is only read – nothing changes at the source."
+      },
+      "ziel": {
+        "kurz": "Choose target",
+        "titel": "Where should the albums go?",
+        "text": "Choose the Nextcloud in which albums are created from the album tags of your photos."
+      },
+      "plan": {
+        "kurz": "Create plan",
+        "titel": "Create plan",
+        "text": "The program reads the albums and looks for the matching photos in your picture folder. Nothing changes yet."
+      },
+      "auswahl": {
+        "kurz": "Select albums",
+        "titel": "Select albums",
+        "text": "Tick or untick: only ticked albums are taken over. Grey = nothing to do, yellow = photos missing."
+      },
+      "schreiben_zurueck": {
+        "kurz": "Write album tags",
+        "titel": "Write album tags into the photos",
+        "text": "After you confirm, every affected photo is backed up and gets the album tag. You can undo this under “Backups”."
+      },
+      "schreiben_hin": {
+        "kurz": "Create albums",
+        "titel": "Create albums in Nextcloud",
+        "text": "Creates the selected albums in Nextcloud and adds the photos. Your photos on the PC stay unchanged; nothing is deleted."
+      },
+      "fertig": {
+        "kurz": "Done",
+        "titel": "Done",
+        "text": "This is how the run ended."
+      }
+    },
+    "quellen": {
+      "nextcloud": "Nextcloud",
+      "takeout": "Google Photos (Takeout export)",
+      "onedrive": "OneDrive (download album as ZIP)",
+      "icloud": "iCloud Photos (download album as ZIP)",
+      "eigene": "Your own albums (ZIP files or folders)"
+    },
+    "quellen_kurz": {
+      "nextcloud": "Nextcloud",
+      "takeout": "Google Photos",
+      "onedrive": "OneDrive",
+      "icloud": "iCloud",
+      "eigene": "Own albums"
+    },
+    "quellen_hilfe": {
+      "takeout": "Export “Google Photos” at takeout.google.com; choose the unpacked folder or the ZIP file here.",
+      "onedrive": "An album downloaded at onedrive.com; the name of the ZIP file is the album name.",
+      "icloud": "An album downloaded at icloud.com (“Unmodified original”); the name of the ZIP file is the album name.",
+      "eigene": "Every ZIP file is an album; its name is the album name (with a folder, every subfolder too). The photos in it must be the same files as in the picture folder."
+    },
+    "waehlen": {
+      "takeout": "Choose Google Photos export",
+      "onedrive": "Choose OneDrive albums (ZIP)",
+      "icloud": "Choose iCloud albums (ZIP)",
+      "eigene": "Choose your own albums"
+    },
+    "knoepfe": {
+      "weiter": "Next  →",
+      "zurueck": "←  Back",
+      "plan": "Create plan",
+      "neu": "New run",
+      "sicherungen": "Undo …",
+      "ordner": "Folder …",
+      "zip": "ZIP file …",
+      "zips": "ZIP files …",
+      "einrichten": "Set up connection …",
+      "verwalten": "Connections …"
+    },
+    "leer": "nothing chosen yet",
+    "nc_waehlen": "Choose connection",
+    "und_weitere": "and {anzahl} more",
+    "ordner_ziel": "The album tags go into the photos in the picture folder {ordner} (can be changed above).",
+    "ordner_quelle": "The album tags are read from the picture folder {ordner} (can be changed above).",
+    "kein_ordner": "Please choose the picture folder above first.",
+    "plan_von": "Source: {quelle}\nPicture folder: {ordner}",
+    "plan_nach": "Target: {quelle}\nPicture folder: {ordner}",
+    "info": {
+      "plan": "{alben}, {fotos}",
+      "auswahl": "{alben} selected",
+      "vorab": "chosen with the ZIP file in step 1"
+    },
+    "auspacken_nach": "Missing photos to:",
+    "auspacken_standard": "Album import",
+    "auspacken_hilfe": "Photos from the source that are not yet in the picture folder are unpacked here when writing – one subfolder per album – and get the album tag there. Photos already in the picture folder only get the tag (no duplicates). Another drive is possible too.",
+    "auspacken_waehlen": "Choose folder for missing photos",
+    "auspacken_plan": "{fotos} are missing in the picture folder and will be unpacked to {ziel} (one subfolder per album).",
+    "auspacken_frage": "{fotos} are unpacked to {ziel} first.",
+    "ausgepackt": "{fotos} unpacked to {ziel}.",
+    "so_gehts": {
+      "nextcloud": "How it works with Nextcloud:\n1. Choose your connection below. If there is none yet, set it up with “Set up connection …” – you need the address of your Nextcloud, your user name and an app password.\n2. Click “Next”. The program reads the albums you created in Nextcloud or on your phone and shows what it would do.\n3. Only after you confirm does each photo on the PC get the album tag. Nothing changes in Nextcloud.",
+      "takeout": "How it works with Google Photos:\n1. Open takeout.google.com and sign in. Click “Deselect all” and tick only “Google Photos”.\n2. Click “Next step” and then “Create export”. Google sends you an email when the export is ready – this can take hours.\n3. Download all ZIP files via the link in the email. If there are several, put them all into a folder of their own.\n4. Choose the file here with “ZIP file …” or the folder with all parts with “Folder …”. You do not need to unpack anything.",
+      "onedrive": "How it works with OneDrive:\n1. Open onedrive.com, sign in, go to “Photos” on the left and then “Albums” at the top.\n2. Open the album. Tick one photo and press Ctrl+A – this selects all photos of the album.\n3. Click “Download” at the top. Your “Downloads” folder then holds a file like “OneDrive_1_22-12-2026.zip”.\n4. Rename the file to what the album should be called, for example “Seaside holiday.zip”. The file name becomes the album name.\n5. Choose the file here with “ZIP files …”. It may stay in “Downloads”; you do not need to unpack it.\nRepeat steps 2 to 4 for each further album; you can then choose all ZIP files at once.",
+      "icloud": "How it works with iCloud:\n1. Open icloud.com/photos and sign in with your Apple Account.\n2. Click the album under “Albums” on the left.\n3. Click one photo and press Ctrl+A – this selects all photos of the album (1000 at most at a time).\n4. Click the download symbol (cloud with arrow) at the top right. The three dots next to it let you choose “Unmodified Original”.\n5. Your “Downloads” folder then holds “iCloud Photos.zip”. Rename the file to what the album should be called, for example “Seaside holiday.zip”.\n6. Choose the file here with “ZIP files …”. It may stay in “Downloads”; you do not need to unpack it.\nNote: JPG, PNG and WebP get an album tag. The program reports photos in HEIC format as skipped.",
+      "eigene": "How it works with your own albums:\n1. In Explorer, select the photos that should form an album (Ctrl+click for single ones, Ctrl+A for all in the folder).\n2. Right-click the selection and choose “Compress to” › “ZIP file”. You can also simply copy the photos into a folder.\n3. Rename the ZIP file or the folder to what the album should be called.\n4. Choose one or more ZIP files here with “ZIP files …” – or with “Folder …” a folder in which every ZIP file and every subfolder is an album. This folder must not be inside the picture folder.\nThis also lets you take albums along from services not listed here, or from an old PC.",
+      "export_nextcloud": "How it works:\n1. Choose the connection to your Nextcloud below and click “Next”.\n2. The program reads the album tags of your photos and shows which albums it would create or extend in Nextcloud.\n3. The albums are only created after you confirm. The photos are merely linked there – nothing changes on the PC, and nothing is deleted."
+    },
+    "anleitung_link": "Open the detailed manual (F1)",
+    "gewaehlt": "Chosen:",
+    "alben_liste": "Albums: {namen}",
+    "kein_platz": "Not enough space to unpack",
+    "fehlt": {
+      "verbindung": "First choose or set up a connection.",
+      "datei": "First choose the ZIP file or the folder under “Chosen:”.",
+      "ziel": "The folder for missing photos must not be where the album ZIPs are. Please choose another one."
+    },
+    "browser_link": "Open in browser: {adresse}",
+    "so_gehts_link": "How it works …"
+  }
 }

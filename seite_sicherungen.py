@@ -29,7 +29,7 @@ def vorgang_text(x):
         return T("vorgang", "umbenannt", alt=n["alt"], neu=n["neu"])
     if m:
         return T("vorgang", "umbenannt", alt=m[1], neu=m[2])
-    gespeichert = {"Nextcloud → Fotos": "zurueck", "Google Fotos → Fotos": "zurueck_takeout"}      # uebertragung.VORGANG_ZURUECK
+    gespeichert = {"Nextcloud → Fotos": "zurueck", "Album-ZIPs → Fotos": "zurueck_zipalben", "Google Fotos → Fotos": "zurueck_takeout"}      # uebertragung.VORGANG_ZURUECK
     return T("vorgang", gespeichert[x["vorgang"]]) if x["vorgang"] in gespeichert else x["vorgang"]
 
 

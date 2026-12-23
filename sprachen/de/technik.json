@@ -51,5 +51,19 @@
     "kein_export": "Hier wurde kein Google-Fotos-Export gefunden. Wählen Sie den entpackten Takeout-Ordner oder den Ordner mit den ZIP-Dateien.",
     "album_fehlt": "Das Album „{name}“ ist nicht im Export.",
     "zip_unlesbar": "ZIP-Datei nicht lesbar: {name}"
+  },
+  "zipalben": {
+    "_info": "Alben aus ZIP-Dateien oder Ordnern am PC (nur lesen)",
+    "quelle_fehlt": "Den Ordner mit den Album-ZIPs gibt es nicht: {pfad}",
+    "keine_alben": "Hier wurden keine Alben gefunden. Jede ZIP-Datei und jeder Unterordner mit Fotos ist ein Album.",
+    "album_fehlt": "Das Album „{name}“ ist nicht unter den Album-ZIPs.",
+    "zip_unlesbar": "ZIP-Datei nicht lesbar: {name}",
+    "umbenennen": "Übergangen, weil der Albumname fehlt: {namen}. Bitte die Datei so umbenennen, wie das Album heißen soll.",
+    "im_bilderordner": "Der Ordner mit den Album-ZIPs darf nicht im Bilderordner liegen (und umgekehrt), sonst würden die Fotos mit sich selbst verglichen. Bitte einen eigenen Ordner wählen, z. B. in „Downloads“.",
+    "version": "Album-ZIPs",
+    "mehrdeutig": {
+      "eins": "1 Foto wurde nicht zugeordnet: Am PC gibt es ein Foto mit derselben Aufnahmezeit, aber nicht sicher dasselbe Bild.",
+      "mehr": "{anzahl} Fotos wurden nicht zugeordnet: Am PC gibt es Fotos mit derselben Aufnahmezeit, aber nicht sicher dieselben Bilder."
+    }
   }
 }

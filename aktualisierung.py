@@ -8,13 +8,17 @@ import urllib.request
 
 import sprache
 
-VERSION = "26.12.22"
+VERSION = "26.12.23"
 PROJEKT = "https://github.com/Weberbeis/fotiqueta-albums"
-ORDNER = "Anleitung"                                 # Anleitung\<Sprache>\Anleitung.pdf, wie in Fotiqueta (Anleitung\en\…)
+ORDNER = "Anleitung"                                 # Anleitung\<Sprache>\00_Uebersicht.pdf und Teile, wie in Fotiqueta
+# Teil der Anleitung je Quelle des Import-Assistenten (Nutzer 23.12.2026: Doku in Teilen, zu jedem Anbieter ein eigener)
+TEILE = {"nextcloud": "04_Nextcloud", "takeout": "05_Google_Fotos", "onedrive": "06_OneDrive", "icloud": "07_iCloud",
+         "eigene": "08_Eigene_Alben", "import": "03_Import-Assistent", "export": "09_Export-Assistent"}
 
 
-def anleitung():
-    return "Anleitung.pdf"
+def anleitung(teil=None):
+    """Datei der Anleitung: die Übersicht aller Teile oder der Teil zu einer Quelle bzw. einem Assistenten"""
+    return TEILE.get(teil, "00_Uebersicht") + ".pdf"
 
 
 def neuigkeiten():

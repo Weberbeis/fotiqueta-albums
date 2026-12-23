@@ -11,7 +11,7 @@ import nc_schnittstelle as nc
 import tresor
 
 FELDER = ("id", "name", "server", "benutzer", "ordner", "art")
-OHNE_PASSWORT = {"takeout"}                          # Dienste ohne Anmeldung (nur ein Export auf dem PC)
+OHNE_PASSWORT = {"takeout", "zipalben"}              # Dienste ohne Anmeldung (nur Dateien auf dem PC)
 
 
 class Verbindungen:

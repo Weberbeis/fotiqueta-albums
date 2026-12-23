@@ -1,4 +1,4 @@
-"""Fotiqueta Albums: Anleitung\\<Sprache>\\Anleitung.md -> PDF mit Microsoft Edge (headless), Aussehen wie Fotiqueta.
+"""Fotiqueta Albums: Anleitung\\<Sprache>\\00_Uebersicht.md und die Teile 01_… -> je ein PDF mit Microsoft Edge (headless), Aussehen wie Fotiqueta.
 
 CSS, Markdown-Umwandlung und Link-Korrektur sind KOPIERT aus Desktop\\Foto_tagger_Werkzeuge\\pdf_bauen.py (Stand 18.12.2026, nicht
 importiert). Dazu: Bilder als Zeile „![Unterschrift](../../docs/bilder/x.png)“ mit Bildunterschrift; Fußtext = Titel; keine Version.
@@ -224,30 +224,41 @@ def bilder_einsetzen(text, ordner):
     return re.sub(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", ersetzen, text, flags=re.M), bilder
 
 
-def baue(sprache):
+def teile(sprache):
+    """Die Teile der Anleitung einer Sprache: 00_Uebersicht.md, 01_….md … (nicht die Release-Notes, nicht der Verweis Anleitung.md)"""
     ordner = os.path.join(PROJEKT, "Anleitung", sprache)
-    md = os.path.join(ordner, "Anleitung.md")
-    text = open(md, encoding="utf-8-sig").read()
-    titel = re.search(r"^# (.+)$", text, re.M).group(1).strip()
-    text, bilder = bilder_einsetzen(text, ordner)
-    body = md_zu_html(text, False)
-    for i, b in enumerate(bilder):
-        body = body.replace(f"<p>BILD{i}ENDE</p>", b).replace(f"BILD{i}ENDE", b)
-    doc = (f"<!doctype html><html lang='{sprache}'><head><meta charset='utf-8'><title>{html.escape(titel)}</title>"
-           f"<style>{CSS}</style></head><body>{body}<div class='fuss'>{html.escape(titel)}</div></body></html>")
+    return sorted(n[:-3] for n in os.listdir(ordner) if re.fullmatch(r"\d\d_[\w-]+\.md", n))
+
+
+def baue(sprache):
+    """Jeder Teil wird ein eigenes PDF; Verweise „x.md“ zwischen den Teilen zeigen danach auf „x.pdf“ im selben Ordner."""
+    ordner = os.path.join(PROJEKT, "Anleitung", sprache)
     wurzel = tempfile.mkdtemp()
     html_ordner = os.path.join(wurzel, sprache)
     os.makedirs(html_ordner, exist_ok=True)
-    tmp = os.path.join(html_ordner, "doku.html")
-    open(tmp, "w", encoding="utf-8").write(doc)
-    ziel = os.path.join(ordner, "Anleitung.pdf")
-    profil = tempfile.mkdtemp()
-    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={profil}",
-                    f"--print-to-pdf={ziel}", "file:///" + tmp.replace("\\", "/")], check=True, timeout=180, capture_output=True)
-    links_relativ(ziel, wurzel, html_ordner)
-    roh = open(ziel, "rb").read()
     benutzer = os.path.basename(os.path.expanduser("~")).encode("utf-8")
-    print(sprache, round(len(roh) / 1024), "KB", "ACHTUNG file:" if b"file:" in roh else "", "ACHTUNG Benutzername" if benutzer in roh else "")
+    for name in teile(sprache):
+        text = open(os.path.join(ordner, name + ".md"), encoding="utf-8-sig").read()
+        titel = re.search(r"^# (.+)$", text, re.M).group(1).strip()
+        text, bilder = bilder_einsetzen(text, ordner)
+        body = md_zu_html(text, False)
+        for i, b in enumerate(bilder):
+            body = body.replace(f"<p>BILD{i}ENDE</p>", b).replace(f"BILD{i}ENDE", b)
+        doc = (f"<!doctype html><html lang='{sprache}'><head><meta charset='utf-8'><title>{html.escape(titel)}</title>"
+               f"<style>{CSS}</style></head><body>{body}<div class='fuss'>{html.escape(titel)}</div></body></html>")
+        tmp = os.path.join(html_ordner, name + ".html")
+        open(tmp, "w", encoding="utf-8").write(doc)
+        ziel = os.path.join(ordner, name + ".pdf")
+        profil = tempfile.mkdtemp()
+        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={profil}",
+                        f"--print-to-pdf={ziel}", "file:///" + tmp.replace("\\", "/")], check=True, timeout=180, capture_output=True)
+        links_relativ(ziel, wurzel, html_ordner)
+        roh = open(ziel, "rb").read()
+        print(sprache, name, round(len(roh) / 1024), "KB", "ACHTUNG file:" if b"file:" in roh else "",
+              "ACHTUNG Benutzername" if benutzer in roh else "")
+    alt = os.path.join(ordner, "Anleitung.pdf")              # die frühere Gesamtanleitung
+    if os.path.exists(alt):
+        os.remove(alt)
 
 
 if __name__ == "__main__":

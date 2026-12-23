@@ -35,5 +35,7 @@
   "exiftool_ok": "ExifTool übernommen.",
   "sicherung_gewaehlt": "Sicherungsordner gewählt. Alte Sicherungen bleiben im bisherigen Ordner.",
   "menue_import": "Im Menü unter „Import“ zeigen:",
-  "menue_hinweis": "Abgewählte Einträge verschwinden nur aus dem Menü."
+  "menue_hinweis": "Abgewählte Einträge verschwinden nur aus dem Menü.",
+  "menue_export": "Im Menü unter „Export“ zeigen:",
+  "menue_einer": "Ein Eintrag bleibt immer im Menü."
 }

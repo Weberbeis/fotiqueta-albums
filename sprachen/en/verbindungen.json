@@ -3,7 +3,7 @@
   "hilfe": "You create the app password in Nextcloud under Settings › Security. The user name is the one Nextcloud shows there with the app password. Your normal Nextcloud password is never needed here.",
   "hilfe_merken": "Windows stores the app password encrypted in its Credential Manager, bound to your Windows account. Without the tick it only applies until you close the program.",
   "titel": "Connections",
-  "unter": "Set up which photo service the program works with: Nextcloud or Google Photos. Several are possible, one per picture folder.",
+  "unter": "Set up the connection to your Nextcloud here. Several are possible, one per picture folder. Google exports and album ZIPs need no connection: you choose them in the import assistant.",
   "gespeichert_karte": "Saved connections",
   "spalten": {
     "name": "Name",
@@ -22,14 +22,15 @@
     "benutzer": "User name:",
     "passwort": "App password:",
     "art": "Service:",
-    "export": "Takeout export:"
+    "export": "Takeout export:",
+    "zipalben": "Album folder:"
   },
   "feld_hilfe": {
     "name": "any name, e.g. “Home”",
     "server": "starts with https://",
     "benutzer": "as Nextcloud shows it with the app password",
     "passwort": "from Nextcloud › Settings › Security",
-    "art": "where the albums come from"
+    "art": "saved earlier, read only"
   },
   "merken": "Remember app password",
   "verschluesselt": "stored encrypted in Windows",
@@ -60,7 +61,8 @@
     "bleiben": "Your albums and photos in Nextcloud stay as they are.",
     "selbst": "If needed, delete the app password itself in Nextcloud under Settings › Security.",
     "ja": "Remove",
-    "bleiben_takeout": "The export and your albums at Google stay as they are."
+    "bleiben_takeout": "The export and your albums at Google stay as they are.",
+    "bleiben_zipalben": "The ZIP files and folders stay as they are."
   },
   "entfernt": "Connection removed.",
   "entfernt_pw": "Removed, but Windows could not delete the remembered app password.",
@@ -68,9 +70,13 @@
   "gespeichert_takeout": "Saved. In the export: {alben}.",
   "arten": {
     "nextcloud": "Nextcloud",
+    "zipalben": "Album ZIPs (downloads)",
     "takeout": "Google Photos (Takeout export)"
   },
   "export_ordner": "Folder …",
   "export_zip": "ZIP file …",
-  "export_waehlen": "Choose Takeout export"
+  "export_waehlen": "Choose Takeout export",
+  "hilfe_zipalben": "Every ZIP file and every subfolder in this folder is an album; its name is the album name. The photos in it must be the same files as in your picture folder, e.g. download an album on onedrive.com and rename the ZIP file, or pack an album yourself. It is only read.",
+  "export_waehlen_zipalben": "Choose folder with album ZIPs",
+  "gespeichert_zipalben": "Saved. Found: {alben}."
 }

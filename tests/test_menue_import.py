@@ -1,5 +1,5 @@
-"""Nutzer 21.12.2026: Hinweis, wenn für einen Abgleich-Eintrag noch keine Verbindung eingerichtet ist, und Import-Einträge,
-die man nie verwendet, in „Technik & System“ aus dem Menü ausblenden."""
+"""Menü mit Import- und Export-Assistent (Nutzer 22.12.2026, Import oben); Einträge, die man nie verwendet, in
+„Technik & System“ ausblenden (Nutzer 21.12.2026)."""
 import os
 import shutil
 import tempfile
@@ -60,35 +60,28 @@ class Menue(tu.MehrereVerbindungen):
     def kopf_sichtbar(self, gruppe):
         return any(w.winfo_manager() for w, _a, s, g in self.app.menue._reihe if s is None and g == gruppe)
 
-    # ---- Hinweis ohne Verbindung --------------------------------------------------------------------------------------
-    def test_google_ohne_verbindung_fragt_erst(self):
-        app = self.app_mit()
-        app.menue_geklickt("hin")
-        seite = app.seite
-        app.menue_geklickt("google")
-        self.assertEqual(len(self.gefragt), 1)
-        kopf, abschnitte, ja = self.gefragt[0]
-        self.assertIn("Google → Fotos", abschnitte[0][1])
-        self.assertIn("takeout.google.com", abschnitte[1][1])
-        self.assertEqual([a for a, _ in abschnitte], ["text", "klein"], "ein Satz, Nebensächliches klein")
-        self.assertEqual(app.seite, seite, "Abbrechen: Seite bleibt")
-        self.antwort = True
-        app.menue_geklickt("google")
-        self.assertEqual(app.seite, "verbindungen")
-        self.assertEqual(app.seiten["verbindungen"].art.get(), "takeout")
-
-    def test_nextcloud_ohne_verbindung_fragt_erst(self):
+    # ---- Ohne Verbindung: kein Hinweisfenster mehr, Schritt 1 des Assistenten sagt es (Nutzer 22.12.2026) -------------
+    def test_ohne_verbindung_kein_fenster(self):
         app = self.app_mit(nextcloud=False)
-        for schl in ("hin", "zurueck"):
-            self.gefragt.clear()
+        for schl in ("zurueck", "hin"):
             app.menue_geklickt(schl)
-            self.assertEqual(len(self.gefragt), 1, schl)
-            self.assertIn("App-Passwort", self.gefragt[0][1][1][1])
+            self.assertEqual(app.seite, schl)
+            s = app.seiten[schl]
+            self.assertEqual(s.schritt, s.schritte[0])
+            self.assertEqual(str(s.k_weiter_quelle.cget("state")), "disabled")
+        self.assertEqual(self.gefragt, [])
+        app.seiten["hin"]._einrichten("nextcloud")
+        self.assertEqual((app.seite, app.seiten["verbindungen"].art.get()), ("verbindungen", "nextcloud"))
 
-    def test_mit_verbindung_kein_hinweis(self):
+    def test_mit_verbindung_bereit(self):
         app = self.app_mit()
         app.menue_geklickt("zurueck")
+        s = app.seiten["zurueck"]
+        s.quelle_var.set("nextcloud")
+        s._quelle_gewaehlt()
+        app.auffrischen()
         self.assertEqual((self.gefragt, app.seite), ([], "zurueck"))
+        self.assertEqual(str(s.k_weiter_quelle.cget("state")), "normal")
 
     def test_andere_seiten_ohne_hinweis(self):
         app = self.app_mit(nextcloud=False)
@@ -97,43 +90,42 @@ class Menue(tu.MehrereVerbindungen):
             self.assertEqual(app.seite, schl)
         self.assertEqual(self.gefragt, [])
 
-    # ---- Import-Einträge ausblenden -----------------------------------------------------------------------------------
+    # ---- Einträge ausblenden ------------------------------------------------------------------------------------------
+    def test_reihenfolge_import_oben(self):
+        app = self.app_mit()
+        reihe = [s or g for w, _a, s, g in app.menue._reihe if w.winfo_manager()]
+        self.assertEqual(reihe[:4], ["import", "zurueck", "export", "hin"], "Nutzer 22.12.2026: Import zuerst")
+        self.assertEqual(app.seite, "zurueck", "Start im Import-Assistenten")
+
     def test_ausblenden_und_merken(self):
         app = self.app_mit()
-        self.assertTrue(all(self.sichtbar(s) for s in ("hin", "zurueck", "google")))
         sys_seite = app.seiten["system"]
-        sys_seite.menue_an["google"].set(False)
+        sys_seite.menue_an["hin"].set(False)
         sys_seite.menue_gewaehlt()
-        self.assertFalse(self.sichtbar("google"))
-        self.assertTrue(self.sichtbar("zurueck") and self.kopf_sichtbar("import"))
-        self.assertEqual(merker.lesen().get("menue_aus"), ["google"])
+        self.assertFalse(self.sichtbar("hin") or self.kopf_sichtbar("export"))
+        self.assertEqual(merker.lesen().get("menue_aus"), ["hin"])
         sys_seite.menue_an["zurueck"].set(False)
-        sys_seite.menue_gewaehlt()
-        self.assertFalse(self.sichtbar("zurueck") or self.kopf_sichtbar("import"), "keine Import-Einträge: keine Überschrift")
-        self.assertTrue(self.sichtbar("hin") and self.kopf_sichtbar("export") and self.sichtbar("alben"))
-        reihe = [s or g for w, _a, s, g in app.menue._reihe if w.winfo_manager()]
-        self.assertEqual(reihe, ["export", "hin", "werkzeuge", "alben", "sicherungen"])
-        sys_seite.menue_an["google"].set(True)
+        sys_seite.menue_gewaehlt("zurueck")
+        self.assertTrue(sys_seite.menue_an["zurueck"].get(), "der letzte Eintrag lässt sich nicht ausblenden")
+        sys_seite.menue_an["hin"].set(True)
         sys_seite.menue_gewaehlt()
         reihe = [s or g for w, _a, s, g in app.menue._reihe if w.winfo_manager()]
-        self.assertEqual(reihe, ["export", "hin", "import", "google", "werkzeuge", "alben", "sicherungen"],
-                         "Reihenfolge bleibt beim Wiedereinblenden")
+        self.assertEqual(reihe, ["import", "zurueck", "export", "hin", "werkzeuge", "alben", "sicherungen"])
 
     def test_beim_start_ausgeblendet(self):
-        merker.merken("menue_aus", ["zurueck", "google", "unbekannt"])
+        merker.merken("menue_aus", ["zurueck", "unbekannt"])
         app = self.app_mit()
-        self.assertFalse(self.sichtbar("zurueck") or self.sichtbar("google"))
-        self.assertEqual(app.menue_aus(), {"zurueck", "google"}, "nur Import-Einträge lassen sich ausblenden")
-        self.assertFalse(app.seiten["system"].menue_an["google"].get())
+        self.assertFalse(self.sichtbar("zurueck"))
+        self.assertEqual(app.menue_aus(), {"zurueck"}, "Unbekanntes wird übergangen")
+        self.assertEqual(app.seite, "hin")
 
     def test_ausgeblendete_seite_verlassen(self):
         app = self.app_mit()
-        app.menue_geklickt("zurueck")
+        app.menue_geklickt("hin")
         sys_seite = app.seiten["system"]
-        sys_seite.menue_an["zurueck"].set(False)
-        app.menue_geklickt("zurueck")
+        sys_seite.menue_an["hin"].set(False)
         sys_seite.menue_gewaehlt()
-        self.assertEqual(app.seite, "hin")
+        self.assertEqual(app.seite, "zurueck")
 
 
 if __name__ == "__main__":

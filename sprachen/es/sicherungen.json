@@ -33,7 +33,8 @@
   "vorgang": {
     "zurueck": "Nextcloud → Fotos",
     "umbenannt": "«{alt}» renombrado a «{neu}»",
-    "zurueck_takeout": "Google Fotos → Fotos"
+    "zurueck_takeout": "Google Fotos → Fotos",
+    "zurueck_zipalben": "ZIP de álbumes → Fotos"
   },
   "art": {
     "eigen": "Fotiqueta Albums",
@@ -48,10 +49,10 @@
   "frage": {
     "kopf": "¿Devolver {fotos} al estado anterior?",
     "andere": "Se perderán los cambios que otros programas hayan escrito desde entonces en estas fotos.",
-    "nextcloud": "En Nextcloud se vuelve a cambiar el nombre: {namen}.",
+    "nextcloud": "En {dienst} se vuelve a cambiar el nombre: {namen}.",
     "paar": "«{neu}» a «{alt}»",
-    "nextcloud_bleibt": "Los álbumes de Nextcloud se quedan como están ahora.",
-    "hochladen": "Después, el cliente de Nextcloud vuelve a subir las fotos.",
+    "nextcloud_bleibt": "Los álbumes de {dienst} se quedan como están ahora.",
+    "hochladen": "Después, el cliente de {dienst} vuelve a subir las fotos.",
     "ja": "Deshacer"
   },
   "nichts_geaendert": "No se ha cambiado nada.",
@@ -67,7 +68,7 @@
       "mehr": "{anzahl} fotos están como antes."
     },
     "keine_fotos": "No había fotos del PC afectadas.",
-    "album": "En Nextcloud, «{neu}» vuelve a llamarse «{alt}».",
+    "album": "En {dienst}, «{neu}» vuelve a llamarse «{alt}».",
     "angaben": {
       "eins": "Los datos de carpeta de Fotiqueta en 1 carpeta están como antes.",
       "mehr": "Los datos de carpeta de Fotiqueta en {anzahl} carpetas están como antes."

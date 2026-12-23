@@ -33,7 +33,8 @@
   "vorgang": {
     "zurueck": "Nextcloud → Fotos",
     "umbenannt": "„{alt}“ in „{neu}“ umbenannt",
-    "zurueck_takeout": "Google Fotos → Fotos"
+    "zurueck_takeout": "Google Fotos → Fotos",
+    "zurueck_zipalben": "Album-ZIPs → Fotos"
   },
   "art": {
     "eigen": "Fotiqueta Albums",
@@ -48,10 +49,10 @@
   "frage": {
     "kopf": "{fotos} auf den Stand davor zurücksetzen?",
     "andere": "Änderungen, die andere Programme seitdem in diese Fotos geschrieben haben, gehen dabei verloren.",
-    "nextcloud": "In Nextcloud wird zurückbenannt: {namen}.",
+    "nextcloud": "In {dienst} wird zurückbenannt: {namen}.",
     "paar": "„{neu}“ in „{alt}“",
-    "nextcloud_bleibt": "Die Alben in Nextcloud bleiben, wie sie jetzt sind.",
-    "hochladen": "Danach lädt der Nextcloud-Client die Fotos neu hoch.",
+    "nextcloud_bleibt": "Die Alben in {dienst} bleiben, wie sie jetzt sind.",
+    "hochladen": "Danach lädt der {dienst}-Client die Fotos neu hoch.",
     "ja": "Rückgängig machen"
   },
   "nichts_geaendert": "Es wurde nichts geändert.",
@@ -67,7 +68,7 @@
       "mehr": "{anzahl} Fotos sind wieder wie vorher."
     },
     "keine_fotos": "Fotos am PC waren nicht betroffen.",
-    "album": "In Nextcloud heißt „{neu}“ wieder „{alt}“.",
+    "album": "In {dienst} heißt „{neu}“ wieder „{alt}“.",
     "angaben": {
       "eins": "Die Ordner-Angaben von Fotiqueta in 1 Ordner sind wieder wie vorher.",
       "mehr": "Die Ordner-Angaben von Fotiqueta in {anzahl} Ordnern sind wieder wie vorher."

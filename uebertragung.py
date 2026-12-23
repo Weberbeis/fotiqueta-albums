@@ -1,6 +1,7 @@
 """Nextcloud-Alben: Prüfen (nur lesen) und Übertragen (nur hinzufügen). Keine Oberfläche."""
 import hashlib
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -76,7 +77,7 @@ def verbinden(server, benutzer, passwort, art="nextcloud", angaben=(), melden=No
 
 VERSION = "Nextcloud-Alben " + aktualisierung.VERSION
 # Name des Laufs in den Sicherungen (seite_sicherungen übersetzt „Nextcloud → Fotos“)
-VORGANG_ZURUECK = {"nextcloud": "Nextcloud → Fotos", "takeout": "Google Fotos → Fotos"}
+VORGANG_ZURUECK = {"nextcloud": "Nextcloud → Fotos", "zipalben": "Album-ZIPs → Fotos", "takeout": "Google Fotos → Fotos"}
 
 
 def _ordner_pruefen(ordner, konten, server, benutzer, art="nextcloud"):
@@ -210,10 +211,55 @@ def uebertragen(stand, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
 
 
 # ---- Nextcloud -> Fotos ------------------------------------------------------------------------------------------------
+# Fotos, die das Programm liest, aber nicht taggen kann (Fotiqueta kann nur JPG, PNG, WebP zurücknehmen): beim Namen nennen
+FOTO_OHNE_TAG = (".heic", ".heif", ".gif", ".tif", ".tiff", ".bmp", ".dng", ".raw", ".cr2", ".cr3", ".nef", ".arw", ".avif")
+GERAETENAMEN = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
+
+
+def _ordnername(name):
+    """Albumname als Ordnername unter Windows: verbotene Zeichen durch „_“, ohne Punkte/Leerzeichen am Ende, kein
+    Gerätename („CON“, „NUL“ …)"""
+    n = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name).strip().rstrip(". ")
+    if n.split(".")[0].lower() in GERAETENAMEN:
+        n = "_" + n
+    return n or "_"
+
+
+def _dateiname(name):
+    """Dateiname eines Fotos aus der Quelle für Windows: ohne Ordner davor, verbotene Zeichen durch „_“ (ZIP-Dateien vom
+    Mac dürfen „:“ und „?“ enthalten), die Endung bleibt"""
+    n = name.replace("\\", "/").rsplit("/", 1)[-1]
+    stamm, endung = os.path.splitext(n)
+    return _ordnername(stamm) + re.sub(r'[<>:"/\\|?*\x00-\x1f ]', "", endung)
+
+
+def _frei(pfad, belegt):
+    """Freier Dateiname: „IMG_1.jpg“, sonst „IMG_1 (2).jpg“ … (weder vorhanden noch schon verplant)"""
+    stamm, endung = os.path.splitext(pfad)
+    nr, p = 1, pfad
+    while os.path.exists(p) or os.path.normcase(p) in belegt:
+        nr += 1
+        p = f"{stamm} ({nr}){endung}"
+    return p
+
+
+def _namen_mit_nummer(pfad):
+    """Vorhandene Dateien „IMG_1.jpg“, „IMG_1 (2).jpg“, „IMG_1 (3).jpg“ … bis zur ersten Lücke"""
+    stamm, endung = os.path.splitext(pfad)
+    nr, p = 1, pfad
+    while os.path.exists(p):
+        yield p
+        nr += 1
+        p = f"{stamm} ({nr}){endung}"
+
+
 def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda text, i=0, n=0: None, stopp=lambda: False,
-                    verbunden=lambda version: None, art="nextcloud"):
+                    verbunden=lambda version: None, art="nextcloud", auspacken=None):
     """Nur lesen: Welche Fotos liegen in Nextcloud in einem Album, haben am PC aber noch keinen Album-Tag dafür?
-    -> wie pruefen(); „neu“ sind die Fotos, in die der Tag käme. Es ist noch kein Album ausgewählt."""
+    -> wie pruefen(); „neu“ sind die Fotos, in die der Tag käme. Es ist noch kein Album ausgewählt.
+    auspacken = Zielordner (nur bei Dateien am PC: Album-ZIPs, Takeout): Fotos, die nicht im Bilderordner liegen, kommen
+    beim Schreiben nach <Ziel>\\<Album>\\<Name> und bekommen dort den Tag (Nutzer 22.12.2026). Im Plan stehen sie schon
+    unter „neu“ mit diesem Pfad; stand["auspacken"] = {Pfad: ID}."""
     ordner, angaben = _ordner_pruefen(ordner, konten, server, benutzer, art)
     melden(T("melden", "anmeldung"))
     wolke, version, namen = verbinden(server, benutzer, passwort, art, angaben, melden, stopp)
@@ -237,6 +283,23 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
                              aufrufen=lambda aufruf: _geduldig(aufruf, stopp)).items():
         if isinstance(x, db.Fundstelle) and x.id in gesucht:
             je_id[x.id] = f
+    ziel_fuer, vorhanden = {}, {}                    # ID -> geplanter Pfad im Zielordner / dort schon ausgepackt
+    mehrdeutig = set(getattr(wolke, "nicht_auspacken", ()))      # am PC vorhanden, aber nicht eindeutig welches Foto
+    if auspacken and hasattr(wolke, "auspacken"):
+        belegt = set()
+        for name, eintraege in sorted(inhalt.items(), key=lambda e: e[0].lower()):
+            for i, n in sorted(eintraege.items(), key=lambda e: _klein(e[1])):
+                if i in je_id or i in ziel_fuer or i in vorhanden or i in mehrdeutig or not n.lower().endswith(asch.ENDUNGEN):
+                    continue
+                p = os.path.join(auspacken, _ordnername(name), _dateiname(n))
+                frueher = next((q for q in _namen_mit_nummer(p) if wolke.gehoert(q, i)), None)
+                if frueher:                          # schon einmal ausgepackt (auch als „IMG_1 (2).jpg“)
+                    vorhanden[i] = frueher
+                    continue
+                p = _frei(p, belegt)
+                belegt.add(os.path.normcase(p))
+                ziel_fuer[i] = p
+        je_id.update(vorhanden)
     lesbar = [f for f in dict.fromkeys(je_id.values()) if f not in online and f.lower().endswith(asch.ENDUNGEN)]
     tags, unlesbar = at.alben_lesen(lesbar, lambda i, n: melden(T("melden", "lesen"), i, n), stopp)
     unlesbar = set(unlesbar)
@@ -251,8 +314,18 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
              "fehlt": [], "fehler": [], "dazu": 0, "fertig": False, "gewaehlt": False}
         for i, n in sorted(eintraege.items(), key=lambda e: _klein(e[1])):
             f = je_id.get(i)
-            if f is None:
-                a["fehlt"].append((os.path.join(ordner, n), T("grund", "nicht_im_ordner" if n.lower().endswith(asch.ENDUNGEN) else "video")))
+            if f is None and i in ziel_fuer:
+                a["neu"].append((ziel_fuer[i], None, i))
+            elif f is None:
+                if i in mehrdeutig:
+                    grund = T("grund", "mehrdeutig")
+                elif n.lower().endswith(asch.ENDUNGEN):
+                    grund = T("grund", "nicht_im_ordner")
+                elif n.lower().endswith(FOTO_OHNE_TAG):      # iPhone-Originale sind oft HEIC: kein „Video“
+                    grund = T("grund", "format", endung=os.path.splitext(n)[1][1:].upper())
+                else:
+                    grund = T("grund", "video")
+                a["fehlt"].append((os.path.join(ordner, n), grund))
             elif f in online:
                 a["fehlt"].append((f, T("grund", "online")))
             elif f in unlesbar or not f.lower().endswith(asch.ENDUNGEN):
@@ -264,7 +337,48 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
         a["fotos"] = list(eintraege)
         alben.append(a)
     return {"zurueck": True, "wolke": wolke, "version": version, "ordner": ordner, "alben": alben, "fotos": len(da) + len(online),
-            "online": [], "unlesbar": [], "ohne": 0, "mit": len(lesbar)}
+            "online": [], "unlesbar": [], "ohne": 0, "mit": len(lesbar), "auspacken": {p: i for i, p in ziel_fuer.items()},
+            "ziel": auspacken if ziel_fuer else None, "ausgepackt": {p: i for i, p in vorhanden.items()},
+            "groessen": {p: wolke.groesse(i) for i, p in ziel_fuer.items()},
+            "hinweise": [*getattr(wolke, "hinweise", ()), *getattr(wolke, "hinweise_finden", ())]}
+
+
+def platz_auspacken(stand, fotos, sicherung_ordner, vorhandene=()):
+    """(reicht, Satz): Platz für die Fotos, die erst ausgepackt werden - am Ziel und, weil auch sie vor dem Schreiben
+    gesichert werden, im Sicherungsordner. vorhandene = Fotos am PC, die im selben Lauf gesichert werden: Ihr Platz
+    zählt im Sicherungsordner mit (liegt alles auf demselben Laufwerk, wird zusammengerechnet)."""
+    braucht = sum((stand.get("groessen") or {}).get(f, 0) for f in fotos)
+    ziel = stand.get("ziel")
+    if not braucht or not ziel:
+        return True, ""
+    dazu = 0
+    for f in vorhandene:
+        try:
+            dazu += os.path.getsize(si.lang_pfad(f))
+        except OSError:
+            pass
+    frei_ziel, frei_sicherung = si.freier_platz(ziel), si.freier_platz(sicherung_ordner)
+
+    def laufwerk(ordner):
+        o = os.path.abspath(ordner)
+        while not os.path.isdir(o) and os.path.dirname(o) != o:
+            o = os.path.dirname(o)
+        try:
+            return os.stat(o).st_dev
+        except OSError:
+            return o
+    zusammen = laufwerk(ziel) == laufwerk(sicherung_ordner)
+    am_ziel = braucht * 2 + dazu if zusammen else braucht
+    ziel_reicht = frei_ziel is None or frei_ziel - am_ziel >= si.PLATZ_RESERVE
+    sicherung_reicht = zusammen or frei_sicherung is None or frei_sicherung - braucht - dazu >= si.PLATZ_RESERVE
+    reicht = ziel_reicht and sicherung_reicht
+    nicht = " " + T("platz_auspacken", "reicht_nicht", reserve=si.groesse_text(si.PLATZ_RESERVE))
+    if ziel_reicht and not sicherung_reicht:         # zwei Laufwerke, es fehlt im Sicherungsordner: dessen Zahlen nennen
+        return False, T("platz_auspacken", "braucht", groesse=si.groesse_text(braucht + dazu),
+                        frei=si.groesse_text(frei_sicherung)) + nicht
+    satz = T("platz_auspacken", "braucht", groesse=si.groesse_text(am_ziel),
+             frei=si.groesse_text(frei_ziel) if frei_ziel is not None else "?")
+    return reicht, satz if reicht else satz + nicht
 
 
 def _inhalt_gleich(foto, sicherung):
@@ -354,9 +468,35 @@ def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: Non
     for a in arbeit:
         for f, _t, _i in a["neu"]:
             je_foto.setdefault(f, []).append(a["schluessel"])
+    aus, ausgepackt, nicht = stand.get("auspacken") or {}, {}, {}
+    noetig = [f for f in je_foto if f in aus and not os.path.exists(si.lang_pfad(f))]
+    reicht, satz = platz_auspacken(stand, noetig, sicherung_ordner, [f for f in je_foto if f not in aus])
+    if not reicht:                                   # vorher abbrechen statt je Foto ein Fehler bei voller Platte
+        stand["sicherung"], stand["ausgepackt_jetzt"] = None, 0
+        raise si.PlatzFehlt(satz)
+    for nr, f in enumerate(noetig, 1):               # fehlende Fotos erst auspacken, dann wie alle anderen taggen
+        if stopp():
+            break
+        melden(T("melden", "auspacken"), nr, len(noetig))
+        try:
+            stand["wolke"].auspacken(aus[f], si.lang_pfad(f))    # auch über 260 Zeichen (langer Albumname)
+            ausgepackt[f] = aus[f]
+        except Exception as e:                       # einzelnes Foto: im Bericht, die anderen gehen weiter
+            nicht[f] = str(e) or type(e).__name__
+            del je_foto[f]
+    if noetig and hasattr(stand["wolke"], "schliessen"):
+        stand["wolke"].schliessen()
+    if stopp() and noetig:
+        raise at.Gestoppt
     stand["sicherung"], erledigt, fehler, gestoppt, abbruch = _tags_schreiben(
         [(f, k, (), len(k)) for f, k in je_foto.items()], sicherung_ordner, stand["ordner"],
         VORGANG_ZURUECK.get(getattr(stand.get("wolke"), "art", "nextcloud"), "Nextcloud → Fotos"), melden, stopp)
+    fehler = {**fehler, **nicht}
+    stand["ausgepackt_jetzt"] = len(ausgepackt)
+    merken = {f: aus.get(f) or (stand.get("ausgepackt") or {}).get(f) for f in erledigt}
+    merken = {f: i for f, i in merken.items() if i}
+    if merken and hasattr(stand["wolke"], "zuordnungen_merken"):      # mit Tag stimmen die Bytes nicht mehr
+        stand["wolke"].zuordnungen_merken(merken)
     for a in arbeit:
         fertig = [x for x in a["neu"] if x[0] in erledigt]
         a["fehler"] = [(x[0], fehler[x[0]]) for x in a["neu"] if x[0] in fehler]

@@ -13,7 +13,9 @@
     "alben": "Álbumes",
     "sicherungen": "Copias de seguridad",
     "verbindungen": "Conexiones",
-    "system": "Técnica y sistema"
+    "system": "Técnica y sistema",
+    "export_assistent": "Exportación",
+    "import_assistent": "Importación"
   },
   "fotoordner": "Carpeta de imágenes",
   "nextcloud": "Conexión",
@@ -50,7 +52,7 @@
   "verbindung_name": "Conexión «{name}».",
   "keine_verbindung": "Sin conexión.",
   "schild": {
-    "verbunden": "Nextcloud {version} conectado",
+    "verbunden": "{dienst} {version} conectado",
     "fehler": "sin conexión",
     "noch_nicht": "aún no conectado",
     "passwort_fehlt": "falta la contraseña de aplicación",
@@ -60,18 +62,28 @@
     "exiftool": "ExifTool {version}",
     "exiftool_fehlt": "falta ExifTool",
     "takeout": "Takeout listo",
-    "takeout_fehler": "exportación no legible"
+    "takeout_fehler": "exportación no legible",
+    "zipalben": "ZIP de álbumes listos",
+    "zipalben_fehler": "ZIP de álbumes no legibles"
   },
   "exiftool_fehlt": "Falta ExifTool. Sin ExifTool no se pueden leer las etiquetas de álbum. Elíjalo arriba con «Examinar …».",
   "programmfehler": "Error del programa ({art}, {datei} línea {zeile}). Envíe una imagen de este mensaje en el chat, por favor.",
   "ordner_belegt": "Esta carpeta ya pertenece a la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes.",
   "dienste": {
     "nextcloud": "Nextcloud",
-    "takeout": "Google Fotos"
+    "takeout": "Google Fotos",
+    "zipalben": "ZIP de álbumes",
+    "onedrive": "OneDrive",
+    "icloud": "iCloud",
+    "eigene": "Álbumes propios"
   },
   "dienste_kurz": {
     "nextcloud": "Nextcloud",
-    "takeout": "Google"
+    "takeout": "Google",
+    "zipalben": "ZIP de álbumes",
+    "onedrive": "OneDrive",
+    "icloud": "iCloud",
+    "eigene": "Álbumes propios"
   },
   "uebergabe": {
     "oeffnen": "Abrir en Fotiqueta",

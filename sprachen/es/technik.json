@@ -51,5 +51,19 @@
     "kein_export": "Aquí no se encontró ninguna exportación de Google Fotos. Elija la carpeta de Takeout descomprimida o la carpeta con los archivos ZIP.",
     "album_fehlt": "El álbum «{name}» no está en la exportación.",
     "zip_unlesbar": "No se puede leer el archivo ZIP: {name}"
+  },
+  "zipalben": {
+    "_info": "Álbumes de archivos ZIP o carpetas en el PC (solo lectura)",
+    "quelle_fehlt": "La carpeta con los ZIP de álbumes no existe: {pfad}",
+    "keine_alben": "Aquí no se han encontrado álbumes. Cada archivo ZIP y cada subcarpeta con fotos es un álbum.",
+    "album_fehlt": "El álbum «{name}» no está entre los ZIP de álbumes.",
+    "zip_unlesbar": "Archivo ZIP no legible: {name}",
+    "umbenennen": "Omitido porque falta el nombre del álbum: {namen}. Cambie el nombre del archivo al del álbum, por favor.",
+    "im_bilderordner": "La carpeta con los ZIP de álbumes no puede estar dentro de la carpeta de imágenes (ni al revés); si no, las fotos se compararían consigo mismas. Elija una carpeta aparte, p. ej. en «Descargas».",
+    "version": "ZIP de álbumes",
+    "mehrdeutig": {
+      "eins": "1 foto no se ha asignado: en el PC hay una foto con la misma hora de toma, pero no es seguro que sea la misma imagen.",
+      "mehr": "{anzahl} fotos no se han asignado: en el PC hay fotos con la misma hora de toma, pero no es seguro que sean las mismas imágenes."
+    }
   }
 }

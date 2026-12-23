@@ -32,11 +32,12 @@ from verbindungen import Verbindungen
 NAME = "Fotiqueta"                                     # wie im Kopf von Fotiqueta (Wunsch des Nutzers, 17.12.2026)
 T = sprache.bereich("haupt")
 EXE = os.path.abspath(sys.executable) if getattr(sys, "frozen", False) else None
-# „google“ ist keine eigene Seite: Es zeigt die Seite „zurueck“ mit einer Google-Verbindung (Takeout, nur lesen)
-SEITEN = (("hin", "hoch", "export"), ("zurueck", "runter", "import"), ("google", "runter", "import"),   # Nutzer 21.12.2026
-          ("alben", "album", "werkzeuge"),
+# Nutzer 22.12.2026: Import und Export als Assistenten (seite_alben.py), je ein Eintrag im Menü. Die Quelle des Imports
+# (Nextcloud, Google-Takeout, Album-ZIPs) bzw. die Nextcloud des Exports wählt Schritt 1 - nicht mehr der Menüeintrag.
+EINTRAEGE = {"hin": ("hin", "nextcloud"), "zurueck": ("zurueck", None)}
+# Nutzer 22.12.2026: Import steht oben, dann Export
+SEITEN = (("zurueck", "runter", "import"), ("hin", "hoch", "export"), ("alben", "album", "werkzeuge"),
           ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "wolke", "system"), ("system", "zahnrad", "system"))
-BRAUCHT_VERBINDUNG = {"hin": "nextcloud", "zurueck": "nextcloud", "google": "takeout"}   # Menü-Eintrag -> Art der Verbindung
 
 
 def unter():
@@ -51,6 +52,7 @@ class App:
         self.stopp, self._probe, self.schreibt, self._sucht = threading.Event(), 0, False, False
         self.konten = nc.client_konten() if konten is None else konten
         self.verbindungen = Verbindungen(self.konten)
+        sprache.dienst_jetzt = self.dienst                                   # {dienst} in Texten ohne eigene Angabe
         gemerkt = merker.lesen().get("exiftool")
         if isinstance(gemerkt, str) and os.path.isfile(gemerkt):
             at.EXIFTOOL = [gemerkt]
@@ -82,8 +84,7 @@ class App:
         self.verbunden(None)
         self.auffrischen()
         self.menue.ausblenden(self.menue_aus())     # Nutzer 21.12.2026: abgewählte Import-Einträge
-        start = "google" if self.nur_lesen() else "hin"
-        self.zeige(start if self.verbindungen.bereit(self.verbindungen.aktiv_id) else "verbindungen")
+        self.zeige("zurueck" if "zurueck" not in self.menue_aus() else "hin")
         liegt = uebergabe.abholen("albums")         # beim Start mitgegeben oder vorher abgelegt (gleicher Inhalt)
         if uebergabe_start or liegt:
             self.root.after(300, lambda: self.uebergabe_anwenden(uebergabe_start or liegt))
@@ -101,7 +102,8 @@ class App:
         links = tk.Frame(k, bg=S.KARTE, width=px(S.MENUE_BREITE))        # so breit wie das Menü, wie in Fotiqueta
         links.pack(side="left", fill="y")
         links.pack_propagate(False)
-        S.marke(links, NAME, unter(), gleich_breit=True).pack(side="left", padx=(px(14), px(4)), pady=px(8))
+        self.marke = S.marke(links, NAME, unter(), programmname=True)
+        self.marke.pack(side="left", padx=(px(14), px(4)), pady=px(8))
         m = tk.Frame(k, bg=S.KARTE)
         m.pack(side="left", fill="x", expand=True, padx=(px(24), px(16)), pady=px(8))
         m.columnconfigure(1, weight=1, minsize=px(240))
@@ -162,18 +164,7 @@ class App:
 
     # ---- Seiten und Anzeige ------------------------------------------------------------------------------------------
     def menue_geklickt(self, schluessel):
-        """Klick im Menü. Nutzer 21.12.2026: Fehlt für „Fotos → Nextcloud“, „Nextcloud → Fotos“ oder „Google → Fotos“ noch
-        die passende Verbindung, erst ein Hinweis - nicht stillschweigend zur Einrichtung. Andere Wege (Übergabe aus
-        Fotiqueta, Start) gehen weiter direkt über zeige()."""
-        art = BRAUCHT_VERBINDUNG.get(schluessel)
-        if art and not self.laeuft and self._verbindung_der_art(art) is None:
-            if not S.rueckfrage(self.root, T("ohne_verbindung", "kopf"),
-                                [("text", T("ohne_verbindung", art, seite=self._menuetitel(schluessel))),
-                                 ("klein", T("ohne_verbindung", art + "_braucht"))],
-                                T("ohne_verbindung", "einrichten"), sprache.text("allgemein", "abbrechen")):
-                return None
-            self._seite_zeigen("verbindungen")
-            return self.seiten["verbindungen"].neu(art=art, danach=schluessel)
+        """Klick im Menü. Fehlt eine Verbindung, sagt das Schritt 1 des Assistenten (Nutzer 22.12.2026: kein Hinweisfenster)."""
         return self.zeige(schluessel)
 
     def menue_anpassen(self):
@@ -182,27 +173,28 @@ class App:
         aus = self.menue_aus()
         self.menue.ausblenden(aus)
         if self.seite and self._menuepunkt(self.seite) in aus and not self.laeuft:
-            self.zeige("hin")
+            self.zeige(next((k for k in AUSBLENDBAR if k not in aus), "verbindungen"))
 
     @staticmethod
     def menue_aus():
         """-> abgewählte Import-Einträge (Menge von Schlüsseln aus AUSBLENDBAR)"""
         gemerkt = merker.lesen().get("menue_aus")
-        return set(gemerkt if isinstance(gemerkt, list) else ()) & set(AUSBLENDBAR)
+        aus = set(gemerkt if isinstance(gemerkt, list) else ()) & set(AUSBLENDBAR)
+        return aus if aus != set(AUSBLENDBAR) else aus - {AUSBLENDBAR[0]}       # mindestens ein Abgleich bleibt
 
     def zeige(self, schluessel):
-        """Seite zeigen. „google“ = „zurueck“ mit einer Google-Verbindung; die Einträge „Fotos → Nextcloud“ und
-        „Nextcloud → Fotos“ wechseln umgekehrt zurück zu einer Verbindung, die Alben ändern kann."""
-        if schluessel == "google" or schluessel in ("hin", "zurueck") and self.nur_lesen():
-            art = "takeout" if schluessel == "google" else "nextcloud"
-            if not self.laeuft and self.art() != art:
-                kennung = self._verbindung_der_art(art)
-                if kennung is None:                  # noch keine: gleich passend einrichten
-                    self._seite_zeigen("verbindungen")
-                    return self.seiten["verbindungen"].neu(art=art, danach=schluessel)
+        """Seite zeigen. Braucht ein Assistent für seine gewählte Quelle bzw. sein Ziel eine Verbindung (Nextcloud …) und ist
+        eine andere aktiv, nimmt er die zuletzt gewählte dieser Art (änderbar in Schritt 1)."""
+        s = self.seiten.get(schluessel)
+        if hasattr(s, "zugang_art") and not self.laeuft and s.zugang_art() == "verbindung" and self.art() != s.art_jetzt():
+            kennung = self._verbindung_der_art(s.art_jetzt())
+            if kennung is not None:
                 self.verbindung_waehlen(kennung)
-            schluessel = "zurueck" if schluessel == "google" else schluessel
         self._seite_zeigen(schluessel)
+
+    def eintrag(self, seite, art=None):
+        """Menü-Eintrag einer Seite (früher je Dienst eigene Einträge; jetzt ein Assistent je Richtung)"""
+        return seite
 
     def _seite_zeigen(self, schluessel):
         if self.seite:
@@ -215,8 +207,7 @@ class App:
             s.sichtbar()
 
     def _menuepunkt(self, seite):
-        """Seite -> Eintrag im Menü: „zurueck“ mit Google ist „google“"""
-        return "google" if seite == "zurueck" and self.nur_lesen() else seite
+        return seite
 
     def _verbindung_der_art(self, art):
         """Zuletzt gewählte Verbindung dieser Art, sonst die erste; None = keine"""
@@ -227,14 +218,8 @@ class App:
         return next((x["id"] for x in v.liste if x["art"] == art), None)
 
     def _menuetitel(self, k):
-        """„Fotos → Nextcloud“ / „Nextcloud → Fotos“ nennen den Dienst, der Alben ändern kann - auch während Google gewählt
-        ist; „Google → Fotos“ steht immer gleich da."""
-        if k == "google":
-            return T("seiten", "google")
-        if k not in ("hin", "zurueck"):
-            return T("seiten", k)
-        art = "nextcloud" if self.nur_lesen() else self.art()       # bisher der einzige Dienst, der Alben ändern kann
-        return T("seiten", k, dienst=T("dienste_kurz", art))
+        """„Export-Assistent“, „Import-Assistent“, „Alben“ …"""
+        return T("seiten", {"hin": "export_assistent", "zurueck": "import_assistent"}.get(k, k))
 
     def auffrischen(self):
         """Nach jeder Änderung: Kopf, alle Seiten und die Schilder im Menü."""
@@ -244,23 +229,21 @@ class App:
         self.auswahl.configure(state="readonly" if v.liste and not self.laeuft else "disabled")
         S.an(self.k_ordner, not self.laeuft)
         S.an(self.k_fotiqueta, not self.laeuft)
-        for k in ("hin", "zurueck"):
-            self.menue.titel(k, self._menuetitel(k))
         if self.seite:
-            if self.seite == "hin" and self.nur_lesen() and not self.laeuft:     # oben Google gewählt
-                self._seite_zeigen("zurueck")
             self.menue.waehlen(self._menuepunkt(self.seite))
         for s in self.seiten.values():
             s.auffrischen()
         self._schilder()
 
     def _schilder(self):
-        self.menue.schild("hin", *self.seiten["hin"].schild())
-        zurueck = self.seiten["zurueck"].schild()
-        self.menue.schild("google" if self.nur_lesen() else "zurueck", *zurueck)
-        self.menue.schild("zurueck" if self.nur_lesen() else "google")
+        """Zahlen der Seiten „hin“ und „zurueck“ am Eintrag des aktiven Dienstes, die anderen Abgleich-Einträge leer."""
+        werte = {k: self.seiten[k].schild() for k in ("hin", "zurueck")}
+        for k in ("hin", "zurueck"):
+            self.menue.schild(k, *werte[k])
         v = self.verbindungen
-        fehlt = not v.bereit(v.aktiv_id)
+        # „!“ nur, wenn einer vorhandenen Verbindung etwas fehlt (z. B. das Passwort). Ohne jede Verbindung fehlt nichts:
+        # Album-ZIPs und Google-Exporte brauchen keine (Nutzer 23.12.2026: „Das gelbe Rufzeichen stört“)
+        fehlt = bool(v.liste) and not v.bereit(v.aktiv_id)
         self.menue.schild("verbindungen", *(("!", "hinweis") if fehlt else (None, None)))
         if self.arbeitet:
             self.menue.schild(self._menuepunkt(self.arbeitet.schluessel), "…", "arbeit")
@@ -268,10 +251,16 @@ class App:
             self.menue.schild("alben")
             self.menue.schild("sicherungen", *self.seiten["sicherungen"].schild())
 
-    # ---- Fotoordner (gehört zur Verbindung) --------------------------------------------------------------------------
+    # ---- Fotoordner (gehört zur Verbindung; ohne Verbindung - nur Album-ZIPs - merkt ihn das Programm selbst) ----------
     def _ordner_laden(self):
         v = self.verbindungen.aktiv
-        self.ordner.set(v["ordner"] if v and os.path.isdir(v["ordner"]) else "")
+        o = v["ordner"] if v else merker.lesen().get("bilderordner") or ""
+        self.ordner.set(o if o and os.path.isdir(o) else "")
+
+    def _ordner_merken(self):
+        """Ohne Verbindung gäbe es sonst keinen Ort für den Bilderordner: Er wäre nach dem nächsten Start vergessen. Gemerkt
+        wird jede Wahl - auch mit Verbindung -, damit nach dem Entfernen der letzten Verbindung kein alter Ordner erscheint."""
+        merker.merken("bilderordner", self.ordner.get())
 
     def ordner_waehlen(self):
         client = [am_pc for k in self.konten for am_pc, _dort in k["ordner"]]
@@ -283,6 +272,7 @@ class App:
                 return S.rueckfrage(self.root, T("ordner_waehlen"), [("text", T("ordner_belegt", name=belegt["name"]))], None,
                                     sprache.text("allgemein", "schliessen"), stufe="gelb")
             self.ordner.set(os.path.normpath(o))
+            self._ordner_merken()
             if self.verbindungen.aktiv:
                 self.verbindungen.aktiv["ordner"] = self.ordner.get()
                 self.verbindungen.speichern()
@@ -319,13 +309,18 @@ class App:
             pass
         ordner, ziel = d["ordner"], d.get("ziel") or "zurueck"
         art = "takeout" if ziel == "google" else "nextcloud"
+        seite = "hin" if ziel == "hin" else "zurueck"
+        if seite == "zurueck":                       # Import-Assistent: Quelle wie gewünscht vorwählen
+            imp = self.seiten["zurueck"]
+            imp.quelle_var.set(art)
+            imp._quelle_gewaehlt()
         v = self.verbindungen
         gleich = [x for x in v.liste if x["ordner"] and os.path.normcase(os.path.normpath(x["ordner"])) == os.path.normcase(ordner)]
         if gleich:                                   # gehört schon zu einer Verbindung: die nehmen
             x = next((x for x in gleich if x["art"] == art), gleich[0])
             if x["id"] != v.aktiv_id:
                 self.verbindung_waehlen(x["id"])
-            return self.zeige("google" if x["art"] == "takeout" else ziel if ziel != "google" else "zurueck")
+            return self.zeige(self.eintrag(seite, x["art"]))
         belegt = v.ordner_belegt(ordner)
         if belegt:                                   # liegt in oder über dem Ordner einer anderen Verbindung
             return S.rueckfrage(self.root, T("uebergabe", "titel"), [("text", T("uebergabe", "belegt", ordner=ordner,
@@ -334,7 +329,8 @@ class App:
         kennung = self._verbindung_der_art(art)
         if kennung is None:                          # noch keine Verbindung dieser Art: einrichten, Ordner kommt danach dazu
             self.ordner.set(ordner)
-            return self.zeige(ziel)
+            self._ordner_merken()
+            return self.zeige(self.eintrag(seite, art))
         x = v.nach_id(kennung)
         if not S.rueckfrage(self.root, T("uebergabe", "titel"), [
                 ("text", T("uebergabe", "frage", ordner=ordner, name=x["name"])),
@@ -344,10 +340,11 @@ class App:
         if kennung != v.aktiv_id:
             self.verbindung_waehlen(kennung)
         self.ordner.set(ordner)
+        self._ordner_merken()
         v.aktiv["ordner"] = ordner
         v.speichern()
         self._alles_veraltet(T("ordner_gewaehlt"))
-        self.zeige(ziel)
+        self.zeige(self.eintrag(seite, art))
 
     def _alles_veraltet(self, grund=None):
         for k in ("hin", "zurueck", "alben"):
@@ -374,6 +371,16 @@ class App:
     def platz_zeile(fotos):
         reicht, satz = sicherung.platz_satz(fotos, sicherung.ordner_finden())
         return "klein" if reicht else "hinweis", satz
+
+    @staticmethod
+    def platz_zeilen(fotos, stand, holen):
+        """Zeilen für die Rückfrage: Platz für die Sicherung der Fotos am PC und - beim Import mit Auspacken - für die
+        Fotos, die erst ausgepackt werden (holen). Reicht es dort nicht, steht zusätzlich „stopp“ in der Liste."""
+        zeilen = [App.platz_zeile(fotos)] if not holen else []      # mit Auspacken: ein Satz für beides zusammen
+        reicht, satz = ue.platz_auspacken(stand, holen, sicherung.ordner_finden(), fotos)
+        if satz:
+            zeilen.append(("klein" if reicht else "hinweis", satz))
+        return zeilen + ([] if reicht else ["stopp"])
 
     def sicherungsordner_waehlen(self):
         """-> Fehlertext, "" = gewählt, None = abgebrochen"""
@@ -424,11 +431,12 @@ class App:
         self.version = version
         v = self.verbindungen
         if version and self.nur_lesen():
-            S.schild(self.nc_schild, T("schild", "takeout"), "ok")
+            S.schild(self.nc_schild, T("schild", self.art()), "ok")      # „Takeout-Export bereit“, „Album-ZIPs bereit“
         elif version:
-            S.schild(self.nc_schild, T("schild", "verbunden", version=version), "ok")
+            # das Schild gehört zur Verbindung: ihr Dienst, nicht die im Import-Assistenten gewählte Quelle („iCloud“)
+            S.schild(self.nc_schild, T("schild", "verbunden", version=version, dienst=ue.dienst_name(self.art())), "ok")
         elif fehler:
-            S.schild(self.nc_schild, T("schild", "takeout_fehler" if self.nur_lesen() else "fehler"), "fehler")
+            S.schild(self.nc_schild, T("schild", self.art() + "_fehler" if self.nur_lesen() else "fehler"), "fehler")
         elif v.bereit(v.aktiv_id):
             S.schild(self.nc_schild, T("schild", "noch_nicht"), "grau")
         else:
@@ -461,13 +469,17 @@ class App:
         return v["server"], v["benutzer"], self.verbindungen.passwort(v["id"])
 
     def art(self):
-        """Art des Dienstes der aktiven Verbindung: „nextcloud“ oder „takeout“"""
+        """Art des Dienstes der aktiven Verbindung: „nextcloud“, „zipalben“ oder „takeout“"""
         v = self.verbindungen.aktiv
         return v["art"] if v else "nextcloud"
 
     def dienst(self, kurz=False):
-        """Name des Dienstes für die Oberfläche (Nextcloud, Google Fotos); kurz fürs schmale Menü (Google)"""
-        return T("dienste_kurz", self.art()) if kurz else ue.dienst_name(self.art())
+        """Name des Dienstes für die Oberfläche (Nextcloud, Google Fotos, Album-ZIPs). Im Import-Assistenten die dort gewählte
+        Quelle, sonst der Dienst der aktiven Verbindung; kurz fürs schmale Menü (Google)."""
+        imp = getattr(self, "seiten", {}).get("zurueck")
+        art = imp.art_jetzt() if imp is not None and (getattr(self, "seite", None) == "zurueck" or self.arbeitet is imp) \
+            else self.art()
+        return T("dienste_kurz", art) if kurz else ue.dienst_name(art)
 
     def nur_lesen(self):
         return ue.dienste.nur_lesen(self.art())

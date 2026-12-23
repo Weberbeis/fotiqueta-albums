@@ -3,7 +3,7 @@
   "alle": "Seleccionar todo",
   "keine": "Quitar selección",
   "hilfe": {
-    "hin": "El nombre del álbum es el último nivel de la etiqueta de álbum: «Venezuela › Venezuela 2019» pasa a ser «Venezuela 2019». Nextcloud solo vincula las fotos al álbum, no se crean copias. Si más tarde se quita una etiqueta, la foto sigue en el álbum de Nextcloud.",
+    "hin": "El nombre del álbum es el último nivel de la etiqueta de álbum: «Venezuela › Venezuela 2019» pasa a ser «Venezuela 2019». {dienst} solo vincula las fotos al álbum, no se crean copias. Si más tarde se quita una etiqueta, la foto sigue en el álbum de {dienst}.",
     "zurueck": "Para álbumes que creó en {dienst} o en el móvil: el programa escribe la etiqueta de álbum «Álbum/Nombre» en las fotos del PC, igual que Fotiqueta. Solo se añaden etiquetas, no se quita ninguna, y la fecha del archivo se mantiene."
   },
   "hin": {
@@ -20,7 +20,7 @@
     "da": "ya con etiqueta",
     "unter": "Escribe los álbumes de {dienst} como etiqueta de álbum en sus fotos. Antes se hace una copia de cada foto."
   },
-  "info": "Siga con «Comprobar». Al comprobar solo se lee.",
+  "info": "Continúe con «Crear plan». Solo se lee.",
   "karte": "Álbumes",
   "spalten": {
     "album": "Álbum",
@@ -70,7 +70,7 @@
     "nimmt": "«Transferir» añade {fotos} a {alben}. Un clic en una fila quita o pone la selección de un álbum.",
     "keins_gewaehlt": "Ningún álbum seleccionado. Un clic en una fila lo selecciona.",
     "nichts": "Nada que transferir.",
-    "alles_da": "Todo está ya en Nextcloud. No hay nada que transferir.",
+    "alles_da": "Todo está ya en {dienst}. No hay nada que transferir.",
     "nicht": {
       "eins": "1 foto no se puede transferir, véase «Ver omitidas».",
       "mehr": "{anzahl} fotos no se pueden transferir, véase «Ver omitidas»."
@@ -87,13 +87,14 @@
     "kopf": "¿Escribir la etiqueta de álbum en {fotos}?",
     "alben": "Álbumes: {namen}",
     "sicherung": "Antes se hace una copia de cada foto. Se puede deshacer en la página «Copias de seguridad».",
-    "fotiqueta": "Mientras tanto, Fotiqueta no debería escribir. Después, el cliente de Nextcloud vuelve a subir las fotos.",
-    "ja": "Escribir en las fotos"
+    "fotiqueta": "Mientras tanto, Fotiqueta no debería escribir. Después, el cliente de {dienst} vuelve a subir las fotos.",
+    "ja": "Escribir en las fotos",
+    "fotiqueta_kurz": "Mientras tanto, Fotiqueta no debería escribir."
   },
   "geschrieben": "{tags} escritas y comprobadas.",
   "rueckgaengig": "Se puede deshacer en la página «Copias de seguridad».",
   "uebrige": "Las demás fotos no se han cambiado.",
-  "aufgenommen": "{fotos} añadidas a {alben} y contadas de nuevo en Nextcloud.",
+  "aufgenommen": "{fotos} añadidas a {alben} y contadas de nuevo en {dienst}.",
   "nicht_fertig": "La transferencia no ha terminado. «Comprobar» muestra lo que falta; nada se añade dos veces.",
   "abgebrochen": "Interrumpido",
   "gestoppt_text": "Detenido. {text} El mismo botón sigue con el resto.",
@@ -108,10 +109,132 @@
     "kopf": "Fotos omitidas",
     "karte": "{eintraege} sin transferir",
     "zurueck": "«No está en la carpeta elegida»: elija como carpeta de imágenes la que contiene todas las fotos.",
-    "hin": "Si una foto aún no está en Nextcloud, espere a que se suba y vuelva a comprobar.",
+    "hin": "Si una foto aún no está en {dienst}, espere a que se suba y vuelva a comprobar.",
     "foto": "Foto (en la carpeta elegida)",
     "album": "Álbum",
     "grund": "Motivo"
   },
-  "nur_lesen": "De {dienst} el programa solo lee; allí no puede crear álbumes. Para esta conexión use «{zurueck}»."
+  "nur_lesen": "De {dienst} el programa solo lee; allí no puede crear álbumes. Para esta conexión use «{zurueck}».",
+  "assistent": {
+    "titel_zurueck": "Asistente de importación",
+    "unter_zurueck": "Trae álbumes de Nextcloud, Google Fotos o ZIP de álbumes a sus fotos como etiqueta. Antes se guarda una copia.",
+    "titel_hin": "Asistente de exportación",
+    "unter_hin": "Crea álbumes en Nextcloud a partir de las etiquetas de álbum de sus fotos. Sus fotos no cambian.",
+    "ablauf": "Pasos",
+    "schritt_von": "Paso {nr} de {n}",
+    "schritte": {
+      "quelle": {
+        "kurz": "Elegir origen",
+        "titel": "¿De dónde vienen los álbumes?",
+        "text": "Elija de dónde se leen los álbumes. Solo se lee: en el origen no cambia nada."
+      },
+      "ziel": {
+        "kurz": "Elegir destino",
+        "titel": "¿Adónde van los álbumes?",
+        "text": "Elija el Nextcloud en el que se crean álbumes a partir de las etiquetas de álbum de sus fotos."
+      },
+      "plan": {
+        "kurz": "Crear plan",
+        "titel": "Crear plan",
+        "text": "El programa lee los álbumes y busca las fotos correspondientes en su carpeta de imágenes. Todavía no cambia nada."
+      },
+      "auswahl": {
+        "kurz": "Elegir álbumes",
+        "titel": "Elegir álbumes",
+        "text": "Marque o desmarque: solo se pasan los álbumes marcados. Gris = nada que hacer, amarillo = faltan fotos."
+      },
+      "schreiben_zurueck": {
+        "kurz": "Escribir etiquetas",
+        "titel": "Escribir las etiquetas de álbum en las fotos",
+        "text": "Tras su confirmación se guarda una copia de cada foto afectada y recibe la etiqueta de álbum. Puede deshacerlo en «Copias de seguridad»."
+      },
+      "schreiben_hin": {
+        "kurz": "Crear álbumes",
+        "titel": "Crear álbumes en Nextcloud",
+        "text": "Crea los álbumes elegidos en Nextcloud y añade las fotos. Sus fotos en el PC no cambian; no se borra nada."
+      },
+      "fertig": {
+        "kurz": "Listo",
+        "titel": "Listo",
+        "text": "Así terminó el proceso."
+      }
+    },
+    "quellen": {
+      "nextcloud": "Nextcloud",
+      "takeout": "Google Fotos (exportación de Takeout)",
+      "onedrive": "OneDrive (descargar el álbum como ZIP)",
+      "icloud": "Fotos de iCloud (descargar el álbum como ZIP)",
+      "eigene": "Álbumes propios (archivos ZIP o carpetas)"
+    },
+    "quellen_kurz": {
+      "nextcloud": "Nextcloud",
+      "takeout": "Google Fotos",
+      "onedrive": "OneDrive",
+      "icloud": "iCloud",
+      "eigene": "Álbumes propios"
+    },
+    "quellen_hilfe": {
+      "takeout": "Exporte «Google Fotos» en takeout.google.com; elija aquí la carpeta descomprimida o el archivo ZIP.",
+      "onedrive": "Un álbum descargado en onedrive.com; el nombre del archivo ZIP es el nombre del álbum.",
+      "icloud": "Un álbum descargado en icloud.com («Original sin modificar»); el nombre del archivo ZIP es el nombre del álbum.",
+      "eigene": "Cada archivo ZIP es un álbum; su nombre es el nombre del álbum (en una carpeta, también cada subcarpeta). Las fotos deben ser los mismos archivos que en la carpeta de imágenes."
+    },
+    "waehlen": {
+      "takeout": "Elegir exportación de Google Fotos",
+      "onedrive": "Elegir álbumes de OneDrive (ZIP)",
+      "icloud": "Elegir álbumes de iCloud (ZIP)",
+      "eigene": "Elegir álbumes propios"
+    },
+    "knoepfe": {
+      "weiter": "Siguiente  →",
+      "zurueck": "←  Atrás",
+      "plan": "Crear plan",
+      "neu": "Nuevo proceso",
+      "sicherungen": "Deshacer …",
+      "ordner": "Carpeta …",
+      "zip": "Archivo ZIP …",
+      "zips": "Archivos ZIP …",
+      "einrichten": "Configurar conexión …",
+      "verwalten": "Conexiones …"
+    },
+    "leer": "aún no se ha elegido nada",
+    "nc_waehlen": "Elegir conexión",
+    "und_weitere": "y {anzahl} más",
+    "ordner_ziel": "Las etiquetas de álbum se escriben en las fotos de la carpeta {ordner} (se puede cambiar arriba).",
+    "ordner_quelle": "Las etiquetas de álbum se leen de la carpeta de imágenes {ordner} (se puede cambiar arriba).",
+    "kein_ordner": "Elija primero arriba la carpeta de imágenes, por favor.",
+    "plan_von": "Origen: {quelle}\nCarpeta de imágenes: {ordner}",
+    "plan_nach": "Destino: {quelle}\nCarpeta de imágenes: {ordner}",
+    "info": {
+      "plan": "{alben}, {fotos}",
+      "auswahl": "{alben} elegidos",
+      "vorab": "elegido con el archivo ZIP en el paso 1"
+    },
+    "auspacken_nach": "Fotos que faltan a:",
+    "auspacken_standard": "Importación de álbumes",
+    "auspacken_hilfe": "Las fotos del origen que aún no están en la carpeta de imágenes se extraen aquí al escribir –una subcarpeta por álbum– y reciben allí la etiqueta de álbum. Las fotos que ya están en la carpeta de imágenes solo reciben la etiqueta (sin duplicados). También puede ser otra unidad.",
+    "auspacken_waehlen": "Elegir carpeta para las fotos que faltan",
+    "auspacken_plan": "Faltan {fotos} en la carpeta de imágenes; se extraerán en {ziel} (una subcarpeta por álbum).",
+    "auspacken_frage": "Primero se extraen {fotos} en {ziel}.",
+    "ausgepackt": "{fotos} extraídas en {ziel}.",
+    "so_gehts": {
+      "nextcloud": "Así funciona con Nextcloud:\n1. Elija abajo su conexión. Si aún no hay ninguna, configúrela con «Configurar conexión …»; necesita la dirección de su Nextcloud, su nombre de usuario y una contraseña de aplicación.\n2. Haga clic en «Siguiente». El programa lee los álbumes que creó en Nextcloud o en el móvil y muestra lo que haría.\n3. Solo después de su confirmación cada foto del PC recibe la etiqueta de álbum. En Nextcloud no cambia nada.",
+      "takeout": "Así funciona con Google Fotos:\n1. Abra takeout.google.com e inicie sesión. Haga clic en «Desmarcar todo» y marque solo «Google Fotos».\n2. Haga clic en «Siguiente paso» y luego en «Crear exportación». Google le envía un correo cuando la exportación está lista; puede tardar horas.\n3. Descargue todos los archivos ZIP con el enlace del correo. Si son varios, póngalos todos en una carpeta propia.\n4. Elija aquí el archivo con «Archivo ZIP …» o la carpeta con todas las partes con «Carpeta …». No tiene que descomprimir nada.",
+      "onedrive": "Así funciona con OneDrive:\n1. Abra onedrive.com, inicie sesión, vaya a «Fotos» a la izquierda y luego a «Álbumes» arriba.\n2. Abra el álbum. Marque una foto y pulse Ctrl+A: así quedan seleccionadas todas las fotos del álbum.\n3. Haga clic arriba en «Descargar». En la carpeta «Descargas» habrá un archivo como «OneDrive_1_22-12-2026.zip».\n4. Cambie el nombre del archivo al que deba tener el álbum, por ejemplo «Vacaciones en el mar.zip». El nombre del archivo será el nombre del álbum.\n5. Elija el archivo aquí con «Archivos ZIP …». Puede quedarse en «Descargas»; no tiene que descomprimirlo.\nRepita los pasos 2 a 4 para cada álbum más; después puede elegir todos los ZIP a la vez.",
+      "icloud": "Así funciona con iCloud:\n1. Abra icloud.com/photos e inicie sesión con su cuenta de Apple.\n2. Haga clic en el álbum, a la izquierda bajo «Álbumes».\n3. Haga clic en una foto y pulse Ctrl+A: así quedan seleccionadas todas las fotos del álbum (como máximo 1000 a la vez).\n4. Haga clic arriba a la derecha en el símbolo de descarga (nube con flecha). Con los tres puntos de al lado puede elegir «Original sin modificar».\n5. En la carpeta «Descargas» habrá «iCloud Fotos.zip». Cambie el nombre del archivo al que deba tener el álbum, por ejemplo «Vacaciones en el mar.zip».\n6. Elija el archivo aquí con «Archivos ZIP …». Puede quedarse en «Descargas»; no tiene que descomprimirlo.\nNota: reciben etiqueta de álbum JPG, PNG y WebP. El programa indica como omitidas las fotos en formato HEIC.",
+      "eigene": "Así funciona con álbumes propios:\n1. En el Explorador, seleccione las fotos que deban formar un álbum (Ctrl+clic para algunas, Ctrl+A para todas las de la carpeta).\n2. Clic derecho sobre la selección y elija «Comprimir en» › «Archivo ZIP». También puede simplemente copiar las fotos en una carpeta.\n3. Cambie el nombre del archivo ZIP o de la carpeta al que deba tener el álbum.\n4. Elija aquí uno o varios archivos ZIP con «Archivos ZIP …», o con «Carpeta …» una carpeta en la que cada ZIP y cada subcarpeta sea un álbum. Esa carpeta no puede estar dentro de la carpeta de imágenes.\nAsí también se lleva álbumes de servicios que no figuran aquí o de un PC antiguo.",
+      "export_nextcloud": "Así funciona:\n1. Elija abajo la conexión con su Nextcloud y haga clic en «Siguiente».\n2. El programa lee las etiquetas de álbum de sus fotos y muestra qué álbumes crearía o ampliaría en Nextcloud.\n3. Los álbumes solo se crean tras su confirmación. Allí las fotos solo se enlazan: en el PC no cambia nada y no se borra nada."
+    },
+    "anleitung_link": "Abrir el manual detallado (F1)",
+    "gewaehlt": "Elegido:",
+    "alben_liste": "Álbumes: {namen}",
+    "kein_platz": "No hay espacio suficiente para extraer",
+    "fehlt": {
+      "verbindung": "Primero elija o configure una conexión.",
+      "datei": "Primero elija el archivo ZIP o la carpeta en «Elegido:».",
+      "ziel": "La carpeta para las fotos que faltan no puede estar donde están los ZIP de álbumes. Elija otra, por favor."
+    },
+    "browser_link": "Abrir en el navegador: {adresse}",
+    "so_gehts_link": "Así funciona …"
+  }
 }

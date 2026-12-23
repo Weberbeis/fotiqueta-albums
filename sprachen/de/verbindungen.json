@@ -3,7 +3,7 @@
   "hilfe": "Das App-Passwort erstellen Sie in Nextcloud unter Einstellungen › Sicherheit. Der Benutzername ist der, den Nextcloud dort beim App-Passwort anzeigt. Ihr normales Nextcloud-Passwort wird hier nie gebraucht.",
   "hilfe_merken": "Windows speichert das App-Passwort verschlüsselt in seiner Anmeldeinformationsverwaltung, gebunden an Ihr Windows-Konto. Ohne Häkchen gilt es nur, bis Sie das Programm schließen.",
   "titel": "Verbindungen",
-  "unter": "Hier richten Sie ein, mit welchem Fotodienst das Programm arbeitet: Nextcloud oder Google Fotos. Auch mehrere sind möglich, je Bilderordner einer.",
+  "unter": "Hier richten Sie die Verbindung zu Ihrer Nextcloud ein. Auch mehrere sind möglich, je Bilderordner eine. Google-Exporte und Album-ZIPs brauchen keine Verbindung: Sie wählen sie im Import-Assistenten.",
   "gespeichert_karte": "Gespeicherte Verbindungen",
   "spalten": {
     "name": "Name",
@@ -22,14 +22,15 @@
     "benutzer": "Benutzername:",
     "passwort": "App-Passwort:",
     "art": "Dienst:",
-    "export": "Takeout-Export:"
+    "export": "Takeout-Export:",
+    "zipalben": "Album-Ordner:"
   },
   "feld_hilfe": {
     "name": "frei wählbar, z. B. „Zuhause“",
     "server": "beginnt mit https://",
     "benutzer": "so, wie Nextcloud ihn beim App-Passwort anzeigt",
     "passwort": "aus Nextcloud › Einstellungen › Sicherheit",
-    "art": "woher die Alben kommen"
+    "art": "früher gespeichert, nur lesen"
   },
   "merken": "App-Passwort merken",
   "verschluesselt": "wird verschlüsselt in Windows gespeichert",
@@ -60,7 +61,8 @@
     "bleiben": "Ihre Alben und Fotos in Nextcloud bleiben, wie sie sind.",
     "selbst": "Das App-Passwort selbst löschen Sie bei Bedarf in Nextcloud unter Einstellungen › Sicherheit.",
     "ja": "Entfernen",
-    "bleiben_takeout": "Der Export und Ihre Alben bei Google bleiben, wie sie sind."
+    "bleiben_takeout": "Der Export und Ihre Alben bei Google bleiben, wie sie sind.",
+    "bleiben_zipalben": "Die ZIP-Dateien und Ordner bleiben, wie sie sind."
   },
   "entfernt": "Verbindung entfernt.",
   "entfernt_pw": "Entfernt, aber Windows konnte das gemerkte App-Passwort nicht löschen.",
@@ -68,9 +70,13 @@
   "gespeichert_takeout": "Gespeichert. Im Export: {alben}.",
   "arten": {
     "nextcloud": "Nextcloud",
+    "zipalben": "Album-ZIPs (Downloads)",
     "takeout": "Google Fotos (Takeout-Export)"
   },
   "export_ordner": "Ordner …",
   "export_zip": "ZIP-Datei …",
-  "export_waehlen": "Takeout-Export wählen"
+  "export_waehlen": "Takeout-Export wählen",
+  "hilfe_zipalben": "Jede ZIP-Datei und jeder Unterordner in diesem Ordner ist ein Album, sein Name ist der Albumname. Die Fotos darin müssen dieselben Dateien sein wie in Ihrem Bilderordner, z. B. auf onedrive.com ein Album herunterladen und die ZIP-Datei umbenennen, oder ein Album selbst packen. Es wird nur gelesen.",
+  "export_waehlen_zipalben": "Ordner mit den Album-ZIPs wählen",
+  "gespeichert_zipalben": "Gespeichert. Gefunden: {alben}."
 }
