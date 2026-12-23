@@ -330,8 +330,26 @@ class Fenster(tu.MehrereVerbindungen):
         self.assertTrue(any("Strg+A" in t for _a, t in abschnitte))
         self.root.geometry("1000x600")
         self.assertTrue(self.warte(lambda: z.info_link.winfo_ismapped(), 3), "kleines Fenster: Link „So geht es …“")
+        # Großes Fenster: Der Link verschwindet, sobald der Kasten Platz hat. Wie groß das Fenster wirklich wird, hängt vom
+        # Bildschirm ab (Windows begrenzt es darauf, der Testrechner von GitHub hat 1024 x 768) - geprüft wird deshalb,
+        # dass Link und Platz zusammenpassen, nicht eine feste Fenstergröße.
         self.root.geometry("1400x1000")
-        self.assertTrue(self.warte(lambda: not z.info_link.winfo_ismapped(), 3))
+
+        def passt():
+            eng = not z.info_kasten.winfo_ismapped() or z.info_kasten.winfo_height() < S.px(58)
+            return bool(z.info_link.winfo_ismapped()) == eng
+        self.warte(lambda: False, 0.5)
+        self.assertTrue(self.warte(passt, 3), "Link „So geht es …“ genau dann, wenn der Kasten keinen Platz hat")
+        hoehe = z.info_kasten.winfo_height                    # und die Entscheidung selbst, ohne echtes Fenster
+        self.addCleanup(setattr, z.info_kasten, "winfo_height", hoehe)
+        z.info_kasten.winfo_ismapped = lambda: True
+        z.info_kasten.winfo_height = lambda: S.px(200)
+        z._info_platz()
+        self.assertFalse(z.info_link.winfo_manager(), "Platz genug: kein Link")
+        z.info_kasten.winfo_height = lambda: S.px(20)
+        z._info_platz()
+        self.assertEqual(z.info_link.winfo_manager(), "pack", "kein Platz: Link")
+        del z.info_kasten.winfo_ismapped
 
     def test_schild_nennt_die_verbindung(self):
         """Nutzer 22.12.2026 (Bildschirmfoto „iCloud 34.0.6 verbunden“): Das Schild im Kopf gehört zur Verbindung, nicht
