@@ -38,11 +38,22 @@ def texte(zurueck, dienst="Nextcloud"):
     """Überschriften der Seite; erst zur Laufzeit gelesen, denn die Sprache steht beim Laden des Moduls noch nicht fest"""
     seite = "zurueck" if zurueck else "hin"
     return {s: T(seite, s, dienst=dienst) for s in ("titel", "start", "stand", "da", "unter")} | {
-        "symbol": "runter" if zurueck else "hoch", "hilfe": T("hilfe", seite, dienst=dienst), "info": T("info")}
+        "symbol": "haus" if zurueck else "wolke", "hilfe": T("hilfe", seite, dienst=dienst), "info": T("info")}
 
 
 def A(*pfad, **werte):
     return T("assistent", *pfad, **werte)
+
+
+def listenpfad(foto, ordner, pm=os.path):
+    """Pfad eines Fotos für „Liste zeigen“: im Bilderordner kurz (ab dem Bilderordner), sonst ganz. Ausgepackte Fotos
+    können außerhalb liegen; auf einem anderen Laufwerk scheitert relpath unter Windows (ValueError) - dann blieb die
+    Liste leer (Durchsicht 23.12.2026)."""
+    try:
+        kurz = pm.relpath(foto, ordner)
+    except ValueError:
+        return foto
+    return foto if kurz == pm.pardir or kurz.startswith(pm.pardir + pm.sep) else kurz
 
 
 class AlbenSeite(tk.Frame):
@@ -54,6 +65,7 @@ class AlbenSeite(tk.Frame):
         self.app, self.zurueck, self.schluessel = app, zurueck, "zurueck" if zurueck else "hin"
         self.stand, self.uebertraegt, self.meldung_text, self.listenfenster = None, False, "", None
         self.schritte, self.schritt, self.ergebnis = SCHRITTE[zurueck], SCHRITTE[zurueck][0], None
+        self.gestoppt = False                        # der letzte Durchgang wurde gestoppt, der Plan gilt noch
         self.ergebnis_kurz, self.gewaehlt_vorher = "", 0
         gemerkt = merker.lesen()
         q = gemerkt.get("import_quelle")
@@ -334,6 +346,8 @@ class AlbenSeite(tk.Frame):
                 side="left", padx=(px(6), 0))
         self.k_neu = ttk.Button(t.unten, text=A("knoepfe", "neu"), command=self.neu_beginnen, style="Primaer.TButton")
         self.k_neu.pack(side="left")
+        self.k_weitermachen = ttk.Button(t.unten, text=A("knoepfe", "weitermachen"), command=self.weitermachen,
+                                         style="Primaer.TButton")
 
     def _unten(self):
         px = S.px
@@ -401,8 +415,16 @@ class AlbenSeite(tk.Frame):
             return self.ergebnis is not None
         return True
 
+    def weitermachen(self):
+        """Nach „Stoppen“ mit demselben Plan den Rest erledigen (wie „starten“, also wieder mit Rückfrage)"""
+        if not self.gestoppt or not self.stand or self.app.laeuft:
+            return
+        self.ergebnis, self.gestoppt = None, False
+        self.gehe("schreiben")
+        self.starten()
+
     def neu_beginnen(self):
-        self.ergebnis = None
+        self.ergebnis, self.gestoppt = None, False
         self.veraltet()
         self.gehe(self.schritte[0])
 
@@ -693,6 +715,13 @@ class AlbenSeite(tk.Frame):
             if hasattr(t, "zurueck"):
                 S.an(t.zurueck, frei)
         S.an(self.k_neu, frei)
+        rest = self.gestoppt and bool(self.stand and self._gewaehlt()[1])
+        self.k_neu.configure(style="TButton" if rest else "Primaer.TButton")
+        S.an(self.k_weitermachen, frei and rest)
+        if rest and not self.k_weitermachen.winfo_manager():
+            self.k_weitermachen.pack(side="left", padx=(0, S.px(6)), before=self.k_neu)
+        elif not rest:
+            self.k_weitermachen.pack_forget()
         S.an(self.k_stopp, not self.app.stopp.is_set())
         if laeuft and hier and not self.k_stopp.winfo_manager():
             self.k_stopp.pack(side="left", padx=(S.px(10), 0))
@@ -778,6 +807,7 @@ class AlbenSeite(tk.Frame):
             for t in self.tafeln.values():
                 t.grid_forget()
             self.tafeln["plan"].grid(row=1, column=0, sticky="nsew")
+        self.gestoppt = False                        # der Plan passt nicht mehr: „Weitermachen“ entfällt
         if self.stand and self.ergebnis is not None and not grund:
             return self.auffrischen()
         if self.stand or grund:
@@ -929,7 +959,13 @@ class AlbenSeite(tk.Frame):
         holen, stand = self._auspacken_gewaehlt(), self.stand
         fotos = {f for a in self._waehlbar() if a["gewaehlt"] for f, _t, _i in a["neu"]} - holen
         return self.app.vorbereiten(self, lambda: self.app.platz_zeilen(fotos, stand, holen),
-                                    lambda platz: self._rueckfrage(platz) and self._los())
+                                    lambda platz: self._nach_rueckfrage(stand, platz))
+
+    def _nach_rueckfrage(self, stand, platz):
+        """Geschrieben wird nur mit dem Plan, zu dem die Rückfrage gehört. Ist er inzwischen verworfen (anderer Ordner,
+        andere Verbindung - auch während die Rückfrage offen war), geschieht nichts; vorher gab es einen Programmfehler."""
+        if self.stand is stand and self._rueckfrage(platz) and self.stand is stand:
+            self._los()
 
     def _los(self):
         self.gewaehlt_vorher = self._gewaehlt()[0]
@@ -996,7 +1032,7 @@ class AlbenSeite(tk.Frame):
         """Ergebnis melden; ohne Abbruch geht der Assistent zu „Fertig“ mit derselben Meldung."""
         self._fertig_melden(text, fehler, fehl, bei_abbruch)
         if not fehler or fehler == "gestoppt":
-            self.ergebnis = text
+            self.ergebnis, self.gestoppt = text, fehler == "gestoppt"
             self.fertig_text.configure(text=self.meldung_text)
             self.gehe("fertig")
         else:
@@ -1006,7 +1042,7 @@ class AlbenSeite(tk.Frame):
         self.fortschritt.configure(text=sprache.text("allgemein", "gestoppt") if fehler == "gestoppt" else T("abgebrochen") if fehler
                                    else sprache.text("allgemein", "fertig"))
         if fehler == "gestoppt":
-            return self.melde("hinweis", T("gestoppt_text", text=text))
+            return self.melde("hinweis", T("gestoppt_text" if self._gewaehlt()[1] else "gestoppt_fertig", text=text))
         if fehler:
             return self.melde("fehler", fehler + ("" if isinstance(fehler, ue.Programmfehler) else bei_abbruch))
         self.balken["value"] = self.balken["maximum"]
@@ -1045,7 +1081,7 @@ class AlbenSeite(tk.Frame):
             t.heading(s, text=T("liste", s), anchor="w")
             t.column(s, width=px(b), anchor="w")
         for foto, album, grund in eintraege:
-            t.insert("", "end", values=(os.path.relpath(foto, self.stand["ordner"]), album, grund))
+            t.insert("", "end", values=(listenpfad(foto, self.stand["ordner"]), album, grund))
         rollen = ttk.Scrollbar(k.innen, orient="vertical", command=t.yview)
         t.configure(yscrollcommand=S.balken_bei_bedarf(rollen, t))
         t.pack(side="left", fill="both", expand=True)

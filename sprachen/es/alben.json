@@ -97,7 +97,8 @@
   "aufgenommen": "{fotos} añadidas a {alben} y contadas de nuevo en {dienst}.",
   "nicht_fertig": "La transferencia no ha terminado. «Comprobar» muestra lo que falta; nada se añade dos veces.",
   "abgebrochen": "Interrumpido",
-  "gestoppt_text": "Detenido. {text} El mismo botón sigue con el resto.",
+  "gestoppt_text": "Detenido. {text} «Continuar» sigue con el resto.",
+  "gestoppt_fertig": "Detenido. {text}",
   "fehl": "{fotos} no, véase «Ver omitidas».",
   "fertig_text": "Terminado: {text}",
   "ausgelassen_wurden": {
@@ -190,6 +191,7 @@
       "zurueck": "←  Atrás",
       "plan": "Crear plan",
       "neu": "Nuevo proceso",
+      "weitermachen": "Continuar",
       "sicherungen": "Deshacer …",
       "ordner": "Carpeta …",
       "zip": "Archivo ZIP …",
@@ -218,7 +220,7 @@
     "auspacken_frage": "Primero se extraen {fotos} en {ziel}.",
     "ausgepackt": "{fotos} extraídas en {ziel}.",
     "so_gehts": {
-      "nextcloud": "Así funciona con Nextcloud:\n1. Elija abajo su conexión. Si aún no hay ninguna, configúrela con «Configurar conexión …»; necesita la dirección de su Nextcloud, su nombre de usuario y una contraseña de aplicación.\n2. Haga clic en «Siguiente». El programa lee los álbumes que creó en Nextcloud o en el móvil y muestra lo que haría.\n3. Solo después de su confirmación cada foto del PC recibe la etiqueta de álbum. En Nextcloud no cambia nada.",
+      "nextcloud": "Así funciona con Nextcloud:\n1. Elija abajo su conexión. Si aún no hay ninguna, configúrela con «Configurar conexión …»; solo necesita la dirección de su Nextcloud; la sesión se inicia en el navegador.\n2. Haga clic en «Siguiente». El programa lee los álbumes que creó en Nextcloud o en el móvil y muestra lo que haría.\n3. Solo después de su confirmación cada foto del PC recibe la etiqueta de álbum. En Nextcloud no cambia nada.",
       "takeout": "Así funciona con Google Fotos:\n1. Abra takeout.google.com e inicie sesión. Haga clic en «Desmarcar todo» y marque solo «Google Fotos».\n2. Haga clic en «Siguiente paso» y luego en «Crear exportación». Google le envía un correo cuando la exportación está lista; puede tardar horas.\n3. Descargue todos los archivos ZIP con el enlace del correo. Si son varios, póngalos todos en una carpeta propia.\n4. Elija aquí el archivo con «Archivo ZIP …» o la carpeta con todas las partes con «Carpeta …». No tiene que descomprimir nada.",
       "onedrive": "Así funciona con OneDrive:\n1. Abra onedrive.com, inicie sesión, vaya a «Fotos» a la izquierda y luego a «Álbumes» arriba.\n2. Abra el álbum. Marque una foto y pulse Ctrl+A: así quedan seleccionadas todas las fotos del álbum.\n3. Haga clic arriba en «Descargar». En la carpeta «Descargas» habrá un archivo como «OneDrive_1_22-12-2026.zip».\n4. Cambie el nombre del archivo al que deba tener el álbum, por ejemplo «Vacaciones en el mar.zip». El nombre del archivo será el nombre del álbum.\n5. Elija el archivo aquí con «Archivos ZIP …». Puede quedarse en «Descargas»; no tiene que descomprimirlo.\nRepita los pasos 2 a 4 para cada álbum más; después puede elegir todos los ZIP a la vez.",
       "icloud": "Así funciona con iCloud:\n1. Abra icloud.com/photos e inicie sesión con su cuenta de Apple.\n2. Haga clic en el álbum, a la izquierda bajo «Álbumes».\n3. Haga clic en una foto y pulse Ctrl+A: así quedan seleccionadas todas las fotos del álbum (como máximo 1000 a la vez).\n4. Haga clic arriba a la derecha en el símbolo de descarga (nube con flecha). Con los tres puntos de al lado puede elegir «Original sin modificar».\n5. En la carpeta «Descargas» habrá «iCloud Fotos.zip». Cambie el nombre del archivo al que deba tener el álbum, por ejemplo «Vacaciones en el mar.zip».\n6. Elija el archivo aquí con «Archivos ZIP …». Puede quedarse en «Descargas»; no tiene que descomprimirlo.\nNota: reciben etiqueta de álbum JPG, PNG y WebP. El programa indica como omitidas las fotos en formato HEIC.",

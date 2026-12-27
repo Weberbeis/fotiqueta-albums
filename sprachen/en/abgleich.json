@@ -2,6 +2,9 @@
   "_info": "Messages while checking, transferring, writing and renaming (uebertragung.py)",
   "ordner_fehlt": "The folder does not exist.",
   "nicht_in_nextcloud": "This folder is not inside the Nextcloud folder. Please choose a folder inside it.",
+  "sicherung_ueberschneidet": "The picture folder and the backup folder “{sicherung}” lie inside one another. The backups would then be treated like photos. Please choose a different backup folder under “Backups”.",
+  "export_im_bilderordner": "The unpacked Google export is inside the picture folder. The photos would then be compared with themselves. Please put the export into a separate folder, e.g. in “Downloads”.",
+  "sperre_fehler": "Windows cannot tell at the moment whether Fotiqueta is writing to the photos. No photos were changed. Please close both programs and try again.",
   "melden": {
     "anmeldung": "Checking sign-in …",
     "suchen": "Searching photos …",
@@ -34,7 +37,9 @@
     "keine_kontrolle": "written, but verification was not possible ({grund})",
     "online_ungelesen": "online only, album tag not read",
     "mehrdeutig": "same capture time as a photo on the PC, but not certainly the same image – not matched",
-    "format": "File type {endung} gets no album tag (only JPG, PNG, WebP)"
+    "format": "File type {endung} gets no album tag (only JPG, PNG, WebP)",
+    "platz_belegt": "another file now lies at the planned place – please create the plan again",
+    "nicht_ausgepackt": "could not be unpacked ({art})"
   },
   "name": {
     "leer": "Please enter a name.",

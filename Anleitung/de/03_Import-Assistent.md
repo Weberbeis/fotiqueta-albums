@@ -36,6 +36,9 @@ Das gilt für OneDrive, iCloud und Eigene Alben:
   Laufwerk ist möglich. Ausgepackte Fotos behalten das Dateidatum aus der ZIP. Vor dem Start prüft das Programm, ob der Platz
   reicht.
 - **Die ZIP-Datei wird nur gelesen** und darf in „Downloads“ bleiben. Danach können Sie sie löschen.
+- **Stoppen** können Sie jederzeit. Im letzten Schritt setzt **Weitermachen** denselben Plan fort.
+- **ZIP-Dateien mit Passwort** kann das Programm nicht lesen. Solche Fotos werden übergangen, und der Plan nennt die Datei.
+  Packen Sie die Fotos dann ohne Passwort neu.
 - **Fotiqueta braucht die ZIP nicht:** Es liest die Alben aus den Tags in den Fotos. Die ausgepackten Fotos sind für Fotiqueta
   neue Fotos, die Sie dort wie gewohnt umbenennen und mit „Ordnerstruktur bauen“ einsortieren können – der Album-Tag wandert
   mit.

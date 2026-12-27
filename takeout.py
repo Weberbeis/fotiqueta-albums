@@ -28,6 +28,7 @@ import os
 import re
 import unicodedata
 import zipfile
+import zlib
 
 import dienst_basis as db
 import sprache
@@ -119,6 +120,13 @@ class _Datei:
             self._sha1 = h.hexdigest()
         return self._sha1
 
+    def sha1_oder_nichts(self):
+        """Prüfsumme; None, wenn sich das Foto im Export nicht lesen lässt (LESEFEHLER) - dann passt es zu keiner Datei"""
+        try:
+            return self.sha1()
+        except LESEFEHLER:
+            return None
+
     @property
     def titel(self):
         t = self.angaben.get("title")
@@ -149,6 +157,41 @@ def _name_am_pc(foto, online):
     """Name eines Fotos am PC; bei Platzhaltern „nur online“ ohne die Endung des Clients (.nextcloud)"""
     n = os.path.basename(foto)
     return n[:-10] if foto in online and n.lower().endswith(".nextcloud") else n
+
+
+# Was beim Lesen einer Datei aus einem Export schiefgehen kann, ohne dass das Programm einen Fehler hat: Platte oder Netz
+# (OSError), beschädigte ZIP (BadZipFile, zlib.error, EOFError), ZIP mit Passwort (RuntimeError) und ein Packverfahren, das
+# Python nicht auspacken kann (NotImplementedError). Vorher wurde daraus ein „Programmfehler“ (Durchsicht 23.12.2026).
+LESEFEHLER = (OSError, zipfile.BadZipFile, zlib.error, EOFError, RuntimeError, NotImplementedError)
+_VERFAHREN = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED, zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA,
+              getattr(zipfile, "ZIP_ZSTANDARD", zipfile.ZIP_STORED)}       # Zstandard kennt Python ab 3.14
+
+
+def zip_hindernis(info):
+    """Warum sich ein ZIP-Eintrag nicht auspacken lässt: „passwort“, „verfahren“ oder None (geht)."""
+    if info.flag_bits & 0x1:
+        return "passwort"
+    return None if info.compress_type in _VERFAHREN else "verfahren"
+
+
+def zip_name(info):
+    """Name eines ZIP-Eintrags. ZIP-Dateien vom Mac schreiben die Namen als UTF-8, setzen aber das Kennzeichen dafür nicht;
+    zipfile liest sie dann als CP437 („Föhn.jpg“ -> „F├╢hn.jpg“). Ohne Kennzeichen gilt deshalb UTF-8, wenn die Bytes
+    gültiges UTF-8 sind - echte CP437-Namen mit Umlauten sind das praktisch nie. Geöffnet wird der Eintrag weiter unter
+    info.filename."""
+    name = info.filename
+    if not info.flag_bits & 0x800 and not name.isascii():
+        try:
+            name = name.encode("cp437").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return name
+
+
+def _lang_pfad(pfad):
+    """Windows-Schreibweise für Pfade über 260 Zeichen (sicherung.lang_pfad; erst hier geladen)"""
+    import sicherung
+    return sicherung.lang_pfad(pfad)
 
 
 def sha1_datei(pfad):
@@ -278,7 +321,7 @@ class Takeout:
             for info in z.infolist():
                 if info.is_dir():
                     continue
-                teile = info.filename.replace("\\", "/").split("/")
+                teile = zip_name(info).replace("\\", "/").split("/")
                 dazu(teile[:-1], teile[-1], info.file_size,
                      lambda pfad=pfad, name=info.filename: self._zip(pfad).open(name), f"{pfad}!{info.filename}")
 
@@ -328,7 +371,7 @@ class Takeout:
                     try:
                         with oeffnen() as f:
                             inhalt = json.loads(f.read().decode("utf-8-sig"))
-                    except (OSError, ValueError, UnicodeDecodeError, zipfile.BadZipFile):
+                    except (ValueError, *LESEFEHLER):        # ValueError: auch UnicodeDecodeError und kaputtes JSON
                         continue
                     if not isinstance(inhalt, dict):
                         continue
@@ -439,6 +482,12 @@ class Takeout:
                 self._index.setdefault(d.schluessel, d)
         return self._index.get(kennung)
 
+    def liegt_in(self, ordner):
+        """Liegt ein ausgepacktes Foto des Exports im Bilderordner? Dann würde es mit sich selbst verglichen, und die Tags
+        kämen in den Export statt in die eigenen Fotos. ZIP-Dateien stören dort nicht."""
+        b = os.path.normcase(os.path.abspath(ordner)).rstrip("\\/") + os.sep
+        return any("!" not in d.pfad and os.path.normcase(os.path.abspath(d.pfad)).startswith(b) for d in self._dateien)
+
     def groesse(self, kennung):
         """Bytes des Fotos mit dieser ID (0 = unbekannt), für die Platzprüfung vor dem Auspacken"""
         d = self._datei(kennung)
@@ -472,15 +521,16 @@ class Takeout:
     def gehoert(self, pfad, kennung):
         """Ist die Datei am Ziel schon dieses Foto (früher ausgepackt)? Gemerkte Zuordnung oder gleiche Bytes."""
         e = self._gemerkt_laden().get(os.path.normcase(os.path.abspath(pfad)))
+        lang = _lang_pfad(pfad)                      # ausgepackt wird auch über 260 Zeichen - dann auch so nachsehen
         try:
-            if isinstance(e, dict) and e.get("id") == kennung and abs(os.stat(pfad).st_mtime_ns - int(e["zeit"])) <= 15 * 10 ** 8:
+            if isinstance(e, dict) and e.get("id") == kennung and abs(os.stat(lang).st_mtime_ns - int(e["zeit"])) <= 15 * 10 ** 8:
                 return True
         except (OSError, KeyError, TypeError, ValueError):
             pass
         d = self._datei(kennung)
         try:
-            return d is not None and os.path.getsize(pfad) == d.groesse and sha1_datei(pfad) == d.sha1()
-        except OSError:
+            return d is not None and os.path.getsize(lang) == d.groesse and sha1_datei(lang) == d.sha1()
+        except LESEFEHLER:
             return False
         finally:
             self.schliessen()
@@ -490,7 +540,7 @@ class Takeout:
         gemerkt = self._gemerkt_laden()
         for f, kennung in paare.items():
             try:
-                gemerkt[os.path.normcase(os.path.abspath(f))] = {"id": kennung, "zeit": os.stat(f).st_mtime_ns}
+                gemerkt[os.path.normcase(os.path.abspath(f))] = {"id": kennung, "zeit": os.stat(_lang_pfad(f)).st_mtime_ns}
             except OSError:
                 continue
         self._gemerkt_sichern(gemerkt)
@@ -556,7 +606,7 @@ class Takeout:
             gleich_gross = nach_groesse.get(groesse, [])
             if gleich_gross:                         # 1. gleiche Bytes: nur Dateien gleicher Größe werden gelesen
                 sha = sha1_datei(f)
-                treffer = eindeutig([d for d in gleich_gross if d.sha1() == sha])
+                treffer = eindeutig([d for d in gleich_gross if d.sha1_oder_nichts() == sha])
                 if treffer:
                     erg[f] = db.Fundstelle(treffer)
                     continue

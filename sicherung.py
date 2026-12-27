@@ -65,6 +65,18 @@ def anderer_als_fotiqueta():
     return f if os.path.normcase(os.path.abspath(ordner_finden())) != os.path.normcase(os.path.abspath(f)) else None
 
 
+def ueberschneidet(sicherung_ordner, bild_ordner):
+    """Liegt der Sicherungsordner im Bilderordner, der Bilderordner im Sicherungsordner, oder sind beide derselbe? Dann
+    gälten die Sicherungskopien selbst als Fotos: Der nächste Lauf schriebe Tags in die Kopien statt in die Fotos, und das
+    Zurücknehmen stellte nicht mehr den Stand davor her (Durchsicht 23.12.2026). Fotiqueta bricht in diesem Fall ab
+    (Fotiqueta_kern.liegt_in, „ueberschneidung“); hier ebenso."""
+    if not sicherung_ordner or not bild_ordner:
+        return False
+    s = os.path.normcase(os.path.abspath(sicherung_ordner)).rstrip("\\/") + os.sep
+    b = os.path.normcase(os.path.abspath(bild_ordner)).rstrip("\\/") + os.sep
+    return s.startswith(b) or b.startswith(s)
+
+
 def freier_platz(ordner):
     """Freie Bytes auf dem Laufwerk des Ordners (auch wenn es den Ordner noch nicht gibt), None = nicht feststellbar"""
     o = os.path.abspath(ordner)
@@ -149,6 +161,30 @@ def _ersetzen(tmp, z, versuche=6):
             time.sleep(0.5 * (i + 1))
 
 
+def _auf_platte(pfad, versuche=6):
+    """Inhalt der Datei fest auf die Platte bringen, BEVOR sie an ihren Platz kommt. Sonst könnte nach einem Stromausfall
+    der Name schon stimmen, der Inhalt aber fehlen (externe Prüfung 23.12.2026). OSError, wenn das Laufwerk es nicht kann.
+    Kurz gesperrt (Virenscanner, Abgleich): mehrmals versuchen wie _ersetzen - sonst gälte das Foto gleich als nicht gesichert."""
+    for i in range(versuche):
+        try:
+            with open(pfad, "r+b") as f:
+                os.fsync(f.fileno())
+            return
+        except PermissionError:
+            if i == versuche - 1:
+                raise
+            time.sleep(0.5 * (i + 1))
+
+
+def _json_speichern(pfad, daten):
+    """Erst vollständig daneben schreiben (bis auf die Platte), dann ersetzen"""
+    with open(pfad + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(daten, f, ensure_ascii=False, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    _ersetzen(pfad + ".tmp", pfad)
+
+
 def _kopiere_geprueft(quelle, tmp, versuche=3):
     """Größe und Datum müssen vor und nach dem Kopieren gleich sein, sonst noch einmal."""
     def stand(p):
@@ -170,6 +206,7 @@ class Lauf:
 
     def __init__(self, basis, bild_ordner, version, vorgang="", zusatz=None):
         self.basis, self.anzahl, self.angelegt = os.path.abspath(basis), 0, False
+        self._gesichert = set()                      # Fotos mit gültiger Sicherung in diesem Lauf (normierte Pfade)
         jetzt = datetime.now()
         kennung, n = jetzt.strftime("%Y-%m-%d_%H-%M-%S"), 1
         self._kennung, self._eigener_ordner = kennung, False
@@ -202,12 +239,7 @@ class Lauf:
         self.angelegt = True
 
     def _kopf_speichern(self):
-        p = os.path.join(self.ordner, "lauf.json")
-        with open(p + ".tmp", "w", encoding="utf-8") as f:
-            json.dump(self.kopf, f, ensure_ascii=False, indent=1)
-            f.flush()
-            os.fsync(f.fileno())
-        _ersetzen(p + ".tmp", p)
+        _json_speichern(os.path.join(self.ordner, "lauf.json"), self.kopf)
 
     def _zeile(self, daten):
         with open(os.path.join(self.ordner, "lauf.jsonl"), "a", encoding="utf-8") as f:
@@ -216,6 +248,8 @@ class Lauf:
             os.fsync(f.fileno())
 
     def sichern(self, foto):
+        if _norm(foto) in self._gesichert:           # schon gesichert: Die erste Sicherung ist der Stand VOR dem Lauf -
+            return                                   # ein zweites Sichern überschriebe sie mit dem geänderten Foto
         lp, frei = lang_pfad(foto), freier_platz(self.basis)
         try:
             if frei is not None and frei - os.path.getsize(lp) < PLATZ_RESERVE:
@@ -228,6 +262,7 @@ class Lauf:
             try:
                 _kopiere_geprueft(lp, tmp)
                 os.chmod(tmp, 0o600)                 # Schreibschutz des Fotos nicht mitnehmen
+                _auf_platte(tmp)                     # erst wenn die Kopie sicher liegt, darf das Foto geändert werden
                 _ersetzen(tmp, lz)
             finally:
                 _weg(tmp)
@@ -235,6 +270,7 @@ class Lauf:
             # Fotiqueta beim Zurücknehmen an, es sei eine alte Einmal-Sicherung, und löschte den Eintrag des Fotos.
             self._zeile({"original": os.path.abspath(foto), "sicherung": os.path.relpath(z, self.ordner), "protokoll": None,
                          "schluessel": None, "ki_vorher": None, "ohne_protokoll": True})
+            self._gesichert.add(_norm(foto))
             self.anzahl += 1
         except OSError as e:
             if e.errno == errno.ENOSPC or getattr(e, "winerror", None) in (112, 39):
@@ -242,12 +278,21 @@ class Lauf:
             raise SicherungFehler(T("fehler", "nicht_moeglich", art=type(e).__name__)) from None
 
     def verwerfen(self, foto):
-        """Das Foto wurde doch nicht verändert - seine Sicherung wird nicht gebraucht."""
+        """Das Foto wurde doch nicht verändert - seine Sicherung wird nicht gebraucht.
+        Erst der Vermerk, dann das Löschen (externe Prüfung 23.12.2026): Scheitert der Vermerk (Platte voll), bleibt die
+        Sicherung vollständig und das Zurücknehmen stellt denselben Inhalt wieder her. Umgekehrt stünde das Foto im Lauf,
+        seine Sicherung aber fehlte - der Lauf ließe sich nie ganz zurücknehmen. Nur einmal und nur für gesicherte Fotos."""
+        if _norm(foto) not in self._gesichert:
+            return
+        try:
+            self._zeile({"original": os.path.abspath(foto), "verworfen": True})
+        except OSError:
+            return
+        self._gesichert.discard(_norm(foto))
+        self.anzahl -= 1
         try:
             _weg(lang_pfad(ziel(foto, self.ordner)))
-            self._zeile({"original": os.path.abspath(foto), "verworfen": True})
-            self.anzahl -= 1
-        except (OSError, SicherungFehler):
+        except SicherungFehler:
             pass
 
     def beenden(self):
@@ -378,6 +423,10 @@ def zuruecknehmen(basis, kennung, melden=lambda text, i=0, n=0: None, danach=lam
             shutil.copy2(quelle, tmp)
             if os.path.getsize(tmp) != os.path.getsize(quelle):
                 raise OSError("Kopie unvollständig")
+            try:
+                _auf_platte(tmp, versuche=2)         # wie beim Sichern: erst fest auf der Platte, dann an den Platz
+            except OSError:
+                pass                                 # manche Netzlaufwerke können das nicht - das Zurücknehmen geht vor
             _ersetzen(tmp, lang_pfad(foto))
             fertig += 1
         except SicherungFehler as e:
@@ -403,9 +452,7 @@ def zuruecknehmen(basis, kennung, melden=lambda text, i=0, n=0: None, danach=lam
         p = os.path.join(lauf["ordner"], "lauf.json")
         kopf["zurueckgenommen"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         try:
-            with open(p + ".tmp", "w", encoding="utf-8") as f:
-                json.dump(kopf, f, ensure_ascii=False, indent=1)
-            _ersetzen(p + ".tmp", p)
+            _json_speichern(p, kopf)
         except OSError as e:
             _weg(p + ".tmp")
             fehler.append((p, T("fehler", "vermerk", art=type(e).__name__)))

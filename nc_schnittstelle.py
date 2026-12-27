@@ -6,6 +6,10 @@ Sicherheitsregeln - hier an EINER Stelle erzwungen, in Nextcloud._anfrage():
 - MKCOL, das Ziel von COPY und beide Seiten von MOVE müssen unter /photos/<uid>/albums/ liegen, sonst wird NICHTS gesendet. MOVE
   geht nur von Album zu Album und überschreibt nie (Overwrite: F) - Dateien lassen sich damit nicht verschieben.
 - nur https, Umleitungen werden nicht befolgt. Das App-Passwort bleibt im Arbeitsspeicher.
+- Anmeldung im Browser (Login Flow v2 von Nextcloud, anmeldung_beginnen/anmeldung_abfragen): zwei POST ohne Anmeldedaten,
+  nur an „<Server>/index.php/login/v2“ und an die Abfrage-Adresse, die Nextcloud dort nennt - und nur, wenn diese und die
+  Seite für den Browser auf demselben Server liegen (https, gleicher Rechner, gleicher Port). Das Programm sieht dabei weder
+  das Nextcloud-Passwort noch den zweiten Faktor; es erhält ein eigenes App-Passwort.
 Nur Python-Standardbibliothek."""
 import base64
 import json
@@ -13,11 +17,14 @@ import os
 import re
 import socket
 import ssl
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import http.client
 import xml.etree.ElementTree as ET
+import xml.parsers.expat
 
 import aktualisierung
 import dienst_basis as db
@@ -31,6 +38,16 @@ DAV = "/remote.php/dav"
 NS_D, NS_OC = "{DAV:}", "{http://owncloud.org/ns}"
 ZEITLIMIT = 60                                       # Sekunden je Anfrage
 ZEITLIMIT_LISTE = 300                                # Inhalt eines Ordners oder Albums mit vielen Fotos
+# So viel Antwort wird höchstens gelesen (externe Prüfung 23.12.2026): Ein falsch eingestellter oder fremder Server kann
+# das Programm sonst mit einer endlosen Antwort den Speicher füllen lassen. 64 MB reichen für etwa 90.000 Fotos in EINEM
+# Ordner; gelesen wird je Ordner und je Album einzeln.
+ANTWORT_HOECHSTENS = 64 * 1024 ** 2
+ANMELDE_HOECHSTENS = 1024 ** 2                       # Antworten der Anmeldung im Browser sind wenige hundert Zeichen
+ANMELDE_PFAD = "/index.php/login/v2"                 # Login Flow v2: Anmeldung im Browser beginnen
+ANMELDE_DAUER = 20 * 60                              # so lange nimmt Nextcloud die Bestätigung an
+ANMELDE_PAUSE = 2                                    # Sekunden zwischen zwei Abfragen
+ANMELDE_AUSSETZER = 90                               # Sekunden: so lange darf die Verbindung beim Warten ausfallen (WLAN weg)
+ANMELDE_ZEITLIMIT = 10                               # Sekunden je Abfrage - länger warten „Stoppen“ und Schließen nie
 
 FRAGE_DATEI = (b'<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">'
                b'<d:prop><oc:fileid/><oc:size/><d:getcontentlength/><oc:owner-id/><d:resourcetype/></d:prop></d:propfind>')
@@ -94,6 +111,188 @@ def _meldung(status):
     return T("nc", "umleitung" if 300 <= status < 400 else "unerwartet", status=str(status))
 
 
+def _senden(oeffner, anfrage, zeitlimit, hoechstens=None):
+    """Anfrage senden -> (Status, Inhalt). Jeder Fehler wird zu einem NcFehler mit einer Meldung, die der Nutzer versteht."""
+    grenze = hoechstens or ANTWORT_HOECHSTENS
+    try:
+        with oeffner.open(anfrage, timeout=zeitlimit) as a:
+            status, roh = a.status, a.read(grenze + 1)       # nie mehr als die Grenze in den Speicher
+            # read(n) meldet - anders als read() - nicht, wenn die Verbindung mitten in der Antwort endet (Durchsicht
+            # 23.12.2026): Die halbe Antwort galt als ganze und wurde als „nicht lesbar“ / „keine Nextcloud“ gemeldet.
+            laenge = a.headers.get("Content-Length") or ""
+            if laenge.isdigit() and len(roh) < min(int(laenge), grenze + 1):
+                raise http.client.IncompleteRead(roh, int(laenge) - len(roh))
+    except urllib.error.HTTPError as e:
+        status = e.code
+        e.close()
+        raise NcFehler(_meldung(status), status) from None
+    except (TimeoutError, socket.timeout):
+        raise NcFehler(T("nc", "zeit")) from None
+    except urllib.error.URLError as e:
+        g = e.reason
+        if isinstance(g, ssl.SSLCertVerificationError):
+            text = T("nc", "zertifikat")
+        elif isinstance(g, socket.gaierror):
+            text = T("nc", "nicht_gefunden")
+        elif isinstance(g, (TimeoutError, socket.timeout)):
+            text = T("nc", "zeit")
+        else:
+            text = T("nc", "keine_verbindung", art=type(g).__name__)
+        raise NcFehler(text) from None
+    except (OSError, ValueError) as e:
+        raise NcFehler(T("nc", "unterbrochen", art=type(e).__name__)) from None
+    except Exception as e:                           # z. B. http.client.HTTPException
+        raise NcFehler(T("nc", "verbindungsfehler", art=type(e).__name__)) from None
+    if len(roh) > grenze:
+        raise NcFehler(T("nc", "zu_gross", mb=max(1, grenze // 1024 ** 2)), status)
+    return status, roh
+
+
+def _ohne_dtd(roh):
+    """Antworten von WebDAV haben nie eine DTD. Eine Antwort mit DTD (eigene Entities - bekannt für „Billion Laughs“ und
+    das Einbinden fremder Dateien) wird gar nicht erst gelesen (externe Prüfung 23.12.2026). Eine DTD stünde vor dem
+    ersten Element; weiter liest diese Vorprüfung nicht, sie kostet auch bei großen Antworten keine Zeit."""
+    class ErstesElement(Exception):
+        pass
+
+    def dtd(*_):
+        raise NcFehler(T("nc", "unlesbar"))
+
+    def element(*_):
+        raise ErstesElement
+    p = xml.parsers.expat.ParserCreate()
+    p.StartDoctypeDeclHandler, p.StartElementHandler = dtd, element
+    try:
+        p.Parse(roh, True)
+    except ErstesElement:
+        pass
+    except xml.parsers.expat.ExpatError:
+        raise NcFehler(T("nc", "unlesbar")) from None
+
+
+# ---- Anmeldung im Browser (Login Flow v2) ------------------------------------------------------------------------------
+def _ort(adresse):
+    """(Rechner, Port) einer https-Adresse, sonst None"""
+    try:
+        t = urllib.parse.urlsplit(adresse)
+        return (t.hostname.lower(), t.port or 443) if t.scheme.lower() == "https" and t.hostname and not t.username else None
+    except (ValueError, AttributeError):
+        return None
+
+
+def _geraet():
+    """Name, unter dem Nextcloud das App-Passwort führt (Einstellungen › Sicherheit): „Fotiqueta Albums (PC-Name)“"""
+    pc = re.sub(r"[^A-Za-z0-9._-]", "", socket.gethostname() or "")[:40]
+    return "Fotiqueta Albums" + (f" ({pc})" if pc else "")
+
+
+def _anmelde_adresse(adresse, basis, ende):
+    """Adresse, die Nextcloud für die Anmeldung nennt: nur am eingetragenen Server und nur genau in der Form
+    „<Server>[/index.php]/login/v2/<ende>“ - ohne Benutzerangabe, Leer- und Steuerzeichen, „\\“, „..“, Abfrage oder Anker.
+    -> die Adresse, aus dem eingetragenen Server neu zusammengesetzt, oder None. So bekommt der Browser nichts Ungeprüftes
+    (Durchsicht 23.12.2026: „HTTPS://…“, ein Leerzeichen davor oder „/../“ wurden angenommen)."""
+    if not isinstance(adresse, str) or not adresse.startswith("https://") or not adresse.isascii() \
+            or re.search(r"[\x00-\x20\x7f\\?#@]", adresse):
+        return None
+    try:
+        pfad, unter = urllib.parse.urlsplit(adresse).path, urllib.parse.urlsplit(basis).path
+    except ValueError:
+        return None
+    if _ort(adresse) is None or _ort(adresse) != _ort(basis) or not pfad.startswith(unter + "/"):
+        return None
+    rest = pfad[len(unter):]
+    return basis + rest if re.fullmatch(r"(/index\.php)?/login/v2/" + ende, rest) else None
+
+
+def _anmelde_post(basis, adresse, daten=None, zeitlimit=ZEITLIMIT):
+    """Die zweite Stelle, die etwas sendet - ohne Anmeldedaten und nur für die Anmeldung im Browser."""
+    if _ort(adresse) is None or _ort(adresse) != _ort(basis):
+        raise Verboten("Anmeldung nur am eingetragenen Server")
+    if not (adresse == basis + ANMELDE_PFAD and daten is None
+            or adresse == _anmelde_adresse(adresse, basis, "poll") and daten is not None):
+        raise Verboten("POST nur für die Anmeldung im Browser")
+    kopf = {"User-Agent": _geraet(), "Accept": "application/json", "OCS-APIRequest": "true"}
+    if daten is not None:
+        kopf["Content-Type"] = "application/x-www-form-urlencoded"
+    anfrage = urllib.request.Request(adresse, data=daten if daten is not None else b"", headers=kopf, method="POST")
+    status, roh = _senden(urllib.request.build_opener(_KeineUmleitung()), anfrage, zeitlimit, ANMELDE_HOECHSTENS)
+    try:
+        antwort = json.loads(roh.decode("utf-8"))
+    except ValueError:
+        antwort = None
+    if not isinstance(antwort, dict):
+        raise NcFehler(T("nc", "anmeldung_nicht"), status)
+    return antwort
+
+
+def anmeldung_beginnen(server):
+    """Anmeldung im Browser anstoßen. -> {"basis", "login" (Seite für den Browser), "endpunkt", "token"}
+    Nextcloud muss beide Adressen auf demselben Server nennen wie eingetragen - sonst wird nichts geöffnet und nichts
+    abgefragt (falsch eingestellter Server hinter einem Proxy, oder jemand lenkt um)."""
+    basis = server_adresse(server)
+    try:
+        a = _anmelde_post(basis, basis + ANMELDE_PFAD)
+    except NcFehler as e:
+        if e.status in (404, 405):                   # keine Nextcloud oder eine sehr alte ohne diese Anmeldung
+            raise NcFehler(T("nc", "anmeldung_nicht"), e.status) from None
+        raise
+    abfrage = a.get("poll") if isinstance(a.get("poll"), dict) else {}
+    login, endpunkt, token = a.get("login"), abfrage.get("endpoint"), abfrage.get("token")
+    if not all(isinstance(x, str) and x for x in (login, endpunkt, token)):
+        raise NcFehler(T("nc", "anmeldung_nicht"))
+    login, endpunkt = _anmelde_adresse(login, basis, "flow/[A-Za-z0-9_-]+"), _anmelde_adresse(endpunkt, basis, "poll")
+    if not login or not endpunkt:
+        raise NcFehler(T("nc", "anmeldung_adresse"))
+    return {"basis": basis, "login": login, "endpunkt": endpunkt, "token": token}
+
+
+def anmeldung_abfragen(anmeldung, zeitlimit=ANMELDE_ZEITLIMIT):
+    """Hat der Nutzer im Browser bestätigt? -> None (noch nicht) oder (Server, Benutzername, App-Passwort).
+    Nextcloud gibt das App-Passwort nur ein einziges Mal heraus. Der Server ist immer der eingetragene: Über ihn lief die
+    Anmeldung nachweislich; die Adresse, die Nextcloud selbst nennt, kann bei falscher Einstellung einen anderen Pfad haben."""
+    try:
+        a = _anmelde_post(anmeldung["basis"], anmeldung["endpunkt"],
+                          urllib.parse.urlencode({"token": anmeldung["token"]}).encode("ascii"), zeitlimit)
+    except NcFehler as e:
+        if e.status == 404:                          # noch nicht bestätigt
+            return None
+        raise
+    benutzer, passwort = a.get("loginName"), a.get("appPassword")
+    if not all(isinstance(x, str) and x.strip() for x in (benutzer, passwort)):
+        raise NcFehler(T("nc", "anmeldung_nicht"))
+    return anmeldung["basis"], benutzer.strip(), passwort.strip()
+
+
+def im_browser_anmelden(server, oeffnen, stopp=lambda: False, pause=None, dauer=None, aussetzer=None):
+    """Ganzer Ablauf: beginnen, Seite im Browser öffnen (oeffnen(adresse)), abfragen, bis der Nutzer bestätigt hat.
+    -> (Server, Benutzername, App-Passwort) oder None, wenn gestoppt wurde.
+    Fällt die Verbindung beim Warten aus, wird bis zu „aussetzer“ Sekunden weiter gefragt (nach jedem Fehler seltener) -
+    die Anmeldung im Browser soll an einem kurzen WLAN-Ausfall nicht scheitern."""
+    pause, dauer = pause or ANMELDE_PAUSE, dauer or ANMELDE_DAUER
+    aussetzer = ANMELDE_AUSSETZER if aussetzer is None else aussetzer
+    anmeldung = anmeldung_beginnen(server)
+    oeffnen(anmeldung["login"])
+    ende, ausfall_seit, in_folge = time.monotonic() + dauer, None, 0
+    while time.monotonic() < ende:
+        naechste = time.monotonic() + min(pause * 2 ** in_folge, max(pause, 15))
+        while time.monotonic() < naechste:           # in kleinen Schritten warten: „Stoppen“ wirkt sofort
+            if stopp():
+                return None
+            time.sleep(0.05)
+        try:
+            erg = anmeldung_abfragen(anmeldung, ANMELDE_ZEITLIMIT)
+        except NcFehler as e:                        # kurzer Aussetzer der Verbindung: die Anmeldung im Browser nicht verlieren
+            jetzt = time.monotonic()
+            ausfall_seit, in_folge = jetzt if ausfall_seit is None else ausfall_seit, in_folge + 1
+            if e.status not in (None, 429, 502, 503, 504) or jetzt - ausfall_seit > aussetzer:
+                raise
+            continue
+        ausfall_seit, in_folge = None, 0
+        if erg:
+            return erg
+    raise NcFehler(T("nc", "anmeldung_zeit", minuten=round(dauer / 60)))
+
+
 class Nextcloud:
     art, name = "nextcloud", "Nextcloud"
     faehigkeiten = frozenset({"anlegen", "hinzufuegen", "umbenennen"})
@@ -146,30 +345,7 @@ class Nextcloud:
             k["Destination"] = self.basis + ziel
             k["Overwrite"] = "F"
         anfrage = urllib.request.Request(self.basis + pfad, data=daten, headers=k, method=methode)
-        try:
-            with self._oeffner.open(anfrage, timeout=zeitlimit or self._zeitlimit) as a:
-                return a.status, a.read()
-        except urllib.error.HTTPError as e:
-            status = e.code
-            e.close()
-            raise NcFehler(_meldung(status), status) from None
-        except (TimeoutError, socket.timeout):
-            raise NcFehler(T("nc", "zeit")) from None
-        except urllib.error.URLError as e:
-            g = e.reason
-            if isinstance(g, ssl.SSLCertVerificationError):
-                text = T("nc", "zertifikat")
-            elif isinstance(g, socket.gaierror):
-                text = T("nc", "nicht_gefunden")
-            elif isinstance(g, (TimeoutError, socket.timeout)):
-                text = T("nc", "zeit")
-            else:
-                text = T("nc", "keine_verbindung", art=type(g).__name__)
-            raise NcFehler(text) from None
-        except (OSError, ValueError) as e:
-            raise NcFehler(T("nc", "unterbrochen", art=type(e).__name__)) from None
-        except Exception as e:                       # z. B. http.client.HTTPException
-            raise NcFehler(T("nc", "verbindungsfehler", art=type(e).__name__)) from None
+        return _senden(self._oeffner, anfrage, zeitlimit or self._zeitlimit)
 
     def _propfind(self, pfad, tiefe, frage):
         """-> [(Pfad nach /remote.php/dav, dekodierte Teile, {Eigenschaft: Text}, ist_ordner)]"""
@@ -177,6 +353,7 @@ class Nextcloud:
                                     zeitlimit=max(self._zeitlimit, ZEITLIMIT_LISTE) if tiefe else None)
         if status != 207:
             raise NcFehler(T("nc", "adresse_falsch", status=str(status)), status)
+        _ohne_dtd(roh)
         try:
             wurzel = ET.fromstring(roh)
         except ET.ParseError:

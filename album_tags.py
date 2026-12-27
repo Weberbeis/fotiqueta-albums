@@ -66,9 +66,13 @@ def fotos_suchen(ordner, stopp=lambda: False):
     da, online = [], []
 
     def fehler(e):
-        if e.filename and os.path.normcase(e.filename) == os.path.normcase(ordner):
+        if e.filename and os.path.normcase(e.filename) == os.path.normcase(lang):
             raise TagFehler(T("exiftool", "ordner"))
-    for wurzel, unter, dateien in os.walk(ordner, onerror=fehler):
+    import sicherung                                 # erst hier: lange Pfade (über 260 Zeichen) auch unter Windows finden
+    lang = sicherung.lang_pfad(ordner)
+    for wurzel, unter, dateien in os.walk(lang, onerror=fehler):
+        echt = wurzel                                # mit der langen Schreibweise von Windows
+        wurzel = ordner if wurzel == lang else os.path.join(ordner, wurzel[len(lang):].lstrip("\\/"))
         if stopp():
             raise Gestoppt
         unter.sort(key=str.lower)
@@ -79,7 +83,7 @@ def fotos_suchen(ordner, stopp=lambda: False):
                 online.append(p)
             elif klein.endswith(ENDUNGEN):
                 try:
-                    merkmale = getattr(os.stat(p), "st_file_attributes", 0)
+                    merkmale = getattr(os.stat(os.path.join(echt, n)), "st_file_attributes", 0)
                 except OSError:
                     merkmale = 0
                 (online if merkmale & NUR_ONLINE else da).append(p)

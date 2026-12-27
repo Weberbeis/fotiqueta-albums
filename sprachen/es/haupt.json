@@ -47,6 +47,7 @@
   "alben_geaendert": "Los álbumes han cambiado.",
   "sicherung_waehlen": "Elegir carpeta de copias",
   "sicherung_im_fotoordner": "Esta carpeta está dentro de la carpeta de imágenes. Elija otra, por favor.",
+  "sicherung_ueber_fotoordner": "La carpeta de imágenes está dentro de esta carpeta. Elija otra, por favor.",
   "sicherung_in_nextcloud": "Esta carpeta está dentro de la carpeta de Nextcloud. Las copias acabarían en Nextcloud como fotos. Elija otra, por favor.",
   "nicht_gespeichert": "Windows no ha guardado el ajuste.",
   "verbindung_name": "Conexión «{name}».",
@@ -69,6 +70,7 @@
   "exiftool_fehlt": "Falta ExifTool. Sin ExifTool no se pueden leer las etiquetas de álbum. Elíjalo arriba con «Examinar …».",
   "programmfehler": "Error del programa ({art}, {datei} línea {zeile}). Envíe una imagen de este mensaje en el chat, por favor.",
   "ordner_belegt": "Esta carpeta ya pertenece a la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes.",
+  "ordner_mit_sicherung": "Esta carpeta y la carpeta de copias «{sicherung}» están una dentro de la otra. Las copias se tratarían entonces como fotos. Elija primero otra carpeta de copias en «Copias de seguridad».",
   "dienste": {
     "nextcloud": "Nextcloud",
     "takeout": "Google Fotos",
@@ -96,7 +98,8 @@
     "bisher": "Hasta ahora: {ordner}",
     "bisher_keiner": "Todavía no hay ninguna carpeta de imágenes elegida.",
     "ja": "Usar carpeta",
-    "belegt": "Fotiqueta envió la carpeta «{ordner}». Está dentro del ámbito de la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes, así que no se cambió nada."
+    "belegt": "Fotiqueta envió la carpeta «{ordner}». Está dentro del ámbito de la conexión «{name}». El programa trabaja con un solo servicio por carpeta de imágenes, así que no se cambió nada.",
+    "sicherung": "Fotiqueta envió la carpeta «{ordner}». Esta y la carpeta de copias «{sicherung}» están una dentro de la otra. Las copias se tratarían entonces como fotos, así que no se cambió nada."
   },
   "ohne_verbindung": {
     "kopf": "Aún no hay conexión",

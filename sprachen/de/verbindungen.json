@@ -1,9 +1,9 @@
 {
   "_info": "Seite „Verbindungen“",
-  "hilfe": "Das App-Passwort erstellen Sie in Nextcloud unter Einstellungen › Sicherheit. Der Benutzername ist der, den Nextcloud dort beim App-Passwort anzeigt. Ihr normales Nextcloud-Passwort wird hier nie gebraucht.",
+  "hilfe": "Am einfachsten: die Adresse Ihrer Nextcloud eintragen und „Im Browser anmelden …“ klicken. Sie melden sich im Browser an – dort füllt auch Ihr Passwortmanager aus –, und Nextcloud gibt dem Programm ein eigenes App-Passwort. Oder Sie erstellen das App-Passwort selbst in Nextcloud unter Einstellungen › Sicherheit und tragen es mit dem Benutzernamen ein. Ihr normales Nextcloud-Passwort sieht das Programm nie.",
   "hilfe_merken": "Windows speichert das App-Passwort verschlüsselt in seiner Anmeldeinformationsverwaltung, gebunden an Ihr Windows-Konto. Ohne Häkchen gilt es nur, bis Sie das Programm schließen.",
   "titel": "Verbindungen",
-  "unter": "Hier richten Sie die Verbindung zu Ihrer Nextcloud ein. Auch mehrere sind möglich, je Bilderordner eine. Google-Exporte und Album-ZIPs brauchen keine Verbindung: Sie wählen sie im Import-Assistenten.",
+  "unter": "Hier richten Sie die Verbindung zu Ihrer Nextcloud ein – auch mehrere, je Bilderordner eine. Google-Exporte und Album-ZIPs brauchen keine.",
   "gespeichert_karte": "Gespeicherte Verbindungen",
   "spalten": {
     "name": "Name",
@@ -28,8 +28,8 @@
   "feld_hilfe": {
     "name": "frei wählbar, z. B. „Zuhause“",
     "server": "beginnt mit https://",
-    "benutzer": "so, wie Nextcloud ihn beim App-Passwort anzeigt",
-    "passwort": "aus Nextcloud › Einstellungen › Sicherheit",
+    "benutzer": "kommt mit der Anmeldung im Browser",
+    "passwort": "ebenso – oder aus Nextcloud › Sicherheit",
     "art": "früher gespeichert, nur lesen"
   },
   "merken": "App-Passwort merken",
@@ -42,7 +42,7 @@
     "fehlt": "fehlt",
     "keins": "nicht nötig"
   },
-  "pw_fehlt": "Das App-Passwort fehlt. Bitte eingeben und „Prüfen und speichern“ klicken.",
+  "pw_fehlt": "Das App-Passwort fehlt. Bitte „Im Browser anmelden …“ klicken oder es eingeben und „Prüfen und speichern“ klicken.",
   "erst_nach_pruefen": "Gespeichert wird erst, wenn die Verbindung geklappt hat.",
   "arbeitet_mit": "Das Programm arbeitet jetzt mit „{name}“.",
   "doppelt": "Diese Verbindung gibt es schon, sie heißt „{name}“.",
@@ -78,5 +78,12 @@
   "export_waehlen": "Takeout-Export wählen",
   "hilfe_zipalben": "Jede ZIP-Datei und jeder Unterordner in diesem Ordner ist ein Album, sein Name ist der Albumname. Die Fotos darin müssen dieselben Dateien sein wie in Ihrem Bilderordner, z. B. auf onedrive.com ein Album herunterladen und die ZIP-Datei umbenennen, oder ein Album selbst packen. Es wird nur gelesen.",
   "export_waehlen_zipalben": "Ordner mit den Album-ZIPs wählen",
-  "gespeichert_zipalben": "Gespeichert. Gefunden: {alben}."
+  "gespeichert_zipalben": "Gespeichert. Gefunden: {alben}.",
+  "browser": "Im Browser anmelden …",
+  "browser_wartet": "Im Browser ist die Anmeldeseite Ihrer Nextcloud offen. Melden Sie sich dort an und erlauben Sie den Zugriff. Das Programm wartet darauf (höchstens {minuten} Minuten).",
+  "browser_stoppt": "Die Anmeldung wird abgebrochen …",
+  "browser_abgebrochen": "Die Anmeldung im Browser wurde abgebrochen. Es wurde nichts gespeichert.",
+  "browser_neu_noetig": "Beim nächsten Start ist dann eine neue Anmeldung im Browser nötig.",
+  "browser_seite_schliessen": "Bitte schließen Sie die Anmeldeseite im Browser.",
+  "browser_vorhandene": "Für dieses Konto gab es schon die Verbindung „{name}“ – sie hat jetzt das neue App-Passwort."
 }

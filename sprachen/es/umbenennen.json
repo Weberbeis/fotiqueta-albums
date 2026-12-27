@@ -37,6 +37,7 @@
   "laeuft": "Cambiando el nombre …",
   "nicht_fertig": "Sin terminar",
   "nicht_geaendert": "Las fotos no se han cambiado.",
+  "gestoppt_vorher": "Detenido antes de cambiar nada. El álbum conserva su nombre.",
   "neu_einlesen": "Vuelva a leer los álbumes, por favor.",
   "in_nextcloud": "en {dienst}",
   "in_fotos": "en {fotos}",

@@ -208,12 +208,19 @@ class ZipAlben(to.Takeout):
                 except (OSError, zipfile.BadZipFile):
                     self.hinweise.append(T("zipalben", "zip_unlesbar", name=os.path.basename(p)))
                     continue
+                gesperrt = {}                        # Fotos, die sich nicht auspacken lassen: Grund -> Anzahl
                 for info in infos:
-                    name = info.filename.replace("\\", "/").rsplit("/", 1)[-1]
+                    name = to.zip_name(info).replace("\\", "/").rsplit("/", 1)[-1]
                     if name.lower().endswith(to.ENDUNGEN) and not name.startswith("._"):     # „._x.jpg“: Mac-Beiwerk
+                        hindernis = to.zip_hindernis(info)
+                        if hindernis:                # mit Passwort oder unbekanntem Packverfahren: nennen statt abbrechen
+                            gesperrt[hindernis] = gesperrt.get(hindernis, 0) + 1
+                            continue
                         eintraege.append((titel, _ZipDatei(f"{p}!{info.filename}", name, info.file_size,
                                                            lambda p=p, n=info.filename: self._zip(p).open(n), _zip_zeit(info),
                                                            info.CRC)))
+                for grund, anzahl in sorted(gesperrt.items()):
+                    self.hinweise.append(T("zipalben", "zip_" + grund, name=os.path.basename(p), anzahl=anzahl))
             else:
                 try:
                     namen = sorted(os.listdir(p))
@@ -256,7 +263,7 @@ class ZipAlben(to.Takeout):
                 for d in gruppe:
                     try:
                         h = d.sha1()
-                    except (OSError, zipfile.BadZipFile):
+                    except to.LESEFEHLER:
                         continue
                     if h in gesehen:
                         weg.add(id(d))
@@ -280,7 +287,7 @@ class ZipAlben(to.Takeout):
                 for d in gruppe:
                     try:
                         summen[id(d)] = d.sha1()
-                    except (OSError, zipfile.BadZipFile):
+                    except to.LESEFEHLER:
                         pass
             if len(set(summen.values())) > 1:
                 for d in gruppe:
@@ -288,22 +295,48 @@ class ZipAlben(to.Takeout):
 
     @staticmethod
     def _kopie(d, ziel, hoechstens=None):
-        """Foto (auch aus einer ZIP-Datei) in eine Datei legen, auf Wunsch nur den Anfang; False, wenn es nicht geht"""
+        """Foto (auch aus einer ZIP-Datei) in eine Datei legen, auf Wunsch nur den Anfang; False, wenn es sich nicht lesen
+        lässt. Geht das Schreiben nicht (Temp-Ordner voll), bricht der Plan ab: Ein still übergangenes Foto gälte sonst
+        als fehlend und würde doppelt ausgepackt."""
         try:
-            with d.oeffnen() as q, open(ziel, "wb") as z:
-                if hoechstens:
-                    z.write(q.read(hoechstens))
-                else:
-                    shutil.copyfileobj(q, z)
-            return True
-        except (OSError, zipfile.BadZipFile):
+            q = d.oeffnen()
+        except to.LESEFEHLER:
             return False
+        with q:
+            try:
+                z = open(ziel, "wb")
+            except OSError:
+                raise db.DienstFehler(T("zipalben", "temp_voll")) from None
+            rest = hoechstens
+            try:
+                while rest is None or rest > 0:
+                    try:
+                        block = q.read(to.PAKET if rest is None else min(rest, to.PAKET))
+                    except to.LESEFEHLER:
+                        return False
+                    if not block:
+                        break
+                    z.write(block)
+                    if rest is not None:
+                        rest -= len(block)
+                z.flush()
+            except OSError:
+                raise db.DienstFehler(T("zipalben", "temp_voll")) from None
+            finally:
+                try:
+                    z.close()
+                except OSError:                      # voller Datenträger: ist oben schon gemeldet
+                    pass
+        return True
 
     def _in_paketen(self, fotos, ganz):
         """Album-Fotos ({ID: Foto}) paketweise als Dateien bereitstellen: ExifTool liest keine ZIP-Dateien. Liefert je Paket
         {Pfad: ID}; danach wird das Paket wieder gelöscht - im Temp-Ordner liegt nie mehr als PAKET_DATEIEN Fotos bzw.
         PAKET_BYTES. ganz=False: bei JPEG genügt der Anfang (dort steht die Aufnahmezeit)."""
-        tmp = tempfile.mkdtemp(prefix="fotiqueta_albums_")
+        try:
+            tmp = tempfile.mkdtemp(prefix="fotiqueta_albums_")
+        except OSError:
+            raise db.DienstFehler(T("zipalben", "temp_voll")) from None
         try:
             paket, groesse, nr = {}, 0, 0
             for schl, d in fotos.items():

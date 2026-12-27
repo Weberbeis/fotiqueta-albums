@@ -15,7 +15,7 @@
 | Part | Contents |
 |---|---|
 | [01 Introduction](01_Einleitung.md) | What the program is for, what you need, the first start. |
-| [02 Setting up a connection](02_Verbindung.md) | Nextcloud address, user and app password; several connections. |
+| [02 Setting up a connection](02_Verbindung.md) | Sign in via the browser or enter an app password; several connections. |
 | [03 Import assistant](03_Import-Assistent.md) | The five steps, what happens to photos from a ZIP, how the program finds your photos. |
 | [04 Source Nextcloud](04_Nextcloud.md) | Bring albums from Nextcloud or your phone into the photos. |
 | [05 Source Google Photos](05_Google_Fotos.md) | Request an export from Google (Takeout), download it and read it in. |

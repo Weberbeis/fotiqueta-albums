@@ -37,6 +37,7 @@
   "laeuft": "Wird umbenannt …",
   "nicht_fertig": "Nicht fertig",
   "nicht_geaendert": "Die Fotos wurden nicht geändert.",
+  "gestoppt_vorher": "Gestoppt, bevor etwas geändert wurde. Das Album heißt weiter wie bisher.",
   "neu_einlesen": "Bitte die Alben neu einlesen.",
   "in_nextcloud": "in {dienst}",
   "in_fotos": "in {fotos}",

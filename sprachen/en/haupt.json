@@ -47,6 +47,7 @@
   "alben_geaendert": "Albums have changed.",
   "sicherung_waehlen": "Choose backup folder",
   "sicherung_im_fotoordner": "This folder is inside the picture folder. Please choose another one.",
+  "sicherung_ueber_fotoordner": "The picture folder is inside this folder. Please choose another one.",
   "sicherung_in_nextcloud": "This folder is inside the Nextcloud folder. The backups would then end up in Nextcloud as photos. Please choose another one.",
   "nicht_gespeichert": "Windows did not save the setting.",
   "verbindung_name": "Connection “{name}”.",
@@ -69,6 +70,7 @@
   "exiftool_fehlt": "ExifTool is missing. Without ExifTool the album tags cannot be read. Please choose it with “Browse …” at the top.",
   "programmfehler": "Program error ({art}, {datei} line {zeile}). Please send a picture of this message in the chat.",
   "ordner_belegt": "This folder already belongs to the connection “{name}”. The program works with only one service per picture folder.",
+  "ordner_mit_sicherung": "This folder and the backup folder “{sicherung}” lie inside one another. The backups would then be treated like photos. Please choose a different backup folder under “Backups” first.",
   "dienste": {
     "nextcloud": "Nextcloud",
     "takeout": "Google Photos",
@@ -96,7 +98,8 @@
     "bisher": "Until now: {ordner}",
     "bisher_keiner": "No picture folder has been chosen there yet.",
     "ja": "Use folder",
-    "belegt": "Fotiqueta sent the folder “{ordner}”. It lies within the area of the connection “{name}”. The program works with only one service per picture folder, so nothing was changed."
+    "belegt": "Fotiqueta sent the folder “{ordner}”. It lies within the area of the connection “{name}”. The program works with only one service per picture folder, so nothing was changed.",
+    "sicherung": "Fotiqueta sent the folder “{ordner}”. It and the backup folder “{sicherung}” lie inside one another. The backups would then be treated like photos, so nothing was changed."
   },
   "ohne_verbindung": {
     "kopf": "No connection yet",

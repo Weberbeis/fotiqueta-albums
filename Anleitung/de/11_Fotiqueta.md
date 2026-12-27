@@ -11,6 +11,9 @@ Beide Programme können sich einen Bilderordner zuspielen:
 
 Übergeben wird nur der Ordner, nie Zugangsdaten. Mit Nextcloud und Google spricht nur Fotiqueta Albums.
 
+Ist in diesem Programm gerade eine Rückfrage offen, wartet der Ordner aus Fotiqueta, bis sie beantwortet ist. Liegen der
+geschickte Ordner und der Sicherungsordner ineinander, ändert das Programm nichts und meldet das.
+
 ---
 
 Weiter mit: [Sicherungen und Rückgängig](12_Sicherungen.md)

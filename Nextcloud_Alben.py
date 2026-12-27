@@ -36,8 +36,8 @@ EXE = os.path.abspath(sys.executable) if getattr(sys, "frozen", False) else None
 # (Nextcloud, Google-Takeout, Album-ZIPs) bzw. die Nextcloud des Exports wählt Schritt 1 - nicht mehr der Menüeintrag.
 EINTRAEGE = {"hin": ("hin", "nextcloud"), "zurueck": ("zurueck", None)}
 # Nutzer 22.12.2026: Import steht oben, dann Export
-SEITEN = (("zurueck", "runter", "import"), ("hin", "hoch", "export"), ("alben", "album", "werkzeuge"),
-          ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "wolke", "system"), ("system", "zahnrad", "system"))
+SEITEN = (("zurueck", "haus", "import"), ("hin", "wolke", "export"), ("alben", "album", "werkzeuge"),
+          ("sicherungen", "zurueck", "werkzeuge"), ("verbindungen", "stecker", "system"), ("system", "zahnrad", "system"))
 
 
 def unter():
@@ -271,6 +271,9 @@ class App:
             if belegt:
                 return S.rueckfrage(self.root, T("ordner_waehlen"), [("text", T("ordner_belegt", name=belegt["name"]))], None,
                                     sprache.text("allgemein", "schliessen"), stufe="gelb")
+            if sicherung.ueberschneidet(sicherung.ordner_finden(), o):       # die Sicherungen gälten sonst als Fotos
+                return S.rueckfrage(self.root, T("ordner_waehlen"), [("text", T("ordner_mit_sicherung",
+                                    sicherung=sicherung.ordner_finden()))], None, sprache.text("allgemein", "schliessen"), stufe="gelb")
             self.ordner.set(os.path.normpath(o))
             self._ordner_merken()
             if self.verbindungen.aktiv:
@@ -308,6 +311,9 @@ class App:
         except tk.TclError:
             pass
         ordner, ziel = d["ordner"], d.get("ziel") or "zurueck"
+        if sicherung.ueberschneidet(sicherung.ordner_finden(), ordner):      # wie bei der Wahl von Hand: nichts ändern
+            return S.rueckfrage(self.root, T("uebergabe", "titel"), [("text", T("uebergabe", "sicherung", ordner=ordner,
+                                sicherung=sicherung.ordner_finden()))], None, sprache.text("allgemein", "schliessen"), stufe="gelb")
         art = "takeout" if ziel == "google" else "nextcloud"
         seite = "hin" if ziel == "hin" else "zurueck"
         if seite == "zurueck":                       # Import-Assistent: Quelle wie gewünscht vorwählen
@@ -392,6 +398,8 @@ class App:
         for fotos in {self.ordner.get(), *(v["ordner"] for v in self.verbindungen.liste)} - {""}:
             if (os.path.normcase(o) + os.sep).startswith(os.path.normcase(fotos).rstrip("\\/") + os.sep):
                 return T("sicherung_im_fotoordner")
+            if sicherung.ueberschneidet(o, fotos):   # umgekehrt: Der Bilderordner läge im Sicherungsordner
+                return T("sicherung_ueber_fotoordner")
         if ue.asch.im_abgleich(os.path.join(o, "x")):
             return T("sicherung_in_nextcloud")
         return "" if merker.merken("sicherungsordner", o) else T("nicht_gespeichert")
@@ -468,6 +476,17 @@ class App:
             return None
         return v["server"], v["benutzer"], self.verbindungen.passwort(v["id"])
 
+    def zugang_nextcloud(self):
+        """Wie zugangsdaten(), aber immer einer Nextcloud: Umbenannte Alben lassen sich auch zurücknehmen, wenn gerade eine
+        Verbindung zu einem anderen Dienst gewählt ist. None = keine da oder das App-Passwort fehlt"""
+        if self.art() == "nextcloud":
+            return self.zugangsdaten()
+        k = self._verbindung_der_art("nextcloud")
+        if not k or not self.verbindungen.bereit(k):
+            return None
+        v = self.verbindungen.nach_id(k)
+        return v["server"], v["benutzer"], self.verbindungen.passwort(k)
+
     def art(self):
         """Art des Dienstes der aktiven Verbindung: „nextcloud“, „zipalben“ oder „takeout“"""
         v = self.verbindungen.aktiv
@@ -537,8 +556,22 @@ class App:
             self.post.put(("fertig", fertig, erg, fehler))
         threading.Thread(target=lauf, daemon=True).start()
 
+    def _dialog_offen(self):
+        """Ist gerade eine Rückfrage offen (oder hält sonst ein Fenster die Eingabe fest)? Dann wartet eine Übergabe von
+        Fotiqueta im Eingang, bis sie zu ist: Sie verwürfe sonst den Plan, zu dem die offene Rückfrage gehört, und legte
+        eine zweite Rückfrage darüber (Durchsicht 23.12.2026)."""
+        d = getattr(self.root, "rueckfrage", None)   # setzt stil.rueckfrage
+        try:
+            if d is not None and d.winfo_exists():
+                return True
+            halter = self.root.grab_current()
+        except (KeyError, tk.TclError):              # z. B. die aufgeklappte Liste einer Auswahl: Tk kennt sie nur dem Namen nach
+            return True
+        return halter is not None and halter is not self.root
+
     def _post_holen(self):
-        if not self.laeuft and time.monotonic() - self._eingang_zeit > 1:      # Übergabe von Fotiqueta (offenes Fenster)
+        # Übergabe von Fotiqueta (offenes Fenster): nur, wenn nichts läuft und keine Rückfrage offen ist
+        if not self.laeuft and time.monotonic() - self._eingang_zeit > 1 and not self._dialog_offen():
             self._eingang_zeit = time.monotonic()
             if os.path.exists(uebergabe.eingang("albums")):
                 d = uebergabe.abholen("albums")

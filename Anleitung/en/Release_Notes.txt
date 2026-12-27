@@ -3,6 +3,61 @@ Fotiqueta Albums – Release notes
 ================================
 
 
+Version 26.12.27
+================
+
+The most important points
+-------------------------
+
+- Sign in via the browser: under “Connections” the address of your Nextcloud is now enough. You sign
+  in in the browser – where your password manager fills in and two-step sign-in works, too – and
+  Nextcloud gives the program an app password of its own. The program never sees your Nextcloud
+  password. The previous way with an app password you create yourself remains.
+- Backup folder and picture folder kept apart: if the two lie inside one another, the program now
+  refuses – when you choose the folders, for a folder sent by Fotiqueta, before every plan and
+  before writing. Before, backup copies could be treated like photos and get album tags themselves.
+  In that case choose a different backup folder under “Backups”.
+
+Also
+----
+
+- Account already has a connection: after signing in via the browser, the existing connection gets
+  the new app password; no second one is created.
+- Backup: backup copies and restored photos are written firmly to the disk before they are put in
+  place – this protects against a power failure. A run can now also be undone completely if a backup
+  that was no longer needed could not be struck from the record, for example when the disk was full.
+- Answers from Nextcloud: the program reads at most 64 MB per answer and no answers with their own
+  character definitions (DTD). Nothing changes for your albums.
+- “Connections” page: the introductory sentence can be read in full. In small windows the message
+  and the buttons stay visible; the list of connections then shows fewer rows.
+- Sign-in refused: the message now also names the way via the browser.
+- New symbols: the import shows an arrow going into a house – it brings your albums home. The export
+  shows an arrow going into the cloud, “Connections” a plug.
+- Renaming albums: if Fotiqueta is writing to the photos, the program now waits before the first
+  change. Clicking “Stop” while it waits leaves everything as it was; before, the album in Nextcloud
+  could already be renamed while the photos were not yet.
+- Album ZIPs with a password: photos from ZIP files with a password, or packed with a method the
+  program cannot unpack, are skipped; the plan names the file and the number. For a damaged ZIP file
+  the reason is given per photo under “Show skipped”. Before, only “Program error” appeared.
+- Album ZIPs from a Mac: umlauts and accents in the photo names are now correct.
+- Unpacking: if another file now lies at the planned place, it gets no album tag. A new plan picks a
+  free name.
+- “Continue” after “Stop”: in the last step of the assistants the “Continue” button carries on with
+  the same plan. The message now also names photos that have already been unpacked.
+- Undo: while the program waits for Fotiqueta there is now a “Stop” button; nothing has been changed
+  at that point. A renamed album can also be undone while a connection to Google is selected.
+- Google export in the picture folder: if the unpacked export is inside the picture folder, the
+  program now refuses it. Otherwise the photos would be compared with themselves.
+- Full Temp folder: creating the plan now stops with a message. Before, a photo could be skipped and
+  later unpacked twice.
+- Long paths: photos in folders with more than 260 characters in the path are now found.
+- Small things: a folder sent by Fotiqueta waits while a confirmation is open. “Show skipped” also
+  lists photos that were unpacked to another drive.
+- Manual: the parts “Setting up a connection” and “Help” describe signing in via the browser. The
+  parts “Import assistant”, “Google Photos”, “Your own albums”, “Export assistant”, “Renaming
+  albums”, “Working with Fotiqueta”, “Backups” and “Help” name the new rules and messages.
+
+
 Version 26.12.23
 ================
 

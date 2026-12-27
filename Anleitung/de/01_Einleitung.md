@@ -28,8 +28,8 @@ Beide führen in fünf Schritten durch: links steht der **Ablauf** als Checklist
 - Windows 10 oder 11
 - Ihren **Bilderordner** am PC (oben im Programm gewählt) – der Ordner, mit dem auch Fotiqueta arbeitet
 - Je nach Quelle:
-  - **Nextcloud** mit der App „Fotos“ (getestet mit Nextcloud 34), den Nextcloud-Client am PC und ein **App-Passwort**
-    (siehe [Verbindung einrichten](02_Verbindung.md))
+  - **Nextcloud** mit der App „Fotos“ (getestet mit Nextcloud 34) und den Nextcloud-Client am PC. Angemeldet wird im
+    Browser oder mit einem **App-Passwort** (siehe [Verbindung einrichten](02_Verbindung.md))
   - **Google Fotos:** einen Export von takeout.google.com (siehe [Quelle Google Fotos](05_Google_Fotos.md))
   - **OneDrive, iCloud und andere:** die Alben als ZIP-Datei heruntergeladen (siehe [OneDrive](06_OneDrive.md),
     [iCloud](07_iCloud.md) und [Eigene Alben](08_Eigene_Alben.md))

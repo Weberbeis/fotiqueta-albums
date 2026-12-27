@@ -1,4 +1,5 @@
 """Nextcloud-Alben: Prüfen (nur lesen) und Übertragen (nur hinzufügen). Keine Oberfläche."""
+import collections
 import hashlib
 import os
 import re
@@ -85,10 +86,18 @@ def _ordner_pruefen(ordner, konten, server, benutzer, art="nextcloud"):
     ordner = os.path.abspath(ordner)
     if not os.path.isdir(ordner):
         raise at.TagFehler(T("ordner_fehlt"))
+    _sicherung_pruefen(si.ordner_finden(), ordner, at.TagFehler)
     angaben = dienste.ordner_pruefen(art, ordner, konten, server, benutzer)
     if angaben is None:
         raise at.TagFehler(T("nicht_in_nextcloud"))
     return ordner, angaben
+
+
+def _sicherung_pruefen(sicherung_ordner, bild_ordner, fehler):
+    """Sicherungsordner und Bilderordner ineinander: Die Sicherungskopien gälten als Fotos und bekämen selbst die Tags
+    (si.ueberschneidet). Schon der Plan wäre falsch - deshalb beim Prüfen UND vor jedem Schreiben."""
+    if si.ueberschneidet(sicherung_ordner, bild_ordner):
+        raise fehler(T("sicherung_ueberschneidet", sicherung=sicherung_ordner))
 
 
 def dienst_name(art):
@@ -237,7 +246,7 @@ def _frei(pfad, belegt):
     """Freier Dateiname: „IMG_1.jpg“, sonst „IMG_1 (2).jpg“ … (weder vorhanden noch schon verplant)"""
     stamm, endung = os.path.splitext(pfad)
     nr, p = 1, pfad
-    while os.path.exists(p) or os.path.normcase(p) in belegt:
+    while os.path.exists(si.lang_pfad(p)) or os.path.normcase(p) in belegt:
         nr += 1
         p = f"{stamm} ({nr}){endung}"
     return p
@@ -247,7 +256,7 @@ def _namen_mit_nummer(pfad):
     """Vorhandene Dateien „IMG_1.jpg“, „IMG_1 (2).jpg“, „IMG_1 (3).jpg“ … bis zur ersten Lücke"""
     stamm, endung = os.path.splitext(pfad)
     nr, p = 1, pfad
-    while os.path.exists(p):
+    while os.path.exists(si.lang_pfad(p)):
         yield p
         nr += 1
         p = f"{stamm} ({nr}){endung}"
@@ -264,6 +273,8 @@ def pruefen_zurueck(server, benutzer, passwort, ordner, konten, melden=lambda te
     melden(T("melden", "anmeldung"))
     wolke, version, namen = verbinden(server, benutzer, passwort, art, angaben, melden, stopp)
     verbunden(version)
+    if hasattr(wolke, "liegt_in") and wolke.liegt_in(ordner):
+        raise at.TagFehler(T("export_im_bilderordner"))
     inhalt = {}
     for i, name in enumerate(sorted(namen, key=str.lower), 1):
         if stopp():
@@ -401,7 +412,22 @@ def _inhalt_gleich(foto, sicherung):
 
 def _sperre(melden, stopp=lambda: False):
     """Gemeinsame Schreibsperre mit Fotiqueta: nie beide zugleich in dieselben Fotos (uebergabe.Schreibsperre)"""
-    return uebergabe.Schreibsperre(warten=lambda: melden(T("melden", "warten_fotiqueta")), stopp=stopp, abbruch=at.Gestoppt)
+    return uebergabe.Schreibsperre(warten=lambda: melden(T("melden", "warten_fotiqueta")), stopp=_mit_wache(stopp),
+                                   abbruch=at.Gestoppt)
+
+
+def _mit_wache(stopp, hoechstens=50, spanne=5):
+    """Beim Warten auf die Sperre wird stopp() zweimal je Sekunde gefragt. Kommt die Frage viel öfter, meldet Windows statt
+    zu warten einen Fehler, und das Warten drehte sich endlos. uebergabe.py bleibt in beiden Programmen gleich, deshalb
+    steht die Prüfung hier: dann mit einer Meldung abbrechen; geändert ist zu diesem Zeitpunkt noch nichts."""
+    rufe = collections.deque(maxlen=hoechstens)
+
+    def fragen():
+        rufe.append(time.monotonic())
+        if len(rufe) == hoechstens and rufe[-1] - rufe[0] < spanne and not stopp():
+            raise at.TagFehler(T("sperre_fehler"))
+        return stopp()
+    return fragen
 
 
 def _tags_schreiben(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz=None, lauf=None):
@@ -463,6 +489,7 @@ def _tags_schreiben_gesperrt(auftraege, sicherung_ordner, bild_ordner, vorgang, 
 
 def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
     """Album-Tags der gewählten Alben in die Fotos schreiben. -> Ordner der Sicherung oder None"""
+    _sicherung_pruefen(sicherung_ordner, stand["ordner"], si.SicherungFehler)
     arbeit = [a for a in stand["alben"] if a["gewaehlt"] and a["neu"] and not a["unklar"]]
     je_foto = {}
     for a in arbeit:
@@ -470,6 +497,13 @@ def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: Non
             je_foto.setdefault(f, []).append(a["schluessel"])
     aus, ausgepackt, nicht = stand.get("auspacken") or {}, {}, {}
     noetig = [f for f in je_foto if f in aus and not os.path.exists(si.lang_pfad(f))]
+    # Beim Plan war der Platz frei. Liegt dort inzwischen eine Datei, bekommt sie den Tag nur, wenn sie wirklich dieses
+    # Album-Foto ist (gleiche Bytes) - nie ein fremdes Foto, das zufällig so heißt (Durchsicht 23.12.2026).
+    fehlt = set(noetig)
+    for f in [f for f in je_foto if f in aus and f not in fehlt]:
+        if not stand["wolke"].gehoert(f, aus[f]):
+            nicht[f] = T("grund", "platz_belegt")
+            del je_foto[f]
     reicht, satz = platz_auspacken(stand, noetig, sicherung_ordner, [f for f in je_foto if f not in aus])
     if not reicht:                                   # vorher abbrechen statt je Foto ein Fehler bei voller Platte
         stand["sicherung"], stand["ausgepackt_jetzt"] = None, 0
@@ -481,18 +515,22 @@ def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: Non
         try:
             stand["wolke"].auspacken(aus[f], si.lang_pfad(f))    # auch über 260 Zeichen (langer Albumname)
             ausgepackt[f] = aus[f]
-        except Exception as e:                       # einzelnes Foto: im Bericht, die anderen gehen weiter
-            nicht[f] = str(e) or type(e).__name__
+        except db.DienstFehler as e:                 # einzelnes Foto: im Bericht, die anderen gehen weiter
+            nicht[f] = str(e)
+            del je_foto[f]
+        except Exception as e:                       # beschädigte ZIP, Platz belegt …: kein Rohtext von Python in der Liste
+            nicht[f] = T("grund", "nicht_ausgepackt", art=type(e).__name__)
             del je_foto[f]
     if noetig and hasattr(stand["wolke"], "schliessen"):
         stand["wolke"].schliessen()
+    # Schon jetzt: Endet der Lauf hier oder beim Warten auf Fotiqueta, nennt die Meldung, was schon ausgepackt ist
+    stand["sicherung"], stand["ausgepackt_jetzt"] = None, len(ausgepackt)
     if stopp() and noetig:
         raise at.Gestoppt
     stand["sicherung"], erledigt, fehler, gestoppt, abbruch = _tags_schreiben(
         [(f, k, (), len(k)) for f, k in je_foto.items()], sicherung_ordner, stand["ordner"],
         VORGANG_ZURUECK.get(getattr(stand.get("wolke"), "art", "nextcloud"), "Nextcloud → Fotos"), melden, stopp)
     fehler = {**fehler, **nicht}
-    stand["ausgepackt_jetzt"] = len(ausgepackt)
     merken = {f: aus.get(f) or (stand.get("ausgepackt") or {}).get(f) for f in erledigt}
     merken = {f: i for f, i in merken.items() if i}
     if merken and hasattr(stand["wolke"], "zuordnungen_merken"):      # mit Tag stimmen die Bytes nicht mehr
@@ -557,7 +595,18 @@ def umbenennen(stand, album, name, schluessel, sicherung_ordner, melden=lambda t
     den Fotos. -> {nextcloud, fotos, angaben, fehler: [(Foto, Grund)], rest, abbruch}. NcFehler, AngabenFehler: nichts geändert.
     Der Lauf (mit „angaben“ und „nextcloud“ im Kopf) entsteht VOR jeder Änderung - auch ohne Fotos lässt sich unter
     „Sicherungen“ alles zurücknehmen. Steht „nextcloud“ im Kopf, das Umbenennen dort aber nicht geklappt hat, wird es wieder
-    entfernt; bricht das Programm dazwischen ab, merkt das Zurücknehmen, dass es den neuen Namen in Nextcloud nicht gibt."""
+    entfernt; bricht das Programm dazwischen ab, merkt das Zurücknehmen, dass es den neuen Namen in Nextcloud nicht gibt.
+    Die Schreibsperre mit Fotiqueta gilt für den ganzen Vorgang und wird VOR der ersten Änderung geholt (Durchsicht
+    23.12.2026): „Stoppen“ beim Warten auf Fotiqueta ändert dann nichts - vorher war Nextcloud schon umbenannt, die Fotos
+    aber nicht. Nur wenn es weder Fotos noch einen Album-Tag gibt (Album nur in Nextcloud), braucht es keine Sperre."""
+    _sicherung_pruefen(sicherung_ordner, stand["ordner"], si.SicherungFehler)
+    if not (album["fotos"] or schluessel):
+        return _umbenennen(stand, album, name, schluessel, sicherung_ordner, melden, stopp)
+    with _sperre(melden, stopp):
+        return _umbenennen(stand, album, name, schluessel, sicherung_ordner, melden, stopp)
+
+
+def _umbenennen(stand, album, name, schluessel, sicherung_ordner, melden, stopp):
     dateien = oa.betroffen(stand["ordner"], album["schluessel"]) if schluessel else []
     angaben = {"alt": album["schluessel"], "neu": schluessel, "dateien": dateien} if dateien else None
     erg = {"nextcloud": False, "fotos": 0, "angaben": len(dateien), "fehler": [], "rest": 0, "abbruch": ""}
@@ -585,7 +634,7 @@ def umbenennen(stand, album, name, schluessel, sicherung_ordner, melden=lambda t
         del lauf.kopf["nextcloud"]
         lauf.beenden()
     if album["fotos"]:
-        _ordner, erledigt, fehler, gestoppt, abbruch = _tags_schreiben(
+        _ordner, erledigt, fehler, gestoppt, abbruch = _tags_schreiben_gesperrt(
             [(f, (schluessel,), (album["schluessel"],), 1) for f in album["fotos"]], sicherung_ordner, stand["ordner"],
             lauf.kopf["vorgang"], melden, stopp, lauf=lauf)
         erg.update(fotos=len(erledigt), fehler=sorted(fehler.items()), rest=len(album["fotos"]) - len(erledigt),
@@ -618,9 +667,9 @@ def umbenannte_alben(laeufe):
     return [(str(n["neu"]), str(n["alt"])) for n in w if isinstance(n, dict) and n.get("neu") and n.get("alt")]
 
 
-def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, bericht=None):
+def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, bericht=None, stopp=lambda: False):
     """Läufe zurücknehmen: Fotos, Ordner-Angaben und den Albumnamen in Nextcloud. Ist die richtige Nextcloud nicht erreichbar,
-    wird gar nichts geändert. -> (Läufe, {Fotos}, [(Foto, Grund)], [Hinweise]). bericht (dict) bekommt fürs Abschlussfenster
+    wird gar nichts geändert. stopp gilt nur, solange auf Fotiqueta gewartet wird (Gestoppt = nichts geändert). -> (Läufe, {Fotos}, [(Foto, Grund)], [Hinweise]). bericht (dict) bekommt fürs Abschlussfenster
     „alben“ [(jetziger Name, alter Name)] - in Nextcloud zurückbenannt - und „angaben“ (Zahl der Dateien)."""
     hinweise, wolke = [], None
     bericht = {} if bericht is None else bericht
@@ -651,7 +700,7 @@ def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, 
             except db.DienstFehler as e:
                 return T("zurueck", "nicht_zurueck", name=neu, fehler=e)
         return ""
-    with _sperre(melden):
+    with _sperre(melden, stopp):
         return (*si.mehrere_zuruecknehmen(basis, kennungen, melden, danach), hinweise)
 
 

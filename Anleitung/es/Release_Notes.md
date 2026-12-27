@@ -1,5 +1,56 @@
 # Fotiqueta Albums – Notas de la versión
 
+## Versión 26.12.27
+
+### Lo más importante
+
+- **Iniciar sesión en el navegador:** en «Conexiones» basta ahora con la dirección de su Nextcloud. Usted inicia sesión en el
+  navegador, donde rellena su gestor de contraseñas y también funciona el inicio de sesión en dos pasos, y Nextcloud da al
+  programa una contraseña de aplicación propia. El programa nunca ve su contraseña de Nextcloud. Se mantiene la forma anterior,
+  con una contraseña de aplicación creada por usted.
+- **Carpeta de copias y carpeta de imágenes, separadas:** si una está dentro de la otra, el programa ahora lo rechaza: al
+  elegir las carpetas, con una carpeta enviada por Fotiqueta, antes de cada plan y antes de escribir. Antes, las copias de
+  seguridad podían tratarse como fotos y recibir ellas mismas etiquetas de álbum. En ese caso elija otra carpeta de copias
+  en «Copias de seguridad».
+
+### Además
+
+- **La cuenta ya tiene una conexión:** tras iniciar sesión en el navegador, la conexión existente recibe la nueva contraseña
+  de aplicación; no se crea una segunda.
+- **Copia de seguridad:** las copias de seguridad y las fotos restauradas se escriben de forma firme en el disco antes de
+  ocupar su lugar; esto protege ante un corte de corriente. Una pasada también se puede deshacer ahora por completo si una
+  copia que ya no se necesitaba no pudo darse de baja, por ejemplo con el disco lleno.
+- **Respuestas de Nextcloud:** el programa lee como máximo 64 MB por respuesta y no lee respuestas con definiciones de
+  caracteres propias (DTD). Para sus álbumes no cambia nada.
+- **Página «Conexiones»:** la frase de introducción se lee entera. En ventanas pequeñas el mensaje y los botones siguen
+  visibles; la lista de conexiones muestra entonces menos filas.
+- **Inicio de sesión rechazado:** el mensaje indica ahora también el camino por el navegador.
+- **Símbolos nuevos:** la importación muestra una flecha que entra en una casa: trae sus álbumes a casa. La exportación
+  muestra una flecha que entra en la nube y «Conexiones», un enchufe.
+- **Cambiar el nombre de álbumes:** si Fotiqueta está escribiendo en las fotos, el programa espera ahora antes del primer
+  cambio. Si pulsa «Detener» durante la espera, todo queda como estaba; antes, el álbum de Nextcloud podía estar ya
+  renombrado y las fotos todavía no.
+- **Álbumes ZIP con contraseña:** las fotos de archivos ZIP con contraseña, o comprimidas con un método que el programa no
+  puede descomprimir, se omiten; el plan indica el archivo y el número. Con un archivo ZIP dañado, el motivo aparece por
+  foto en «Ver omitidas». Antes solo aparecía «Error del programa».
+- **Álbumes ZIP de un Mac:** las diéresis y los acentos de los nombres de las fotos salen ahora bien.
+- **Extracción:** si en el lugar previsto hay ahora otro archivo, este no recibe etiqueta de álbum. Un plan nuevo elige un
+  nombre libre.
+- **«Continuar» después de «Detener»:** en el último paso de los asistentes, el botón «Continuar» sigue con el mismo plan. El
+  mensaje indica ahora también las fotos que ya se han extraído.
+- **Deshacer:** mientras el programa espera a Fotiqueta hay ahora un botón «Detener»; en ese momento aún no se ha cambiado
+  nada. Un álbum renombrado se puede deshacer también cuando está elegida una conexión con Google.
+- **Exportación de Google en la carpeta de imágenes:** si la exportación descomprimida está dentro de la carpeta de imágenes,
+  el programa ahora la rechaza. Si no, las fotos se compararían consigo mismas.
+- **Carpeta Temp llena:** la creación del plan se detiene ahora con un mensaje. Antes, una foto podía omitirse y extraerse
+  después por duplicado.
+- **Rutas largas:** ahora se encuentran las fotos en carpetas con más de 260 caracteres en la ruta.
+- **Detalles:** una carpeta enviada por Fotiqueta espera mientras haya una pregunta abierta. «Ver omitidas» muestra también
+  las fotos extraídas a otra unidad.
+- **Manual:** las partes «Configurar una conexión» y «Ayuda» describen el inicio de sesión en el navegador. Las partes
+  «Asistente de importación», «Google Fotos», «Álbumes propios», «Asistente de exportación», «Cambiar el nombre de
+  álbumes», «Trabajar con Fotiqueta», «Copias de seguridad» y «Ayuda» indican las nuevas reglas y mensajes.
+
 ## Versión 26.12.23
 
 ### Lo más importante

@@ -195,6 +195,9 @@ class UmbenennenSeite(tk.Frame):
                           lambda erg, fehler: self._umbenannt(a, name, schluessel, erg, fehler), schreibt=True)
 
     def _umbenannt(self, a, name, schluessel, erg, fehler):
+        if fehler == "gestoppt":                     # beim Warten auf Fotiqueta gestoppt: Es wurde noch nichts geändert
+            self.fortschritt.configure(text=sprache.text("allgemein", "gestoppt"))
+            return self.meldung.setzen("hinweis", T("gestoppt_vorher"))
         self.fortschritt.configure(text=sprache.text("allgemein", "fertig") if erg and not erg["rest"] else T("nicht_fertig"))
         self.app.fotos_geaendert(self)               # die Prüfungen der anderen Seiten kennen noch den alten Namen
         if fehler:                                   # Stand unbekannt -> neu einlesen

@@ -4,7 +4,7 @@
     "adresse_fehlt": "Please enter the server address.",
     "adresse_ungueltig": "The server address is invalid.",
     "nur_https": "The server address must start with https://. Without https nothing is sent.",
-    "401": "Sign-in refused. Please check user name and app password.",
+    "401": "Sign-in refused. Please check user name and app password – or sign in again via the browser under “Connections”.",
     "403": "Nextcloud does not allow this (403).",
     "404": "Not found (404).",
     "423": "The file is currently locked in Nextcloud (423). Please try again later.",
@@ -22,12 +22,16 @@
     "verbindungsfehler": "Unexpected connection error ({art}).",
     "adresse_falsch": "Unexpected answer from Nextcloud ({status}). Is the server address correct?",
     "unlesbar": "The answer from Nextcloud was not readable.",
+    "zu_gross": "The answer from Nextcloud is too large (more than {mb} MB).",
     "keine_nextcloud": "No Nextcloud answers at this address.",
     "keine_kennung": "Nextcloud did not return a user ID.",
     "keine_fotos_app": "The albums interface is missing. Is the “Photos” app enabled in Nextcloud?",
     "keine_id": "Nextcloud did not return a file ID.",
     "album_da": "An album with this name already exists in Nextcloud.",
-    "anderer_ordner": "The picture folder belongs to {server}, not to the chosen connection. Please change the folder or the connection."
+    "anderer_ordner": "The picture folder belongs to {server}, not to the chosen connection. Please change the folder or the connection.",
+    "anmeldung_nicht": "This Nextcloud does not offer signing in via the browser. Please enter user name and app password.",
+    "anmeldung_adresse": "For signing in, Nextcloud names a different address from the one entered. For safety, nothing is opened. Please enter user name and app password.",
+    "anmeldung_zeit": "Signing in via the browser was not confirmed within {minuten} minutes."
   },
   "exiftool": {
     "ordner": "The folder cannot be read.",
@@ -58,8 +62,17 @@
     "keine_alben": "No albums found here. Every ZIP file and every subfolder with photos is an album.",
     "album_fehlt": "The album “{name}” is not among the album ZIPs.",
     "zip_unlesbar": "ZIP file not readable: {name}",
+    "zip_passwort": {
+      "eins": "“{name}” is protected by a password: 1 photo was skipped. Please pack the photos again without a password.",
+      "mehr": "“{name}” is protected by a password: {anzahl} photos were skipped. Please pack the photos again without a password."
+    },
+    "zip_verfahren": {
+      "eins": "“{name}”: 1 photo is packed with a method the program cannot unpack and was skipped. Please pack the photos again.",
+      "mehr": "“{name}”: {anzahl} photos are packed with a method the program cannot unpack and were skipped. Please pack the photos again."
+    },
     "umbenennen": "Skipped because the album name is missing: {namen}. Please rename the file to the album's name.",
     "im_bilderordner": "The folder with the album ZIPs must not be inside the picture folder (or the other way round), otherwise the photos would be compared with themselves. Please choose a separate folder, e.g. in “Downloads”.",
+    "temp_voll": "The folder for temporary files (Temp) cannot be written to; the drive is probably full. Please free up space and create the plan again.",
     "version": "Album ZIPs",
     "mehrdeutig": {
       "eins": "1 photo was not matched: the PC has a photo with the same capture time, but not certainly the same image.",

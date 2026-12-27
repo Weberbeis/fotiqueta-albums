@@ -1,9 +1,9 @@
 {
   "_info": "Página «Conexiones»",
-  "hilfe": "La contraseña de aplicación se crea en Nextcloud en Ajustes › Seguridad. El nombre de usuario es el que Nextcloud muestra allí junto a la contraseña de aplicación. Su contraseña normal de Nextcloud nunca se necesita aquí.",
+  "hilfe": "Lo más sencillo: introduzca la dirección de su Nextcloud y haga clic en «Iniciar sesión en el navegador …». Inicia sesión en el navegador, donde también rellena su gestor de contraseñas, y Nextcloud da al programa una contraseña de aplicación propia. O cree usted mismo la contraseña de aplicación en Nextcloud, en Ajustes › Seguridad, e introdúzcala con el nombre de usuario. El programa nunca ve su contraseña normal de Nextcloud.",
   "hilfe_merken": "Windows guarda la contraseña de aplicación cifrada en su Administrador de credenciales, vinculada a su cuenta de Windows. Sin la marca solo vale hasta que cierre el programa.",
   "titel": "Conexiones",
-  "unter": "Aquí configura la conexión con su Nextcloud. También puede tener varias, una por carpeta de imágenes. Las exportaciones de Google y los ZIP de álbumes no necesitan conexión: se eligen en el asistente de importación.",
+  "unter": "Configure aquí la conexión con su Nextcloud; puede haber varias, una por carpeta de imágenes. Google y los ZIP de álbumes no necesitan conexión.",
   "gespeichert_karte": "Conexiones guardadas",
   "spalten": {
     "name": "Nombre",
@@ -28,8 +28,8 @@
   "feld_hilfe": {
     "name": "a su elección, p. ej. «Casa»",
     "server": "empieza por https://",
-    "benutzer": "tal como Nextcloud lo muestra junto a la contraseña de aplicación",
-    "passwort": "de Nextcloud › Ajustes › Seguridad",
+    "benutzer": "se rellena desde el navegador",
+    "passwort": "igual, o de Nextcloud › Seguridad",
     "art": "guardada antes, solo lectura"
   },
   "merken": "Recordar contraseña de aplicación",
@@ -42,7 +42,7 @@
     "fehlt": "falta",
     "keins": "no hace falta"
   },
-  "pw_fehlt": "Falta la contraseña de aplicación. Escríbala y pulse «Comprobar y guardar».",
+  "pw_fehlt": "Falta la contraseña de aplicación. Haga clic en «Iniciar sesión en el navegador …» o introdúzcala y haga clic en «Comprobar y guardar».",
   "erst_nach_pruefen": "Solo se guarda cuando la conexión ha funcionado.",
   "arbeitet_mit": "El programa trabaja ahora con «{name}».",
   "doppelt": "Esta conexión ya existe, se llama «{name}».",
@@ -78,5 +78,12 @@
   "export_waehlen": "Elegir exportación de Takeout",
   "hilfe_zipalben": "Cada archivo ZIP y cada subcarpeta de esta carpeta es un álbum; su nombre es el nombre del álbum. Las fotos deben ser los mismos archivos que en su carpeta de imágenes, p. ej. descargue un álbum en onedrive.com y cambie el nombre del ZIP, o empaquete un álbum usted mismo. Solo se lee.",
   "export_waehlen_zipalben": "Elegir carpeta con ZIP de álbumes",
-  "gespeichert_zipalben": "Guardado. Encontrados: {alben}."
+  "gespeichert_zipalben": "Guardado. Encontrados: {alben}.",
+  "browser": "Iniciar sesión en el navegador …",
+  "browser_wartet": "En el navegador está abierta la página de inicio de sesión de su Nextcloud. Inicie sesión allí y permita el acceso. El programa espera (como máximo {minuten} minutos).",
+  "browser_stoppt": "Cancelando el inicio de sesión …",
+  "browser_abgebrochen": "Se ha cancelado el inicio de sesión en el navegador. No se ha guardado nada.",
+  "browser_neu_noetig": "En el próximo inicio tendrá que volver a iniciar sesión en el navegador.",
+  "browser_seite_schliessen": "Cierre la página de inicio de sesión en el navegador.",
+  "browser_vorhandene": "Esta cuenta ya tenía la conexión «{name}»; ahora tiene la nueva contraseña de aplicación."
 }

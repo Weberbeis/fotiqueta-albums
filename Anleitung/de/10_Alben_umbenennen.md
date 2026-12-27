@@ -15,6 +15,9 @@ Die Seite **Alben** zeigt alle Alben aus den Fotos und aus Nextcloud. Umbenannt 
 Steht das Album in den Ordner-Angaben von Fotiqueta, wird der Name auch dort angepasst. Geändert werden nur Fotos im gewählten
 Bilderordner.
 
+Schreibt Fotiqueta gerade in die Fotos, wartet das Programm, bevor es etwas ändert. Mit **Stoppen** brechen Sie das Warten ab;
+dann bleibt alles, wie es war.
+
 ---
 
 Weiter mit: [Zusammenarbeit mit Fotiqueta](11_Fotiqueta.md)

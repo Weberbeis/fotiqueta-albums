@@ -15,7 +15,7 @@
 | Teil | Inhalt |
 |---|---|
 | [01 Einleitung](01_Einleitung.md) | Wozu das Programm da ist, was Sie brauchen, der erste Start. |
-| [02 Verbindung einrichten](02_Verbindung.md) | Nextcloud-Adresse, Benutzer und App-Passwort; mehrere Verbindungen. |
+| [02 Verbindung einrichten](02_Verbindung.md) | Im Browser anmelden oder App-Passwort eintragen; mehrere Verbindungen. |
 | [03 Import-Assistent](03_Import-Assistent.md) | Die fünf Schritte, was mit Fotos aus einer ZIP geschieht, wie das Programm Ihre Fotos findet. |
 | [04 Quelle Nextcloud](04_Nextcloud.md) | Alben aus Nextcloud oder vom Handy in die Fotos holen. |
 | [05 Quelle Google Fotos](05_Google_Fotos.md) | Export bei Google anfordern (Takeout), herunterladen und einlesen. |

@@ -5,7 +5,7 @@ setlocal
 cd /d "%~dp0"
 title Fotiqueta Albums - EXE erstellen
 
-for %%m in (Nextcloud_Alben aktualisierung album_schreiben album_tags merker nc_schnittstelle ordner_angaben seite_alben seite_sicherungen seite_system seite_umbenennen seite_verbindungen sicherung sprache stil tresor uebertragung verbindungen verknuepfung) do if not exist "%%m.py" (echo FEHLER: %%m.py fehlt in %CD% & goto ende)
+for %%m in (Nextcloud_Alben aktualisierung album_schreiben album_tags dienst_basis dienste merker nc_schnittstelle ordner_angaben seite_alben seite_sicherungen seite_system seite_umbenennen seite_verbindungen sicherung sprache stil takeout tresor uebergabe uebertragung verbindungen verknuepfung zipalben) do if not exist "%%m.py" (echo FEHLER: %%m.py fehlt in %CD% & goto ende)
 rem Texte in sprachen\<kuerzel>\<bereich>.json - kommen in die EXE (wie in Fotiqueta)
 for %%s in (de en es) do if not exist "sprachen\%%s\allgemein.json" (echo FEHLER: sprachen\%%s\allgemein.json fehlt in %CD% & goto ende)
 if not exist "bilder\Symbol.ico" (echo FEHLER: bilder\Symbol.ico fehlt in %CD% & goto ende)

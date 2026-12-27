@@ -28,8 +28,8 @@ Los dos le guían en cinco pasos: a la izquierda la lista **Pasos**, a la derech
 - Windows 10 u 11
 - Su **carpeta de imágenes** en el PC (elegida arriba en el programa), la misma con la que trabaja Fotiqueta
 - Según el origen:
-  - **Nextcloud** con la aplicación «Fotos» (probado con Nextcloud 34), el cliente de escritorio de Nextcloud y una
-    **contraseña de aplicación** (vea [Configurar una conexión](02_Verbindung.md))
+  - **Nextcloud** con la aplicación «Fotos» (probado con Nextcloud 34) y el cliente de escritorio de Nextcloud. Se inicia
+    sesión en el navegador o con una **contraseña de aplicación** (vea [Configurar una conexión](02_Verbindung.md))
   - **Google Fotos:** una exportación de takeout.google.com (vea [Origen Google Fotos](05_Google_Fotos.md))
   - **OneDrive, iCloud y otros:** los álbumes descargados como archivos ZIP (vea [OneDrive](06_OneDrive.md),
     [iCloud](07_iCloud.md) y [Álbumes propios](08_Eigene_Alben.md))

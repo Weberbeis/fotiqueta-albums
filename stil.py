@@ -310,7 +310,7 @@ def karte(eltern, titel, hilfe=None, untertitel=None):
 
 
 # Symbole der Windows-Symbolschrift; fehlt sie, das einfache Zeichen
-SYMBOLE = {"hoch": ("\ue898", "↑"), "runter": ("\ue896", "↓"), "wolke": ("\ue753", "☁"), "zahnrad": ("\ue713", "⚙"),
+SYMBOLE = {"wolke": ("\ue898", "↑"), "haus": ("\ue896", "↓"), "stecker": ("\ue71b", "☁"), "zahnrad": ("\ue713", "⚙"),
            "zurueck": ("\ue777", "⟲"), "album": ("\ue8b9", "▣")}
 
 
@@ -321,16 +321,33 @@ def symbol(widget, name, groesse):
     return (SYMBOLE[name][0], (schrift, groesse)) if schrift else (SYMBOLE[name][1], (SCHRIFT, groesse))
 
 
+def symbol_bild(name, fassung=""):
+    """Selbst gezeichnetes Symbol (docs/symbole_bauen.py): Import, Export, Verbindungen; None = Zeichen aus der Symbolschrift.
+    fassung: „“ = Menü, „_weiss“ = gewählter Menüeintrag, „_gross“ = Seitenkopf"""
+    return bild(f"sym_{name}{fassung}") if name in ("haus", "wolke", "stecker") else None
+
+
+def symbol_label(eltern, name, groesse, farbe, grund, fassung=""):
+    """Label mit dem gezeichneten Symbol, sonst mit dem Zeichen"""
+    b = symbol_bild(name, fassung)
+    zeichen, schrift = symbol(eltern, name, groesse)
+    # Leerzeichen in der Symbolschrift: So ist die Zeile genauso hoch wie die mit einem Zeichen daraus
+    return tk.Label(eltern, image=b, text=" ", font=schrift, compound="center", bg=grund) if b else tk.Label(eltern, text=zeichen, font=schrift, fg=farbe, bg=grund)
+
+
 def seitenkopf(eltern, symbol_name, titel, untertitel):
     """Symbol, großer Titel und grauer Satz am Anfang jeder Seite."""
     k = tk.Frame(eltern, bg=BG)
     k.columnconfigure(0, minsize=px(38))
-    zeichen, schrift = symbol(k, symbol_name, 17)
-    tk.Label(k, text=zeichen, font=schrift, fg=TITEL_BLAU, bg=BG).grid(row=0, column=0, sticky="w")
+    symbol_label(k, symbol_name, 17, TITEL_BLAU, BG, "_gross").grid(row=0, column=0, sticky="w")
     k.titel = tk.Label(k, text=titel, font=(SCHRIFT, 17, "bold"), fg=TITEL_BLAU, bg=BG)
     k.titel.grid(row=0, column=1, sticky="w")
-    k.unter = tk.Label(k, text=untertitel, font=(SCHRIFT, 9), fg=GRAU, bg=BG)
-    k.unter.grid(row=1, column=1, sticky="w", pady=(2, 0))
+    # Der Satz bricht um, wenn er nicht in eine Zeile passt (Durchsicht 23.12.2026: Auf „Verbindungen“ war er in allen
+    # drei Sprachen am Rand abgeschnitten - auch im breiten Fenster)
+    k.columnconfigure(1, weight=1)
+    k.unter = tk.Label(k, text=untertitel, font=(SCHRIFT, 9), fg=GRAU, bg=BG, justify="left", anchor="w")
+    k.unter.grid(row=1, column=1, sticky="ew", pady=(2, 0))
+    k.bind("<Configure>", lambda e: e.widget is k and k.unter.configure(wraplength=max(px(200), e.width - px(38) - 4)), add="+")
     return k
 
 
@@ -364,8 +381,8 @@ class Menue(tk.Frame):
             z.pack(fill="x", padx=px(12), pady=1)
             if ziel is innen:
                 self._reihe.append((z, dict(fill="x", padx=px(12), pady=1), schl, gruppe))
-            zeichen, schrift = symbol(z, symbol_name, 12)
-            s = tk.Label(z, text=zeichen, font=schrift, fg=TEXT, bg=SEITE)
+            s = symbol_label(z, symbol_name, 12, TEXT, SEITE)
+            s.symbol = symbol_name
             s.pack(side="left", padx=(px(10), px(8)), pady=px(6))
             t = tk.Label(z, text=titel, font=(SCHRIFT, 10), fg=TEXT, bg=SEITE, anchor="w")
             t.pack(side="left", fill="x", expand=True)
@@ -396,7 +413,8 @@ class Menue(tk.Frame):
         for w in (z, s, t):
             w.configure(bg=bg)
         z.configure(highlightbackground=bg)
-        s.configure(fg="white" if an else TEXT)
+        b = symbol_bild(s.symbol, "_weiss" if an else "")
+        s.configure(**({"image": b} if b else {"fg": "white" if an else TEXT}))
         t.configure(fg="white" if an else TEXT, font=(SCHRIFT, 10, "bold" if an else "normal"))
 
     def titel(self, schl, text):

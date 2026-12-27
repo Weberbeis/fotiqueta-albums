@@ -3,6 +3,64 @@ Fotiqueta Albums – Release-Notes
 ================================
 
 
+Version 26.12.27
+================
+
+Das Wichtigste in Kürze
+-----------------------
+
+- Im Browser anmelden: Unter „Verbindungen“ genügt jetzt die Adresse Ihrer Nextcloud. Sie melden
+  sich im Browser an – dort füllt Ihr Passwortmanager aus, und auch die Anmeldung in zwei Schritten
+  funktioniert –, und Nextcloud gibt dem Programm ein eigenes App-Passwort. Ihr Nextcloud-Passwort
+  sieht das Programm nie. Der bisherige Weg mit einem selbst erstellten App-Passwort bleibt.
+- Sicherungsordner und Bilderordner getrennt: Liegen die beiden ineinander, lehnt das Programm das
+  jetzt ab – bei der Wahl der Ordner, bei einem Ordner aus Fotiqueta, vor jedem Plan und vor dem
+  Schreiben. Vorher konnten Sicherungskopien wie Fotos behandelt werden und selbst Album-Tags
+  bekommen. Wählen Sie in diesem Fall unter „Sicherungen“ einen anderen Sicherungsordner.
+
+Außerdem
+--------
+
+- Konto hat schon eine Verbindung: Nach der Anmeldung im Browser bekommt die vorhandene Verbindung
+  das neue App-Passwort; es entsteht keine zweite.
+- Sicherung: Sicherungskopien und zurückgespielte Fotos werden fest auf die Festplatte geschrieben,
+  bevor sie an ihren Platz kommen – das schützt bei einem Stromausfall. Ein Lauf lässt sich jetzt
+  auch dann ganz zurücknehmen, wenn eine nicht mehr gebrauchte Sicherung nicht ausgetragen werden
+  konnte, zum Beispiel bei voller Festplatte.
+- Antworten von Nextcloud: Das Programm liest je Antwort höchstens 64 MB und keine Antworten mit
+  eigenen Zeichendefinitionen (DTD). Für Ihre Alben ändert sich dadurch nichts.
+- Seite „Verbindungen“: Der Einleitungssatz ist ganz zu lesen. In kleinen Fenstern bleiben Meldung
+  und Knöpfe sichtbar; die Liste der Verbindungen zeigt dann weniger Zeilen.
+- Abgelehnte Anmeldung: Die Meldung nennt jetzt auch den Weg über den Browser.
+- Neue Symbole: Der Import zeigt ein Haus, in das ein Pfeil hineingeht – er bringt Ihre Alben nach
+  Hause. Der Export zeigt einen Pfeil in die Wolke, „Verbindungen“ einen Stecker.
+- Alben umbenennen: Schreibt Fotiqueta gerade in die Fotos, wartet das Programm jetzt vor der ersten
+  Änderung. Wer beim Warten „Stoppen“ klickt, lässt alles, wie es war; vorher konnte das Album in
+  Nextcloud schon umbenannt sein, die Fotos aber noch nicht.
+- Album-ZIPs mit Passwort: Fotos aus ZIP-Dateien mit Passwort oder mit einem Packverfahren, das das
+  Programm nicht auspacken kann, werden übergangen; der Plan nennt Datei und Anzahl. Bei einer
+  beschädigten ZIP-Datei steht der Grund je Foto unter „Ausgelassene ansehen“. Vorher erschien dafür
+  nur „Programmfehler“.
+- Album-ZIPs vom Mac: Umlaute und Akzente in den Namen der Fotos stimmen jetzt.
+- Auspacken: Liegt am geplanten Platz inzwischen eine andere Datei, bekommt sie keinen Album-Tag.
+  Ein neuer Plan wählt einen freien Namen.
+- „Weitermachen“ nach „Stoppen“: Im letzten Schritt der Assistenten setzt der Knopf „Weitermachen“
+  denselben Plan fort. Die Meldung nennt jetzt auch Fotos, die schon ausgepackt sind.
+- Rückgängig: Solange das Programm dabei auf Fotiqueta wartet, gibt es „Stoppen“; geändert ist dann
+  noch nichts. Ein umbenanntes Album lässt sich auch zurücknehmen, wenn gerade eine Verbindung zu
+  Google gewählt ist.
+- Google-Export im Bilderordner: Liegt der ausgepackte Export im Bilderordner, lehnt das Programm
+  ihn jetzt ab. Die Fotos würden sonst mit sich selbst verglichen.
+- Voller Temp-Ordner: Der Plan bricht jetzt mit einer Meldung ab. Vorher konnte ein Foto übergangen
+  und später doppelt ausgepackt werden.
+- Lange Pfade: Fotos in Ordnern mit mehr als 260 Zeichen im Pfad werden jetzt gefunden.
+- Kleinigkeiten: Ein Ordner aus Fotiqueta wartet, solange eine Rückfrage offen ist. „Ausgelassene
+  ansehen“ zeigt auch Fotos, die auf ein anderes Laufwerk ausgepackt wurden.
+- Anleitung: Die Teile „Verbindung einrichten“ und „Hilfe“ beschreiben die Anmeldung im Browser. Die
+  Teile „Import-Assistent“, „Google Fotos“, „Eigene Alben“, „Export-Assistent“, „Alben umbenennen“,
+  „Zusammenarbeit mit Fotiqueta“, „Sicherungen“ und „Hilfe“ nennen die neuen Regeln und Meldungen.
+
+
 Version 26.12.23
 ================
 

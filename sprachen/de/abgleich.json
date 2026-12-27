@@ -2,6 +2,9 @@
   "_info": "Meldungen beim Prüfen, Übertragen, Schreiben und Umbenennen (uebertragung.py)",
   "ordner_fehlt": "Den Ordner gibt es nicht.",
   "nicht_in_nextcloud": "Dieser Ordner liegt nicht im Nextcloud-Ordner. Bitte einen Ordner darin wählen.",
+  "sicherung_ueberschneidet": "Der Bilderordner und der Sicherungsordner „{sicherung}“ liegen ineinander. Die Sicherungen würden dann wie Fotos behandelt. Bitte unter „Sicherungen“ einen anderen Sicherungsordner wählen.",
+  "export_im_bilderordner": "Der ausgepackte Google-Export liegt im Bilderordner. Die Fotos würden dann mit sich selbst verglichen. Bitte den Export in einen eigenen Ordner legen, z. B. in „Downloads“.",
+  "sperre_fehler": "Windows kann gerade nicht feststellen, ob Fotiqueta in die Fotos schreibt. Es wurden keine Fotos geändert. Bitte beide Programme schließen und noch einmal versuchen.",
   "melden": {
     "anmeldung": "Anmeldung wird geprüft …",
     "suchen": "Fotos werden gesucht …",
@@ -34,7 +37,9 @@
     "keine_kontrolle": "geschrieben, aber die Kontrolle war nicht möglich ({grund})",
     "online_ungelesen": "nur online, Album-Tag nicht gelesen",
     "mehrdeutig": "gleiche Aufnahmezeit wie ein Foto am PC, aber nicht sicher dasselbe Bild – nicht zugeordnet",
-    "format": "Dateiart {endung} bekommt keinen Album-Tag (nur JPG, PNG, WebP)"
+    "format": "Dateiart {endung} bekommt keinen Album-Tag (nur JPG, PNG, WebP)",
+    "platz_belegt": "am geplanten Platz liegt inzwischen eine andere Datei – bitte den Plan neu erstellen",
+    "nicht_ausgepackt": "ließ sich nicht auspacken ({art})"
   },
   "name": {
     "leer": "Bitte einen Namen eingeben.",

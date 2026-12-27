@@ -37,6 +37,7 @@
   "laeuft": "Renaming …",
   "nicht_fertig": "Not finished",
   "nicht_geaendert": "The photos were not changed.",
+  "gestoppt_vorher": "Stopped before anything was changed. The album keeps its name.",
   "neu_einlesen": "Please read the albums again.",
   "in_nextcloud": "in {dienst}",
   "in_fotos": "in {fotos}",

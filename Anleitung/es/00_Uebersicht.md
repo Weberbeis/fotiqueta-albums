@@ -15,7 +15,7 @@
 | Parte | Contenido |
 |---|---|
 | [01 Introducción](01_Einleitung.md) | Para qué sirve el programa, qué necesita, el primer inicio. |
-| [02 Configurar una conexión](02_Verbindung.md) | Dirección de Nextcloud, usuario y contraseña de aplicación; varias conexiones. |
+| [02 Configurar una conexión](02_Verbindung.md) | Iniciar sesión en el navegador o introducir una contraseña de aplicación; varias conexiones. |
 | [03 Asistente de importación](03_Import-Assistent.md) | Los cinco pasos, qué ocurre con las fotos de un ZIP, cómo encuentra el programa sus fotos. |
 | [04 Origen Nextcloud](04_Nextcloud.md) | Traer a las fotos los álbumes de Nextcloud o del móvil. |
 | [05 Origen Google Fotos](05_Google_Fotos.md) | Solicitar una exportación a Google (Takeout), descargarla y leerla. |

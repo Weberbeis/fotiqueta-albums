@@ -23,6 +23,7 @@
     "stand": "Status"
   },
   "info": "Markieren Sie einen oder mehrere Läufe. „Rückgängig machen …“ stellt die Fotos so wieder her, wie sie vorher waren.",
+  "gestoppt_vorher": "Gestoppt, bevor etwas zurückgenommen wurde. Die Fotos sind unverändert.",
   "stand": {
     "zurueckgenommen": "zurückgenommen {zeit}",
     "zuerst": "zuerst neueren Lauf",

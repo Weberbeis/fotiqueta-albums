@@ -7,7 +7,7 @@ Creates albums in Nextcloud from the album tags. The photos on your PC are only 
 1. **Choose target:** the Nextcloud connection.
 2. **Create plan:** shows every album with the number of photos.
 3. **Select albums:** one click on the row sets or removes the tick.
-4. **Create albums:** with **Stop** you can interrupt at any time and continue later. Nothing is added twice.
+4. **Create albums:** with **Stop** you can interrupt at any time and go on with **Continue**. Nothing is added twice.
 5. **Done.**
 
 ![Export assistant, step 3](../../docs/bilder/export_auswahl_en.png)

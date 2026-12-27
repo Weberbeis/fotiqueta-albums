@@ -23,6 +23,7 @@
     "stand": "Estado"
   },
   "info": "Seleccione una o varias pasadas. «Deshacer …» restaura las fotos tal como estaban antes.",
+  "gestoppt_vorher": "Detenido antes de deshacer nada. Las fotos no han cambiado.",
   "stand": {
     "zurueckgenommen": "deshecha {zeit}",
     "zuerst": "primero la pasada más reciente",

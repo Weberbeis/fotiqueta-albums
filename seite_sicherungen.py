@@ -57,6 +57,7 @@ class SicherungenSeite(tk.Frame):
 
         k = S.karte(self, T("karte"), T("hilfe"))
         k.pack(fill="both", expand=True, padx=px(24), pady=(0, px(16)))
+        self.wartet = False                          # gerade warten wir auf Fotiqueta (Schreibsperre)
         self.meldung = S.Meldung(k.innen)
         self.meldung.pack(fill="x", pady=(0, px(8)))
         self.info = tk.Label(k.innen, font=(S.SCHRIFT, 9), fg=S.GRAU, bg=S.KARTE, anchor="w")
@@ -70,6 +71,7 @@ class SicherungenSeite(tk.Frame):
         self.k_oeffnen = ttk.Button(r, text=T("oeffnen"), command=lambda: S.ordner_oeffnen(sicherung.ordner_finden()))
         for b in (self.k_zurueck, self.k_loeschen, self.k_alle, self.k_neu, self.k_oeffnen):
             b.pack(side="left", padx=(0, px(6)))
+        self.k_stopp = ttk.Button(r, text=sprache.text("allgemein", "stoppen"), command=app.stoppen, style="Stopp.TButton")
         self.liste = t = ttk.Treeview(k.innen, columns=("zeit", "vorgang", "ordner", "fotos", "groesse", "stand"), show="headings", height=3,
                                       selectmode="extended")
         kopf = tkfont.Font(self, family=S.SCHRIFT, size=9, weight="bold")
@@ -158,6 +160,12 @@ class SicherungenSeite(tk.Frame):
         S.an(self.k_alle, frei and self.laeufe)
         self.k_alle.configure(text=T("keine") if wahl and len(wahl) == len(self.laeufe) else T("alle"))
         S.an(self.k_neu, frei)
+        # „Stoppen“ gibt es nur, solange auf Fotiqueta gewartet wird: Ein begonnenes Zurücknehmen läuft immer ganz durch
+        S.an(self.k_stopp, not self.app.stopp.is_set())
+        if self.wartet and not self.k_stopp.winfo_manager():
+            self.k_stopp.pack(side="left", padx=(0, S.px(6)), before=self.k_zurueck)
+        elif not self.wartet:
+            self.k_stopp.pack_forget()
         S.an(self.k_ordner, frei)
         S.an(self.k_standard, frei and sicherung.ordner_finden() != sicherung.ordner_finden(standard=True))
         S.an(self.k_oeffnen, os.path.isdir(sicherung.ordner_finden()))
@@ -165,6 +173,10 @@ class SicherungenSeite(tk.Frame):
     auffrischen = knoepfe
 
     def fortschritt_zeigen(self, text, i, n):
+        wartet = text == ue.T("melden", "warten_fotiqueta")
+        if wartet != self.wartet:
+            self.wartet = wartet
+            self.knoepfe()
         self.info.configure(text=sprache.text("allgemein", "von", text=text, i=i, n=n) if n else text)
 
     # ---- Sicherungsordner -------------------------------------------------------------------------------------------
@@ -199,11 +211,15 @@ class SicherungenSeite(tk.Frame):
                                                            + (" …" if len(namen) > 5 else "")) if namen else T("frage", "nextcloud_bleibt"))
                  + " " + T("frage", "hochladen"))], T("frage", "ja")):
             return
-        basis, zugang, bericht = sicherung.ordner_finden(), self.app.zugangsdaten(), {}
-        self.app.arbeiten(self, lambda melden, stopp: ue.zuruecknehmen(basis, ids, zugang, melden, bericht),
+        basis, zugang, bericht = sicherung.ordner_finden(), self.app.zugang_nextcloud(), {}
+        self.app.arbeiten(self, lambda melden, stopp: ue.zuruecknehmen(basis, ids, zugang, melden, bericht, stopp),
                           lambda erg, fehler: self._zurueckgenommen(erg, fehler, bericht), schreibt=True)
 
     def _zurueckgenommen(self, erg, fehler, bericht=None):
+        self.wartet = False
+        if fehler == "gestoppt":                     # beim Warten auf Fotiqueta: Es wurde noch nichts geändert
+            self.einlesen()
+            return self.meldung.setzen("hinweis", T("gestoppt_vorher"))
         self.app.fotos_geaendert()
         self.einlesen()
         if fehler:

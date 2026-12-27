@@ -351,6 +351,140 @@ class Fenster(tu.MehrereVerbindungen):
         self.assertEqual(z.info_link.winfo_manager(), "pack", "kein Platz: Link")
         del z.info_kasten.winfo_ismapped
 
+    def browser(self, bestaetigen=True):
+        """Seite „Verbindungen“ mit neuer Verbindung; der „Browser“ ist nachgestellt und bestätigt auf Wunsch sofort"""
+        import aktualisierung
+        import nc_schnittstelle as nc
+        from nachgestellter_server import Wolke
+        geoeffnet = []
+        self.w = Wolke(self.tmp)                                               # nachgestellte Nextcloud mit Login Flow v2
+        self.addCleanup(self.w.schliessen)
+        os.environ["SSL_CERT_FILE"], os.environ["no_proxy"] = self.w.cert, "127.0.0.1"
+        self.addCleanup(setattr, aktualisierung, "oeffnen", aktualisierung.oeffnen)
+        self.addCleanup(setattr, nc, "ANMELDE_PAUSE", nc.ANMELDE_PAUSE)
+        nc.ANMELDE_PAUSE = 0.05
+        aktualisierung.oeffnen = lambda adresse: (geoeffnet.append(adresse), bestaetigen and self.w.im_browser_bestaetigen())
+        s = self.app.seiten["verbindungen"]
+        self.app.zeige("verbindungen")
+        s.neu()
+        self.root.update()
+        return s, geoeffnet
+
+    def test_im_browser_anmelden(self):
+        """Nutzer 23.12.2026: Nur die Server-Adresse eintragen, im Browser anmelden - Benutzername und App-Passwort kommen
+        von Nextcloud, danach wird wie sonst geprüft und gespeichert"""
+        from nachgestellter_server import PASSWORT
+        s, geoeffnet = self.browser()
+        vorher = len(self.app.verbindungen.liste)
+        self.assertEqual(str(s.k_browser.cget("state")), "disabled", "ohne Server-Adresse geht es nicht")
+        s.server.set(self.w.adresse)
+        self.root.update()
+        self.assertEqual((str(s.k_browser.cget("state")), str(s.k_browser.cget("style"))), ("normal", "Primaer.TButton"))
+        self.assertEqual(str(s.k_speichern.cget("state")), "disabled")
+        s.im_browser()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft and len(self.app.verbindungen.liste) > vorher, 10), s.meldung.text.cget("text"))
+        v = self.app.verbindungen.liste[-1]
+        self.assertEqual((v["server"], v["benutzer"], self.app.verbindungen.passwort(v["id"])), (self.w.adresse, self.w.login, PASSWORT))
+        self.assertEqual(geoeffnet, [self.w.adresse + "/login/v2/flow/" + "f" * 64])
+        text = s.meldung.text.cget("text")
+        self.assertTrue(text.startswith("Gespeichert. Nextcloud 34.0.7"), text)
+        self.assertIn(sv.T("browser_neu_noetig"), text)                       # ohne „App-Passwort merken“
+        self.assertEqual(self.schrank, {})
+        self.assertFalse(s.k_stopp.winfo_manager())
+        s.name.set(v["name"] + " 2")                                           # danach: alles ausgefüllt -> „Prüfen und speichern“ ist blau
+        self.root.update()
+        self.assertEqual((str(s.k_speichern.cget("style")), str(s.k_browser.cget("style"))), ("Primaer.TButton", "TButton"))
+        s._laden(v["id"])
+        s.merken.set(True)                                                     # mit Häkchen: Windows merkt sich das App-Passwort
+        s.passwort.set("")
+        s.im_browser()                                                         # erneut anmelden (z. B. App-Passwort widerrufen)
+        self.assertTrue(self.warte(lambda: not self.app.laeuft and self.schrank, 10), s.meldung.text.cget("text"))
+        self.assertEqual(list(self.schrank.values()), [(self.w.adresse, self.w.login, PASSWORT)])
+        self.assertNotIn(sv.T("browser_neu_noetig"), s.meldung.text.cget("text"))
+        with open(merker.DATEI, encoding="utf-8") as f:
+            self.assertNotIn(PASSWORT, f.read())                               # nie in der Datei des Programms
+
+    def test_im_browser_konto_hat_schon_eine_verbindung(self):
+        """Durchsicht 23.12.2026: „Neue Verbindung“ + Anmeldung im Browser für ein Konto, das schon eine Verbindung hat,
+        endete mit „gibt es schon“ - das frische App-Passwort blieb ungenutzt in Nextcloud liegen. Jetzt bekommt die
+        vorhandene Verbindung das neue App-Passwort, auch wenn ihr Benutzer anders geschrieben ist."""
+        from nachgestellter_server import PASSWORT
+        s, _geoeffnet = self.browser()
+        v = self.app.verbindungen
+        alt, _ = v.aufnehmen(None, "Zuhause", self.w.adresse, self.w.login, "altes-app-passwort", False)
+        zahl = len(v.liste)
+
+        def anmelden(name="", merken=False):
+            s.neu()
+            s.name.set(name)
+            s.server.set(self.w.adresse)
+            s.merken.set(merken)
+            s.im_browser()
+            self.assertTrue(self.warte(lambda: not self.app.laeuft and self.w.anmeldung["abgeholt"], 10), s.meldung.text.cget("text"))
+            self.root.update()
+            return s.meldung.text.cget("text")
+        text = anmelden()
+        self.assertEqual((len(v.liste), v.passwort(alt["id"]), s.kennung), (zahl, PASSWORT, alt["id"]))
+        self.assertIn(sv.T("browser_vorhandene", name="Zuhause"), text)
+        self.assertTrue(text.startswith("Gespeichert."), text)
+        self.assertEqual((alt["name"], alt["uid"], s.name.get()), ("Zuhause", self.w.uid, "Zuhause"))
+        # anders geschriebener Benutzer: Die Verbindung nennt die Kennung des Kontos statt des Anmeldenamens
+        alt["benutzer"], alt["uid"] = self.w.uid.upper(), ""
+        v._sitzung[alt["id"]] = "noch-ein-altes"
+        text = anmelden("Mein neuer Name", merken=True)                        # „merken“ aus dem Formular gilt mit
+        self.assertEqual((len(v.liste), v.passwort(alt["id"]), alt["benutzer"], alt["merken"]), (zahl, PASSWORT, self.w.login, True))
+        self.assertIn(sv.T("browser_vorhandene", name="Zuhause"), text)
+        self.assertEqual(alt["name"], "Zuhause")                               # der Name der vorhandenen bleibt
+        # … oder sie hat sich die Kennung beim letzten Speichern gemerkt und heißt beim Benutzer ganz anders
+        alt["benutzer"] = "erika-kurzname"
+        self.assertIn(sv.T("browser_vorhandene", name="Zuhause"), anmelden())
+        self.assertEqual((len(v.liste), alt["benutzer"]), (zahl, self.w.login))
+        # von Hand bleibt es beim Hinweis „gibt es schon“ - jetzt auch bei anderer Schreibweise
+        alt["benutzer"] = "erika-kurzname"
+        s.neu()
+        for feld, wert in ((s.server, self.w.adresse), (s.benutzer, self.w.login), (s.passwort, PASSWORT)):
+            feld.set(wert)
+        s.speichern()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft, 10))
+        self.assertEqual((s.meldung.text.cget("text"), len(v.liste)), (sv.T("doppelt", name="Zuhause"), zahl))
+        # ein vergebener Name hält nach der Anmeldung im Browser nichts auf: Er bekommt eine Nummer
+        v.entfernen(alt["id"])
+        anderes, _ = v.aufnehmen(None, "Verein", "https://wolke.verein.example", "erika", "x", False)
+        text = anmelden("Verein")
+        self.assertTrue(text.startswith("Gespeichert."), text)
+        self.assertEqual([x["name"] for x in v.liste if x["id"] != anderes["id"]][-1], "Verein (2)")
+        self.assertNotIn(sv.T("browser_vorhandene", name="Verein"), text)
+
+    def test_im_browser_abbrechen_und_fehler(self):
+        s, geoeffnet = self.browser(bestaetigen=False)
+        vorher = len(self.app.verbindungen.liste)
+        s.server.set(self.w.adresse)
+        s.im_browser()
+        self.assertTrue(self.warte(lambda: geoeffnet and s.k_stopp.winfo_manager(), 5), "„Stoppen“ während des Wartens")
+        self.assertEqual(s.meldung.text.cget("text"), sv.T("browser_wartet", minuten=20))
+        self.assertEqual(str(s.k_browser.cget("state")), "disabled")
+        self.app.stoppen()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft, 5))
+        # die Seite im Browser gilt weiter: Der Hinweis sagt, dass sie zu schließen ist (Durchsicht 23.12.2026)
+        self.assertEqual(s.meldung.text.cget("text"), sv.T("browser_abgebrochen") + " " + sv.T("browser_seite_schliessen"))
+        self.assertEqual((len(self.app.verbindungen.liste), s.benutzer.get(), s.passwort.get()), (vorher, "", ""))
+        self.assertFalse(s.k_stopp.winfo_manager())
+        self.w.stoerung["POST"] = 404                                          # Server ohne diese Anmeldung
+        s.im_browser()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft, 5))
+        self.assertEqual(s.meldung.text.cget("text"), sv.nc.T("nc", "anmeldung_nicht") + " " + sv.T("nichts_gespeichert"))
+        del self.w.stoerung["POST"]                                            # Zeit abgelaufen: Die Seite ist offen -> schließen
+        self.addCleanup(setattr, sv.nc, "ANMELDE_DAUER", sv.nc.ANMELDE_DAUER)
+        sv.nc.ANMELDE_DAUER = 0.2
+        s.im_browser()
+        self.assertTrue(self.warte(lambda: not self.app.laeuft, 5))
+        self.assertTrue(s.meldung.text.cget("text").endswith(sv.T("nichts_gespeichert") + " " + sv.T("browser_seite_schliessen")),
+                        s.meldung.text.cget("text"))
+        s.server.set("http://unsicher.example")
+        s.im_browser()
+        self.assertEqual(s.meldung.text.cget("text"), sv.nc.T("nc", "nur_https"))
+        self.assertEqual(len(geoeffnet), 2)                                    # die unsichere Adresse wurde nie geöffnet
+
     def test_schild_nennt_die_verbindung(self):
         """Nutzer 22.12.2026 (Bildschirmfoto „iCloud 34.0.6 verbunden“): Das Schild im Kopf gehört zur Verbindung, nicht
         zur Quelle, die im Import-Assistenten gewählt ist"""

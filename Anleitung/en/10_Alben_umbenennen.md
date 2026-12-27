@@ -14,6 +14,9 @@ The **Albums** page shows all albums from the photos and from Nextcloud. Both ar
 
 If the album is in Fotiqueta's folder details, the name is changed there as well. Only photos in the chosen picture folder are changed.
 
+If Fotiqueta is writing to the photos, the program waits before it changes anything. **Stop** ends the wait; everything then
+stays as it was.
+
 ---
 
 Continue with: [Working with Fotiqueta](11_Fotiqueta.md)

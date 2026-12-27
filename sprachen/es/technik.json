@@ -4,7 +4,7 @@
     "adresse_fehlt": "Escriba la dirección del servidor, por favor.",
     "adresse_ungueltig": "La dirección del servidor no es válida.",
     "nur_https": "La dirección del servidor debe empezar por https://. Sin https no se envía nada.",
-    "401": "Inicio de sesión rechazado. Compruebe el usuario y la contraseña de aplicación.",
+    "401": "Inicio de sesión rechazado. Compruebe el usuario y la contraseña de aplicación, o vuelva a iniciar sesión en el navegador en «Conexiones».",
     "403": "Nextcloud no lo permite (403).",
     "404": "No encontrado (404).",
     "423": "El archivo está bloqueado ahora en Nextcloud (423). Inténtelo más tarde.",
@@ -22,12 +22,16 @@
     "verbindungsfehler": "Error de conexión inesperado ({art}).",
     "adresse_falsch": "Respuesta inesperada de Nextcloud ({status}). ¿Es correcta la dirección del servidor?",
     "unlesbar": "La respuesta de Nextcloud no era legible.",
+    "zu_gross": "La respuesta de Nextcloud es demasiado grande (más de {mb} MB).",
     "keine_nextcloud": "En esta dirección no responde ningún Nextcloud.",
     "keine_kennung": "Nextcloud no ha devuelto ningún identificador de usuario.",
     "keine_fotos_app": "Falta la interfaz de álbumes. ¿Está activada la aplicación «Fotos» en Nextcloud?",
     "keine_id": "Nextcloud no ha devuelto ningún identificador de archivo.",
     "album_da": "En Nextcloud ya existe un álbum con este nombre.",
-    "anderer_ordner": "La carpeta de imágenes pertenece a {server}, no a la conexión elegida. Cambie la carpeta o la conexión, por favor."
+    "anderer_ordner": "La carpeta de imágenes pertenece a {server}, no a la conexión elegida. Cambie la carpeta o la conexión, por favor.",
+    "anmeldung_nicht": "Este Nextcloud no ofrece iniciar sesión en el navegador. Introduzca el nombre de usuario y la contraseña de aplicación.",
+    "anmeldung_adresse": "Para iniciar sesión, Nextcloud indica una dirección distinta de la introducida. Por seguridad no se abre nada. Introduzca el nombre de usuario y la contraseña de aplicación.",
+    "anmeldung_zeit": "El inicio de sesión en el navegador no se confirmó en {minuten} minutos."
   },
   "exiftool": {
     "ordner": "La carpeta no se puede leer.",
@@ -58,8 +62,17 @@
     "keine_alben": "Aquí no se han encontrado álbumes. Cada archivo ZIP y cada subcarpeta con fotos es un álbum.",
     "album_fehlt": "El álbum «{name}» no está entre los ZIP de álbumes.",
     "zip_unlesbar": "Archivo ZIP no legible: {name}",
+    "zip_passwort": {
+      "eins": "«{name}» está protegido con contraseña: se ha omitido 1 foto. Vuelva a comprimir las fotos sin contraseña, por favor.",
+      "mehr": "«{name}» está protegido con contraseña: se han omitido {anzahl} fotos. Vuelva a comprimir las fotos sin contraseña, por favor."
+    },
+    "zip_verfahren": {
+      "eins": "«{name}»: 1 foto está comprimida con un método que el programa no puede descomprimir y se ha omitido. Vuelva a comprimir las fotos, por favor.",
+      "mehr": "«{name}»: {anzahl} fotos están comprimidas con un método que el programa no puede descomprimir y se han omitido. Vuelva a comprimir las fotos, por favor."
+    },
     "umbenennen": "Omitido porque falta el nombre del álbum: {namen}. Cambie el nombre del archivo al del álbum, por favor.",
     "im_bilderordner": "La carpeta con los ZIP de álbumes no puede estar dentro de la carpeta de imágenes (ni al revés); si no, las fotos se compararían consigo mismas. Elija una carpeta aparte, p. ej. en «Descargas».",
+    "temp_voll": "No se puede escribir en la carpeta de archivos temporales (Temp); probablemente la unidad está llena. Libere espacio y cree el plan de nuevo, por favor.",
     "version": "ZIP de álbumes",
     "mehrdeutig": {
       "eins": "1 foto no se ha asignado: en el PC hay una foto con la misma hora de toma, pero no es seguro que sea la misma imagen.",

@@ -10,7 +10,9 @@ import merker
 import nc_schnittstelle as nc
 import tresor
 
-FELDER = ("id", "name", "server", "benutzer", "ordner", "art")
+# „uid“ = Kennung des Kontos, wie der Dienst sie nach dem Anmelden nennt (Durchsicht 23.12.2026): Daran erkennt das
+# Programm dasselbe Konto wieder, auch wenn der Benutzername anders geschrieben ist (Anmeldename, E-Mail, Kennung).
+FELDER = ("id", "name", "server", "benutzer", "ordner", "art", "uid")
 OHNE_PASSWORT = {"takeout", "zipalben"}              # Dienste ohne Anmeldung (nur Dateien auf dem PC)
 
 
@@ -52,7 +54,7 @@ class Verbindungen:
             if not server:
                 continue
             v = {"id": uuid.uuid4().hex[:8], "name": self.freier_name(self._adresse(server).split("://")[-1]),
-                 "server": self._adresse(server), "benutzer": benutzer, "ordner": "", "merken": False, "art": "nextcloud"}
+                 "server": self._adresse(server), "benutzer": benutzer, "ordner": "", "merken": False, "art": "nextcloud", "uid": ""}
             self.liste.append(v)
             if passwort:
                 self._sitzung[v["id"]] = passwort
@@ -101,12 +103,18 @@ class Verbindungen:
             neu = f"{name} ({n})"
         return neu
 
-    def doppelt(self, server, benutzer, ausser=None, art="nextcloud"):
-        """Andere Verbindung derselben Art mit demselben Server (Export) und Benutzer, oder None"""
+    def doppelt(self, server, benutzer, ausser=None, art="nextcloud", uid=""):
+        """Andere Verbindung derselben Art mit demselben Server (Export) und Benutzer, oder None.
+        uid = Kennung des Kontos nach dem Anmelden: Dasselbe Konto ist es auch, wenn nur die Schreibweise des Benutzers
+        abweicht (die andere Verbindung nennt die Kennung als Benutzer oder hat dieselbe Kennung gemerkt)."""
         gleich = (lambda a, b: os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))) \
             if art in OHNE_PASSWORT else (lambda a, b: a == b)
+
+        def selbes_konto(v):
+            namen = {benutzer.casefold()} | ({uid.casefold()} if uid else set())
+            return v["benutzer"].casefold() in namen or bool(v.get("uid")) and v["uid"].casefold() in namen
         return next((v for v in self.liste if v["id"] != ausser and v["art"] == art and gleich(v["server"], server)
-                     and v["benutzer"].casefold() == benutzer.casefold()), None)
+                     and selbes_konto(v)), None)
 
     def ordner_belegt(self, ordner, ausser=None):
         """Nur ein Dienst je Bilderordner (Nutzer 19.12.2026): andere Verbindung, deren Fotoordner gleich ist oder darin bzw.
@@ -124,13 +132,14 @@ class Verbindungen:
         v = self.nach_id(kennung)
         return bool(v) and (v["art"] in OHNE_PASSWORT or bool(self.passwort(kennung)))
 
-    def aufnehmen(self, kennung, name, server, benutzer, passwort, merken, art="nextcloud"):
-        """Neu (kennung None) oder geändert. -> (Verbindung, hat Windows das Passwort gespeichert bzw. gelöscht?)"""
+    def aufnehmen(self, kennung, name, server, benutzer, passwort, merken, art="nextcloud", uid=""):
+        """Neu (kennung None) oder geändert. -> (Verbindung, hat Windows das Passwort gespeichert bzw. gelöscht?)
+        uid = Kennung des Kontos nach dem Anmelden (siehe FELDER); ohne Angabe bleibt sie leer."""
         v = self.nach_id(kennung)
         if v is None:
             v = {"id": uuid.uuid4().hex[:8], "ordner": ""}
             self.liste.append(v)
-        v.update(name=name, server=server, benutzer=benutzer, art=art)
+        v.update(name=name, server=server, benutzer=benutzer, art=art, uid=uid if isinstance(uid, str) else "")
         if art in OHNE_PASSWORT:
             passwort, merken = "", False
         self._sitzung[v["id"]] = passwort

@@ -28,8 +28,8 @@ Both guide you through five steps: on the left the **Steps** checklist, on the r
 - Windows 10 or 11
 - Your **picture folder** on the PC (chosen at the top of the program) – the folder Fotiqueta works with too
 - Depending on the source:
-  - **Nextcloud** with the “Photos” app (tested with Nextcloud 34), the Nextcloud desktop client and an **app password**
-    (see [Setting up a connection](02_Verbindung.md))
+  - **Nextcloud** with the “Photos” app (tested with Nextcloud 34) and the Nextcloud desktop client. You sign in via the
+    browser or with an **app password** (see [Setting up a connection](02_Verbindung.md))
   - **Google Photos:** an export from takeout.google.com (see [Source Google Photos](05_Google_Fotos.md))
   - **OneDrive, iCloud and others:** the albums downloaded as ZIP files (see [OneDrive](06_OneDrive.md),
     [iCloud](07_iCloud.md) and [Your own albums](08_Eigene_Alben.md))

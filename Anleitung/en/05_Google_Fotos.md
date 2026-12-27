@@ -11,7 +11,7 @@ Google no longer lets programs read your albums. So Fotiqueta Albums reads an ex
 3. Click **Next step** at the very bottom. Leave “Export once” and the format “.zip” as they are and click **Create export**.
 4. Google assembles the export – this takes minutes to hours. You receive an email with the link **Download your files**.
 5. Download all parts (“takeout-…-001.zip”, “…-002.zip” …). If there are several, put them all into a folder of their own.
-   You do not need to unpack anything.
+   You do not need to unpack anything. An unpacked export must not be inside the picture folder.
 6. In the import assistant choose **Google Photos (Takeout export)** and give the file with **ZIP file …** or the folder with
    all parts with **Folder …**.
 

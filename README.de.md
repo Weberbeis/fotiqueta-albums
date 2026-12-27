@@ -21,7 +21,8 @@ Holt Ihre Alben aus Nextcloud, Google Fotos, OneDrive, iCloud und anderen Dienst
 - **Mit Fotiqueta zusammen:** Beide Programme spielen sich einen Bilderordner zu. Zugangsdaten bleiben in Fotiqueta Albums.
 - **Alben:** Alle Alben ansehen und umbenennen, in Nextcloud und in den Fotos zugleich.
 - **Sicherungen:** Vor jeder Änderung an Fotos wird gesichert. Jeder Lauf lässt sich rückgängig machen.
-- **Mehrere Verbindungen**, jede mit eigenem Bilderordner.
+- **Mehrere Verbindungen**, jede mit eigenem Bilderordner. Angemeldet wird im Browser – mit Ihrem Passwortmanager und der
+  Anmeldung in zwei Schritten – oder mit einem App-Passwort.
 - **Drei Sprachen** wie Fotiqueta: Deutsch, Englisch, Spanisch.
 
 ## Voraussetzungen
@@ -33,17 +34,21 @@ Holt Ihre Alben aus Nextcloud, Google Fotos, OneDrive, iCloud und anderen Dienst
 
 ## Start
 
-1. In Nextcloud unter *Persönliche Einstellungen › Sicherheit* ein eigenes App-Passwort für Fotiqueta Albums erstellen – mit dem
-   Konto, dem die Fotos gehören. Nie das normale Passwort oder ein Administrator-Kennwort ins Programm eintragen.
-2. `Nextcloud_Alben_starten.bat` starten oder mit `EXE_erstellen.bat` eine EXE bauen.
-3. Unter *Verbindungen* Server, Benutzername und App-Passwort eintragen, oben den Bilderordner wählen, dann **Prüfen**. Dabei wird nur
-   gelesen.
+1. `Nextcloud_Alben_starten.bat` starten oder mit `EXE_erstellen.bat` eine EXE bauen.
+2. Oben den Bilderordner wählen. Für Google-Exporte und Album-ZIPs geht es damit gleich im **Import-Assistenten** los.
+3. Für Nextcloud unter *Verbindungen* die Adresse des Servers eintragen und **Im Browser anmelden …** klicken: Nextcloud gibt dem
+   Programm ein eigenes App-Passwort, Ihr Passwortmanager füllt im Browser aus. Oder ein App-Passwort selbst unter *Persönliche
+   Einstellungen › Sicherheit* erstellen und eintragen. Nie das normale Passwort oder ein Administrator-Kennwort ins Programm
+   eintragen.
 
 ## Sicherheit
 
 - Kein automatischer Kontakt zu anderen Servern. Nur „Nach Updates suchen“ fragt auf Klick bei GitHub nach der neuesten Version.
 - Nur `https`. Auf dem Server wird nichts gelöscht und nichts hochgeladen.
 - Das App-Passwort steht in keiner Datei des Programms. Auf Wunsch merkt es sich Windows verschlüsselt.
+- Bei „Im Browser anmelden“ sieht das Programm Ihr Nextcloud-Passwort nie: Nextcloud legt ein eigenes App-Passwort an, das Sie
+  dort jederzeit widerrufen können. Geöffnet und abgefragt wird nur die Adresse des eingetragenen Servers; als Name des
+  Eintrags wird der Name Ihres PCs übertragen.
 - Die Alben-Schnittstelle von Nextcloud ist nicht offiziell dokumentiert und kann sich mit einem Update ändern.
 
 ## Lizenz

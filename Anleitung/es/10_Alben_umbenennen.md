@@ -15,6 +15,9 @@ La página **Álbumes** muestra todos los álbumes de las fotos y de Nextcloud. 
 Si el álbum figura en los datos de carpeta de Fotiqueta, el nombre también se cambia allí. Solo se cambian las fotos de la carpeta
 de fotos elegida.
 
+Si Fotiqueta está escribiendo en las fotos, el programa espera antes de cambiar nada. Con **Detener** se interrumpe la espera;
+entonces todo queda como estaba.
+
 ---
 
 Continúe con: [Trabajar con Fotiqueta](11_Fotiqueta.md)

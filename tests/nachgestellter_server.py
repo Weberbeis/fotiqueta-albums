@@ -22,6 +22,11 @@ class Wolke:
         self.dateien, self.alben, self.protokoll = {}, {}, []
         self.stoerung = {}                       # {Methode: Status}
         self.luegen = False                      # COPY meldet Erfolg, tut aber nichts
+        self.anmeldung = None                    # Anmeldung im Browser (Login Flow v2): {"token", "bestaetigt", "abgeholt"}
+        self.anmelde_antwort = None              # Test: diese Antwort statt der richtigen (z. B. fremde Adresse)
+        self.geraet = None                       # User-Agent der letzten Anmeldung = Name des App-Passworts
+        self.propfind_antwort = None             # Test: diese Bytes statt der richtigen Liste (z. B. XML mit DTD)
+        self.abbrechen = False                   # Test: nur die halbe Antwort senden, dann die Verbindung beenden
         self.cert = ordner + "/cert.pem"
         for name, ziel in (("test_cert.pem", self.cert), ("test_key.pem", ordner + "/key.pem")):
             shutil.copyfile(os.path.join(DATEN, name), ziel)
@@ -40,6 +45,11 @@ class Wolke:
                     self.send_header(k, v)
                 self.send_header("Content-Length", str(len(roh)))
                 self.end_headers()
+                if wolke.abbrechen and len(roh) > 1:
+                    self.wfile.write(roh[:len(roh) // 2])
+                    self.wfile.flush()
+                    self.close_connection = True
+                    return
                 self.wfile.write(roh)
 
             def alles(self):
@@ -72,6 +82,12 @@ class Wolke:
                 self.antwort(207, x + "</d:multistatus>")
 
             def m_propfind(self, t):
+                if wolke.propfind_antwort is not None:
+                    roh = wolke.propfind_antwort
+                    self.send_response(207)
+                    self.send_header("Content-Length", str(len(roh)))
+                    self.end_headers()
+                    return self.wfile.write(roh)
                 ordner = "<d:resourcetype><d:collection/></d:resourcetype>"
                 if t[:3] == ["photos", wolke.uid, "albums"]:
                     if len(t) == 3:
@@ -126,6 +142,30 @@ class Wolke:
                 wolke.alben = {z[3] if k == t[3] else k: v for k, v in wolke.alben.items()}
                 self.antwort(201)
 
+            def do_POST(self):
+                """Login Flow v2: ohne Anmeldedaten beginnen und abfragen - sonst gibt es kein POST"""
+                koerper = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("ascii", "replace")
+                wolke.protokoll.append((self.command, self.path, None))
+                if self.headers.get("Authorization"):
+                    return self.antwort(400)             # das Programm darf hier keine Anmeldedaten mitschicken
+                if "POST" in wolke.stoerung:
+                    return self.antwort(wolke.stoerung["POST"])
+                pfad = urllib.parse.urlsplit(self.path).path
+                if pfad == wolke.unter + "/index.php/login/v2" and not koerper:
+                    wolke.geraet = self.headers.get("User-Agent")
+                    wolke.anmeldung = {"token": "t" * 128, "bestaetigt": False, "abgeholt": False}
+                    antwort = wolke.anmelde_antwort if wolke.anmelde_antwort is not None else {
+                        "poll": {"token": wolke.anmeldung["token"], "endpoint": wolke.adresse + "/login/v2/poll"},
+                        "login": wolke.adresse + "/login/v2/flow/" + "f" * 64}
+                    return self.antwort(200, json.dumps(antwort))
+                a = wolke.anmeldung
+                if pfad == wolke.unter + "/login/v2/poll" and a and urllib.parse.parse_qs(koerper).get("token") == [a["token"]] \
+                        and a["bestaetigt"] and not a["abgeholt"]:
+                    a["abgeholt"] = True                 # Nextcloud gibt das App-Passwort nur einmal heraus
+                    return self.antwort(200, json.dumps({"server": wolke.adresse, "loginName": wolke.login,
+                                                         "appPassword": PASSWORT}))
+                self.antwort(404)
+
             do_GET = do_PROPFIND = do_MKCOL = do_COPY = do_DELETE = do_PUT = do_MOVE = alles
 
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), H)     # fest IPv4: "localhost" kostet unter Windows je Anfrage ~2 s
@@ -134,6 +174,10 @@ class Wolke:
         self.srv.socket = ctx.wrap_socket(self.srv.socket, server_side=True)
         self.adresse = f"https://127.0.0.1:{self.srv.server_address[1]}{unterordner}"
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def im_browser_bestaetigen(self):
+        """Der Nutzer hat sich im Browser angemeldet und den Zugriff erlaubt"""
+        self.anmeldung["bestaetigt"] = True
 
     def schliessen(self):
         self.srv.shutdown()

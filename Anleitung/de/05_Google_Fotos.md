@@ -13,7 +13,7 @@ Google lässt keine Programme mehr Ihre Alben lesen. Darum liest Fotiqueta Album
 4. Google stellt den Export zusammen – das dauert Minuten bis Stunden. Sie bekommen eine E-Mail mit dem Link **Dateien
    herunterladen**.
 5. Laden Sie alle Teile herunter („takeout-…-001.zip“, „…-002.zip“ …). Bei mehreren Teilen legen Sie alle in einen eigenen
-   Ordner. Entpacken müssen Sie nichts.
+   Ordner. Entpacken müssen Sie nichts. Ein ausgepackter Export darf nicht im Bilderordner liegen.
 6. Wählen Sie im Import-Assistenten **Google Fotos (Takeout-Export)** und geben Sie mit **ZIP-Datei …** die Datei oder mit
    **Ordner …** den Ordner mit allen Teilen an.
 

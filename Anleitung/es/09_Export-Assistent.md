@@ -7,7 +7,7 @@ Crea álbumes en Nextcloud a partir de las etiquetas de álbum. Las fotos del PC
 1. **Elegir destino:** la conexión de Nextcloud.
 2. **Crear plan:** muestra cada álbum con el número de fotos.
 3. **Elegir álbumes:** un clic en la fila pone o quita la marca.
-4. **Crear álbumes:** con **Detener** puede interrumpir en cualquier momento y seguir más tarde. Nada se añade dos veces.
+4. **Crear álbumes:** con **Detener** puede interrumpir en cualquier momento y seguir con **Continuar**. Nada se añade dos veces.
 5. **Listo.**
 
 ![Asistente de exportación, paso 3](../../docs/bilder/export_auswahl_es.png)

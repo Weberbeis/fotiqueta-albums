@@ -4,7 +4,7 @@
     "adresse_fehlt": "Bitte die Server-Adresse eingeben.",
     "adresse_ungueltig": "Die Server-Adresse ist ungültig.",
     "nur_https": "Die Server-Adresse muss mit https:// beginnen. Ohne https wird nichts gesendet.",
-    "401": "Anmeldung abgelehnt. Bitte Benutzername und App-Passwort prüfen.",
+    "401": "Anmeldung abgelehnt. Bitte Benutzername und App-Passwort prüfen – oder unter „Verbindungen“ neu im Browser anmelden.",
     "403": "Nextcloud erlaubt das nicht (403).",
     "404": "Nicht gefunden (404).",
     "423": "Die Datei ist in Nextcloud gerade gesperrt (423). Bitte später noch einmal.",
@@ -22,12 +22,16 @@
     "verbindungsfehler": "Unerwarteter Verbindungsfehler ({art}).",
     "adresse_falsch": "Unerwartete Antwort von Nextcloud ({status}). Stimmt die Server-Adresse?",
     "unlesbar": "Die Antwort von Nextcloud war nicht lesbar.",
+    "zu_gross": "Die Antwort von Nextcloud ist zu groß (mehr als {mb} MB).",
     "keine_nextcloud": "Unter dieser Adresse antwortet keine Nextcloud.",
     "keine_kennung": "Nextcloud hat keine Benutzerkennung geliefert.",
     "keine_fotos_app": "Die Alben-Schnittstelle fehlt. Ist die App „Fotos“ in Nextcloud eingeschaltet?",
     "keine_id": "Nextcloud hat keine Datei-ID geliefert.",
     "album_da": "Ein Album mit diesem Namen gibt es in Nextcloud schon.",
-    "anderer_ordner": "Der Bilderordner gehört zu {server}, nicht zur gewählten Verbindung. Bitte Ordner oder Verbindung wechseln."
+    "anderer_ordner": "Der Bilderordner gehört zu {server}, nicht zur gewählten Verbindung. Bitte Ordner oder Verbindung wechseln.",
+    "anmeldung_nicht": "Diese Nextcloud bietet die Anmeldung im Browser nicht an. Bitte Benutzername und App-Passwort eintragen.",
+    "anmeldung_adresse": "Nextcloud nennt für die Anmeldung eine andere Adresse als die eingetragene. Aus Sicherheit wird nichts geöffnet. Bitte Benutzername und App-Passwort eintragen.",
+    "anmeldung_zeit": "Die Anmeldung im Browser wurde nicht innerhalb von {minuten} Minuten bestätigt."
   },
   "exiftool": {
     "ordner": "Der Ordner lässt sich nicht lesen.",
@@ -58,8 +62,17 @@
     "keine_alben": "Hier wurden keine Alben gefunden. Jede ZIP-Datei und jeder Unterordner mit Fotos ist ein Album.",
     "album_fehlt": "Das Album „{name}“ ist nicht unter den Album-ZIPs.",
     "zip_unlesbar": "ZIP-Datei nicht lesbar: {name}",
+    "zip_passwort": {
+      "eins": "„{name}“ ist mit einem Passwort geschützt: 1 Foto wurde übergangen. Bitte die Fotos ohne Passwort neu packen.",
+      "mehr": "„{name}“ ist mit einem Passwort geschützt: {anzahl} Fotos wurden übergangen. Bitte die Fotos ohne Passwort neu packen."
+    },
+    "zip_verfahren": {
+      "eins": "„{name}“: 1 Foto ist mit einem Verfahren gepackt, das das Programm nicht auspacken kann, und wurde übergangen. Bitte die Fotos neu packen.",
+      "mehr": "„{name}“: {anzahl} Fotos sind mit einem Verfahren gepackt, das das Programm nicht auspacken kann, und wurden übergangen. Bitte die Fotos neu packen."
+    },
     "umbenennen": "Übergangen, weil der Albumname fehlt: {namen}. Bitte die Datei so umbenennen, wie das Album heißen soll.",
     "im_bilderordner": "Der Ordner mit den Album-ZIPs darf nicht im Bilderordner liegen (und umgekehrt), sonst würden die Fotos mit sich selbst verglichen. Bitte einen eigenen Ordner wählen, z. B. in „Downloads“.",
+    "temp_voll": "Der Ordner für Zwischendateien (Temp) lässt sich nicht beschreiben, vermutlich ist das Laufwerk voll. Bitte Platz schaffen und den Plan neu erstellen.",
     "version": "Album-ZIPs",
     "mehrdeutig": {
       "eins": "1 Foto wurde nicht zugeordnet: Am PC gibt es ein Foto mit derselben Aufnahmezeit, aber nicht sicher dasselbe Bild.",

@@ -8,7 +8,7 @@ import urllib.request
 
 import sprache
 
-VERSION = "26.12.23"
+VERSION = "26.12.27"
 PROJEKT = "https://github.com/Weberbeis/fotiqueta-albums"
 ORDNER = "Anleitung"                                 # Anleitung\<Sprache>\00_Uebersicht.pdf und Teile, wie in Fotiqueta
 # Teil der Anleitung je Quelle des Import-Assistenten (Nutzer 23.12.2026: Doku in Teilen, zu jedem Anbieter ein eigener)

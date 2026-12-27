@@ -12,6 +12,9 @@ The two programs can pass a picture folder to each other:
 
 Only the folder is passed on, never credentials. Only Fotiqueta Albums talks to Nextcloud and Google.
 
+If a confirmation is open in this program, the folder from Fotiqueta waits until it has been answered. If the folder sent
+and the backup folder lie inside one another, the program changes nothing and says so.
+
 ---
 
 Continue with: [Backups and undo](12_Sicherungen.md)

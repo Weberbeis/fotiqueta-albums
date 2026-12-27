@@ -12,7 +12,7 @@ Google («Takeout»). En Google no cambia nada.
    **Crear exportación**.
 4. Google prepara la exportación; tarda de minutos a horas. Recibirá un correo con el enlace **Descargar tus archivos**.
 5. Descargue todas las partes («takeout-…-001.zip», «…-002.zip» …). Si son varias, póngalas todas en una carpeta propia. No
-   tiene que descomprimir nada.
+   tiene que descomprimir nada. Una exportación descomprimida no puede estar dentro de la carpeta de imágenes.
 6. En el asistente de importación elija **Google Fotos (exportación de Takeout)** e indique el archivo con **Archivo ZIP …** o
    la carpeta con todas las partes con **Carpeta …**.
 

@@ -21,7 +21,8 @@ Brings your albums from Nextcloud, Google Photos, OneDrive, iCloud and other ser
 - **Together with Fotiqueta:** the two programs pass a picture folder to each other. Credentials stay in Fotiqueta Albums.
 - **Albums:** list and rename albums, in Nextcloud and in the photos at the same time.
 - **Backups:** photos are backed up before every change. Each run can be undone.
-- **Several connections**, each with its own picture folder.
+- **Several connections**, each with its own picture folder. You sign in via the browser – with your password manager and
+  two-step sign-in – or with an app password.
 - **Three languages** like Fotiqueta: English, German, Spanish.
 
 ## Requirements
@@ -33,17 +34,20 @@ Brings your albums from Nextcloud, Google Photos, OneDrive, iCloud and other ser
 
 ## Getting started
 
-1. In Nextcloud, create a separate app password for Fotiqueta Albums under *Personal settings › Security* – with the account that
-   owns the photos. Never enter your normal password or an administrator password in the program.
-2. Run `Nextcloud_Alben_starten.bat`, or build an EXE with `EXE_erstellen.bat`.
-3. Enter server, user name and app password under *Connections*, choose the picture folder at the top, then click **Check**.
-   This only reads.
+1. Run `Nextcloud_Alben_starten.bat`, or build an EXE with `EXE_erstellen.bat`.
+2. Choose the picture folder at the top. For Google exports and album ZIPs you can start right away in the **import assistant**.
+3. For Nextcloud, enter the server address under *Connections* and click **Sign in via browser …**: Nextcloud gives the program an
+   app password of its own, and your password manager fills in in the browser. Or create an app password yourself under *Personal
+   settings › Security* and enter it. Never enter your normal password or an administrator password in the program.
 
 ## Security
 
 - No automatic contact with other servers. Only "Check for updates" asks GitHub for the latest version when clicked.
 - `https` only. Nothing is deleted on or uploaded to the server.
 - The app password is never stored in a file of this program. On request, Windows remembers it in encrypted form.
+- With “Sign in via browser” the program never sees your Nextcloud password: Nextcloud creates an app password of its own,
+  which you can revoke there at any time. Only the address of the server you entered is opened and queried; the name of
+  your PC is sent as the name of the entry.
 - Nextcloud's album interface is not officially documented and may change with an update.
 
 ## License

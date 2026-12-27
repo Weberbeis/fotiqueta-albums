@@ -35,6 +35,9 @@ Esto vale para OneDrive, iCloud y los álbumes propios:
   álbum, y reciben allí la etiqueta. Propuesta: «Importación de álbumes» en la carpeta de imágenes; puede ser otra carpeta u otra unidad.
   Las fotos extraídas conservan la fecha de archivo del ZIP. Antes de empezar, el programa comprueba si hay espacio suficiente.
 - **El archivo ZIP solo se lee** y puede quedarse en «Descargas». Después puede borrarlo.
+- Puede pulsar **Detener** en cualquier momento. En el último paso, **Continuar** sigue con el mismo plan.
+- **Los archivos ZIP con contraseña** no los puede leer el programa. Esas fotos se omiten y el plan indica el archivo. En
+  ese caso vuelva a comprimir las fotos sin contraseña.
 - **Fotiqueta no necesita el ZIP:** lee los álbumes de las etiquetas de las fotos. Para Fotiqueta, las fotos extraídas son
   fotos nuevas que puede renombrar allí como siempre y ordenar con «Crear estructura de carpetas»; la etiqueta de álbum
   viaja con ellas.

@@ -12,6 +12,9 @@ Los dos programas pueden pasarse una carpeta de imágenes:
 
 Solo se pasa la carpeta, nunca datos de acceso. Con Nextcloud y Google solo habla Fotiqueta Albums.
 
+Si en este programa hay una pregunta abierta, la carpeta enviada por Fotiqueta espera hasta que se responda. Si la carpeta
+enviada y la carpeta de copias están una dentro de la otra, el programa no cambia nada y lo indica.
+
 ---
 
 Continúe con: [Copias de seguridad y deshacer](12_Sicherungen.md)

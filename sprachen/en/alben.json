@@ -97,7 +97,8 @@
   "aufgenommen": "{fotos} added to {alben} and counted again in {dienst}.",
   "nicht_fertig": "The transfer is not finished. “Check” shows what is still missing; nothing is added twice.",
   "abgebrochen": "Cancelled",
-  "gestoppt_text": "Stopped. {text} The same button continues with the rest.",
+  "gestoppt_text": "Stopped. {text} “Continue” goes on with the rest.",
+  "gestoppt_fertig": "Stopped. {text}",
   "fehl": "{fotos} not, see “Show skipped”.",
   "fertig_text": "Done: {text}",
   "ausgelassen_wurden": {
@@ -190,6 +191,7 @@
       "zurueck": "←  Back",
       "plan": "Create plan",
       "neu": "New run",
+      "weitermachen": "Continue",
       "sicherungen": "Undo …",
       "ordner": "Folder …",
       "zip": "ZIP file …",
@@ -218,7 +220,7 @@
     "auspacken_frage": "{fotos} are unpacked to {ziel} first.",
     "ausgepackt": "{fotos} unpacked to {ziel}.",
     "so_gehts": {
-      "nextcloud": "How it works with Nextcloud:\n1. Choose your connection below. If there is none yet, set it up with “Set up connection …” – you need the address of your Nextcloud, your user name and an app password.\n2. Click “Next”. The program reads the albums you created in Nextcloud or on your phone and shows what it would do.\n3. Only after you confirm does each photo on the PC get the album tag. Nothing changes in Nextcloud.",
+      "nextcloud": "How it works with Nextcloud:\n1. Choose your connection below. If there is none yet, set it up with “Set up connection …” – you only need the address of your Nextcloud; you sign in in the browser.\n2. Click “Next”. The program reads the albums you created in Nextcloud or on your phone and shows what it would do.\n3. Only after you confirm does each photo on the PC get the album tag. Nothing changes in Nextcloud.",
       "takeout": "How it works with Google Photos:\n1. Open takeout.google.com and sign in. Click “Deselect all” and tick only “Google Photos”.\n2. Click “Next step” and then “Create export”. Google sends you an email when the export is ready – this can take hours.\n3. Download all ZIP files via the link in the email. If there are several, put them all into a folder of their own.\n4. Choose the file here with “ZIP file …” or the folder with all parts with “Folder …”. You do not need to unpack anything.",
       "onedrive": "How it works with OneDrive:\n1. Open onedrive.com, sign in, go to “Photos” on the left and then “Albums” at the top.\n2. Open the album. Tick one photo and press Ctrl+A – this selects all photos of the album.\n3. Click “Download” at the top. Your “Downloads” folder then holds a file like “OneDrive_1_22-12-2026.zip”.\n4. Rename the file to what the album should be called, for example “Seaside holiday.zip”. The file name becomes the album name.\n5. Choose the file here with “ZIP files …”. It may stay in “Downloads”; you do not need to unpack it.\nRepeat steps 2 to 4 for each further album; you can then choose all ZIP files at once.",
       "icloud": "How it works with iCloud:\n1. Open icloud.com/photos and sign in with your Apple Account.\n2. Click the album under “Albums” on the left.\n3. Click one photo and press Ctrl+A – this selects all photos of the album (1000 at most at a time).\n4. Click the download symbol (cloud with arrow) at the top right. The three dots next to it let you choose “Unmodified Original”.\n5. Your “Downloads” folder then holds “iCloud Photos.zip”. Rename the file to what the album should be called, for example “Seaside holiday.zip”.\n6. Choose the file here with “ZIP files …”. It may stay in “Downloads”; you do not need to unpack it.\nNote: JPG, PNG and WebP get an album tag. The program reports photos in HEIC format as skipped.",

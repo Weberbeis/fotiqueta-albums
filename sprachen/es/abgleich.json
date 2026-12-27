@@ -2,6 +2,9 @@
   "_info": "Mensajes al comprobar, transferir, escribir y cambiar el nombre (uebertragung.py)",
   "ordner_fehlt": "La carpeta no existe.",
   "nicht_in_nextcloud": "Esta carpeta no está dentro de la carpeta de Nextcloud. Elija una carpeta dentro de ella, por favor.",
+  "sicherung_ueberschneidet": "La carpeta de imágenes y la carpeta de copias «{sicherung}» están una dentro de la otra. Las copias se tratarían entonces como fotos. Elija otra carpeta de copias en «Copias de seguridad».",
+  "export_im_bilderordner": "La exportación de Google descomprimida está dentro de la carpeta de imágenes. Las fotos se compararían entonces consigo mismas. Ponga la exportación en una carpeta aparte, p. ej. en «Descargas».",
+  "sperre_fehler": "Windows no puede comprobar ahora si Fotiqueta está escribiendo en las fotos. No se ha cambiado ninguna foto. Cierre los dos programas e inténtelo de nuevo, por favor.",
   "melden": {
     "anmeldung": "Comprobando el inicio de sesión …",
     "suchen": "Buscando fotos …",
@@ -34,7 +37,9 @@
     "keine_kontrolle": "escrito, pero la comprobación no fue posible ({grund})",
     "online_ungelesen": "solo en línea, etiqueta de álbum no leída",
     "mehrdeutig": "misma hora de toma que una foto del PC, pero no es seguro que sea la misma imagen: no asignada",
-    "format": "El tipo de archivo {endung} no recibe etiqueta de álbum (solo JPG, PNG, WebP)"
+    "format": "El tipo de archivo {endung} no recibe etiqueta de álbum (solo JPG, PNG, WebP)",
+    "platz_belegt": "en el lugar previsto hay ahora otro archivo: cree el plan de nuevo, por favor",
+    "nicht_ausgepackt": "no se pudo descomprimir ({art})"
   },
   "name": {
     "leer": "Escriba un nombre, por favor.",

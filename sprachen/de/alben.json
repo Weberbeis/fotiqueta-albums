@@ -97,7 +97,8 @@
   "aufgenommen": "{fotos} in {alben} aufgenommen und in {dienst} nachgezählt.",
   "nicht_fertig": "Die Übertragung ist nicht fertig. „Prüfen“ zeigt, was noch fehlt; nichts kommt doppelt.",
   "abgebrochen": "Abgebrochen",
-  "gestoppt_text": "Gestoppt. {text} Derselbe Knopf macht mit dem Rest weiter.",
+  "gestoppt_text": "Gestoppt. {text} „Weitermachen“ setzt mit dem Rest fort.",
+  "gestoppt_fertig": "Gestoppt. {text}",
   "fehl": "{fotos} nicht, siehe „Ausgelassene ansehen“.",
   "fertig_text": "Fertig: {text}",
   "ausgelassen_wurden": {
@@ -190,6 +191,7 @@
       "zurueck": "←  Zurück",
       "plan": "Plan erstellen",
       "neu": "Neuer Durchgang",
+      "weitermachen": "Weitermachen",
       "sicherungen": "Rückgängig machen …",
       "ordner": "Ordner …",
       "zip": "ZIP-Datei …",
@@ -218,7 +220,7 @@
     "auspacken_frage": "{fotos} werden zuerst nach {ziel} ausgepackt.",
     "ausgepackt": "{fotos} nach {ziel} ausgepackt.",
     "so_gehts": {
-      "nextcloud": "So geht es mit Nextcloud:\n1. Wählen Sie unten Ihre Verbindung. Gibt es noch keine, richten Sie sie mit „Verbindung einrichten …“ ein – dafür brauchen Sie die Adresse Ihrer Nextcloud, Ihren Benutzernamen und ein App-Passwort.\n2. Klicken Sie auf „Weiter“. Das Programm liest die Alben, die Sie in Nextcloud oder am Handy angelegt haben, und zeigt, was es tun würde.\n3. Erst nach Ihrer Bestätigung bekommt jedes Foto am PC den Album-Tag. In Nextcloud ändert sich nichts.",
+      "nextcloud": "So geht es mit Nextcloud:\n1. Wählen Sie unten Ihre Verbindung. Gibt es noch keine, richten Sie sie mit „Verbindung einrichten …“ ein – dafür brauchen Sie nur die Adresse Ihrer Nextcloud, angemeldet wird im Browser.\n2. Klicken Sie auf „Weiter“. Das Programm liest die Alben, die Sie in Nextcloud oder am Handy angelegt haben, und zeigt, was es tun würde.\n3. Erst nach Ihrer Bestätigung bekommt jedes Foto am PC den Album-Tag. In Nextcloud ändert sich nichts.",
       "takeout": "So geht es mit Google Fotos:\n1. Öffnen Sie takeout.google.com und melden Sie sich an. Klicken Sie auf „Auswahl aufheben“ und setzen Sie den Haken nur bei „Google Fotos“.\n2. Klicken Sie auf „Nächster Schritt“ und dann auf „Export erstellen“. Google schickt Ihnen eine E-Mail, sobald der Export fertig ist – das kann Stunden dauern.\n3. Laden Sie über den Link in der E-Mail alle ZIP-Dateien herunter. Bei mehreren Dateien legen Sie alle in einen eigenen Ordner.\n4. Wählen Sie hier mit „ZIP-Datei …“ die Datei oder mit „Ordner …“ den Ordner mit allen Teilen. Entpacken müssen Sie nichts.",
       "onedrive": "So geht es mit OneDrive:\n1. Öffnen Sie onedrive.com, melden Sie sich an und gehen Sie links auf „Fotos“ und dann oben auf „Alben“.\n2. Öffnen Sie das Album. Haken Sie ein Foto an und drücken Sie Strg+A – damit sind alle Fotos des Albums markiert.\n3. Klicken Sie oben auf „Herunterladen“. Im Ordner „Downloads“ liegt danach eine Datei wie „OneDrive_1_22-12-2026.zip“.\n4. Benennen Sie die Datei so, wie das Album heißen soll, zum Beispiel „Urlaub am Meer.zip“. Der Dateiname wird der Albumname.\n5. Wählen Sie die Datei hier mit „ZIP-Dateien …“. Sie darf in „Downloads“ bleiben, entpacken müssen Sie nichts.\nFür jedes weitere Album wiederholen Sie die Schritte 2 bis 4; wählen können Sie dann alle ZIP-Dateien auf einmal.",
       "icloud": "So geht es mit iCloud:\n1. Öffnen Sie icloud.com/photos und melden Sie sich mit Ihrem Apple-Account an.\n2. Klicken Sie links unter „Alben“ auf das Album.\n3. Klicken Sie ein Foto an und drücken Sie Strg+A – damit sind alle Fotos des Albums markiert (höchstens 1000 auf einmal).\n4. Klicken Sie oben rechts auf das Download-Symbol (Wolke mit Pfeil). Über die drei Punkte daneben können Sie „Unverändertes Original“ wählen.\n5. Im Ordner „Downloads“ liegt danach „iCloud Fotos.zip“. Benennen Sie die Datei so, wie das Album heißen soll, zum Beispiel „Urlaub am Meer.zip“.\n6. Wählen Sie die Datei hier mit „ZIP-Dateien …“. Sie darf in „Downloads“ bleiben, entpacken müssen Sie nichts.\nHinweis: Einen Album-Tag bekommen JPG, PNG und WebP. Fotos im Format HEIC meldet das Programm als ausgelassen.",

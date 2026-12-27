@@ -1,9 +1,9 @@
 {
   "_info": "Page “Connections”",
-  "hilfe": "You create the app password in Nextcloud under Settings › Security. The user name is the one Nextcloud shows there with the app password. Your normal Nextcloud password is never needed here.",
+  "hilfe": "The easiest way: enter the address of your Nextcloud and click “Sign in via browser …”. You sign in in the browser – where your password manager fills in, too – and Nextcloud gives the program an app password of its own. Or create the app password yourself in Nextcloud under Settings › Security and enter it with the user name. The program never sees your normal Nextcloud password.",
   "hilfe_merken": "Windows stores the app password encrypted in its Credential Manager, bound to your Windows account. Without the tick it only applies until you close the program.",
   "titel": "Connections",
-  "unter": "Set up the connection to your Nextcloud here. Several are possible, one per picture folder. Google exports and album ZIPs need no connection: you choose them in the import assistant.",
+  "unter": "Set up the connection to your Nextcloud here – several are possible, one per picture folder. Google exports and album ZIPs need none.",
   "gespeichert_karte": "Saved connections",
   "spalten": {
     "name": "Name",
@@ -28,8 +28,8 @@
   "feld_hilfe": {
     "name": "any name, e.g. “Home”",
     "server": "starts with https://",
-    "benutzer": "as Nextcloud shows it with the app password",
-    "passwort": "from Nextcloud › Settings › Security",
+    "benutzer": "comes with the browser sign-in",
+    "passwort": "likewise – or from Nextcloud › Security",
     "art": "saved earlier, read only"
   },
   "merken": "Remember app password",
@@ -42,7 +42,7 @@
     "fehlt": "missing",
     "keins": "not needed"
   },
-  "pw_fehlt": "The app password is missing. Please enter it and click “Check and save”.",
+  "pw_fehlt": "The app password is missing. Please click “Sign in via browser …” or enter it and click “Check and save”.",
   "erst_nach_pruefen": "Nothing is saved until the connection has worked.",
   "arbeitet_mit": "The program now works with “{name}”.",
   "doppelt": "This connection already exists, it is called “{name}”.",
@@ -78,5 +78,12 @@
   "export_waehlen": "Choose Takeout export",
   "hilfe_zipalben": "Every ZIP file and every subfolder in this folder is an album; its name is the album name. The photos in it must be the same files as in your picture folder, e.g. download an album on onedrive.com and rename the ZIP file, or pack an album yourself. It is only read.",
   "export_waehlen_zipalben": "Choose folder with album ZIPs",
-  "gespeichert_zipalben": "Saved. Found: {alben}."
+  "gespeichert_zipalben": "Saved. Found: {alben}.",
+  "browser": "Sign in via browser …",
+  "browser_wartet": "The sign-in page of your Nextcloud is open in the browser. Sign in there and grant access. The program is waiting for it ({minuten} minutes at most).",
+  "browser_stoppt": "Cancelling the sign-in …",
+  "browser_abgebrochen": "Signing in via the browser was cancelled. Nothing was saved.",
+  "browser_neu_noetig": "At the next start you will then need to sign in via the browser again.",
+  "browser_seite_schliessen": "Please close the sign-in page in the browser.",
+  "browser_vorhandene": "This account already had the connection “{name}” – it now has the new app password."
 }

@@ -23,6 +23,7 @@
     "stand": "Status"
   },
   "info": "Select one or more runs. “Undo …” restores the photos as they were before.",
+  "gestoppt_vorher": "Stopped before anything was undone. The photos are unchanged.",
   "stand": {
     "zurueckgenommen": "undone {zeit}",
     "zuerst": "undo newer run first",

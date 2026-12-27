@@ -3,10 +3,14 @@
 Liegt in %APPDATA%\\Nextcloud-Alben\\einstellungen.json. Hier kommt NIE ein Passwort hinein (dafür gibt es tresor.py)."""
 import json
 import os
+import threading
 import time
 
 DATEI = os.path.join(os.environ.get("APPDATA") or os.path.join(os.path.expanduser("~"), ".config"), "Nextcloud-Alben",
                      "einstellungen.json")
+
+
+_SPERRE = threading.Lock()                           # lesen - ändern - schreiben nie zugleich aus zwei Threads
 
 
 def lesen_streng():
@@ -37,6 +41,11 @@ def lesen():
 def merken(schluessel, wert):
     """-> True, wenn der Wert jetzt gespeichert ist (auch wenn er es schon war). Ist die Datei nur gesperrt, wird nichts
     geschrieben - sonst gingen die übrigen Einstellungen verloren. Eine beschädigte bleibt als „.defekt“ liegen."""
+    with _SPERRE:
+        return _merken(schluessel, wert)
+
+
+def _merken(schluessel, wert):
     try:
         try:
             werte = lesen_streng()

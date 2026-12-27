@@ -35,6 +35,9 @@ This applies to OneDrive, iCloud and your own albums:
   and get the album tag there. Suggestion: “Album import” in the picture folder; another folder or drive is possible. Unpacked
   photos keep the file date from the ZIP. Before starting, the program checks whether there is enough space.
 - **The ZIP file is only read** and may stay in “Downloads”. Afterwards you can delete it.
+- You can click **Stop** at any time. In the last step **Continue** carries on with the same plan.
+- **ZIP files with a password** cannot be read by the program. Such photos are skipped, and the plan names the file. In
+  that case pack the photos again without a password.
 - **Fotiqueta does not need the ZIP:** it reads the albums from the tags in the photos. To Fotiqueta the unpacked photos are
   new photos that you can rename there as usual and sort with “Build folder structure” – the album tag travels along.
 
