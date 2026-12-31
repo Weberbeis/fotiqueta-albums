@@ -3,6 +3,44 @@ Fotiqueta Albums – Release-Notes
 ================================
 
 
+Version 27.01.01
+================
+
+Das Wichtigste in Kürze
+-----------------------
+
+- Papierkorb im Bilderordner: Ist der Bilderordner ein ganzes Laufwerk oder eine digiKam-Sammlung,
+  bleiben gelöschte Fotos im Papierkorb jetzt außen vor. Vorher standen sie mit im Plan und konnten
+  Album-Tags bekommen. Auch versteckte Ordner und Systemordner werden übergangen, wie in Fotiqueta.
+- Umlaute in alten Bildbeschreibungen: Manche älteren Programme haben Beschreibung und Ort ohne
+  Angabe des Zeichensatzes in die Fotos geschrieben. Umlaute darin bleiben jetzt erhalten, wenn ein
+  Album-Tag dazukommt. Vorher konnten sie danach unlesbar sein. Das unveränderte Foto liegt in jedem
+  Fall in der Sicherung.
+
+Außerdem
+--------
+
+- Gesperrte Fotos beim Import: Lassen sich Fotos gerade nicht lesen, weil ein anderes Programm sie
+  benutzt, geht der Plan trotzdem weiter. Vorher brach er ab.
+- Lange Pfade: Der Import-Assistent erkennt jetzt auch Fotos wieder, deren Pfad länger als 260
+  Zeichen ist. Vorher galten sie als fehlend und konnten ein zweites Mal ausgepackt werden. Dasselbe
+  gilt für Google-Exporte und Album-Ordner, die so tief liegen. Auch die Ordner-Angaben von
+  Fotiqueta werden beim Umbenennen eines Albums in so tiefen Ordnern gefunden.
+- Kopfzeile in kleinen Fenstern: „Anleitung“, „Neuigkeiten“, „Nach Updates suchen“ und In Fotiqueta
+  öffnen sind immer ganz zu sehen. Wird es eng, geben die Felder für Bilderordner und Verbindung
+  Platz ab.
+- Nie zugleich mit Fotiqueta schreiben: Kann Windows nicht feststellen, ob Fotiqueta gerade in die
+  Fotos schreibt, ändert das Programm nichts und sagt es Ihnen. Vorher schrieb es in seltenen Fällen
+  trotzdem.
+- Weitere Fälle beim Import: Eine ZIP-Datei, die sich nicht öffnen lässt, hält den Plan nicht mehr
+  auf. Ist ein Laufwerk einmal nicht angeschlossen, bleibt gemerkt, welche Fotos dort schon
+  zugeordnet sind. Ein Album wie „... am Meer“ kommt in den Ordner „_... am Meer“, denn Ordner mit
+  einem Punkt am Anfang gelten als versteckt.
+- Umbenennen bei schlechter Verbindung: Fällt die Verbindung aus, gleich nachdem Nextcloud das Album
+  umbenannt hat, bekommen auch die Fotos den neuen Namen. Vorher behielten sie den alten.
+- Nextcloud-Adresse mit Umlaut: Umlaute in der Adresse werden jetzt so umgeschrieben, wie es auch
+  der Browser macht. Vorher wurde die Anmeldung im Browser damit abgelehnt.
+
 Version 26.12.27
 ================
 

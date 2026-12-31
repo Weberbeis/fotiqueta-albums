@@ -202,6 +202,10 @@ class Schreibsperre:
             erg = k.WaitForSingleObject(ctypes.c_void_p(self.griff), 500)
             if erg in (0, 0x80):                     # WAIT_OBJECT_0, WAIT_ABANDONED (anderes Programm abgestürzt)
                 return self
+            if erg != 0x102:                         # kein WAIT_TIMEOUT, also ein Fehler von Windows: Er käme sofort wieder
+                k.CloseHandle(ctypes.c_void_p(self.griff))
+                self.griff = None
+                return self                           # ohne Sperre weiter, wie bei CreateMutexW
             if not gemeldet:
                 self.warten()
                 gemeldet = True

@@ -34,7 +34,8 @@ DEMO = {"de": {"alben": ("Städtereisen", "Unser Garten", "Wanderungen", "Weihna
                "handy": "Desde el móvil", "neu": "Excursiones Alpes", "alt": "Senderismo", "verbindungen": ("Casa", "Asociación"), "google": ("Vacaciones en el mar", "Cumpleaños", "Fiesta familiar")}}
 ZAHLEN = ((214, 214), (86, 86), (341, 120), (58, 0), (173, 173), (42, 40))
 n.ue.verbinden = lambda *a: (None, "34.0.6", [])
-n.at.version = lambda: "13.66"
+_EXIFTOOL = n.at.version() or "13.68"                     # die echte Version; einmal gefragt, dann steht sie fest
+n.at.version = lambda: _EXIFTOOL
 n.sicherung.ordner_finden = lambda standard=False: SICHERUNG
 n.sicherung.anderer_als_fotiqueta = lambda: None          # kein Hinweis mit echtem Pfad des PCs in den Bildern
 n.sicherung.laeufe = lambda basis: []

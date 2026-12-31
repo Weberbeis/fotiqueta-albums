@@ -1,5 +1,6 @@
 """Übergabe zwischen Fotiqueta und Fotiqueta Albums (uebergabe.py): nur Bilderordner, Ziel und Albumname, nur lokal.
 GRENZE (Nutzer 19.12.2026): Fotiqueta erhält nie Zugangsdaten - jede Übergabe wird darauf geprüft."""
+import ctypes
 import json
 import os
 import shutil
@@ -8,6 +9,8 @@ import threading
 import time
 import tkinter as tk
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 
 from basis import HIER  # noqa: F401  (legt die Suchpfade fest)
 import test_umbenennen as tu
@@ -145,6 +148,61 @@ class Grundlagen(unittest.TestCase):
                 pass
         frei.set()
         t.join(5)
+
+    def _nachgestellt(self, *antworten):
+        """Schreibsperre mit nachgestelltem Windows auf jedem System. -> (Sperre, Aufrufe). Fragt sie öfter als erwartet,
+        schlägt der Test fehl, statt endlos zu laufen."""
+        rufe, rest = [], list(antworten)
+
+        def warten(_griff, _ms):
+            rufe.append("warten")
+            if not rest:
+                raise AssertionError("Die Sperre fragt immer weiter")
+            return rest.pop(0)
+        kern = SimpleNamespace(CreateMutexW=lambda *a: 77, WaitForSingleObject=warten,
+                               CloseHandle=lambda g: rufe.append(f"schliessen {g.value}"),
+                               ReleaseMutex=lambda g: rufe.append(f"freigeben {g.value}"))
+        for p in (mock.patch.object(ctypes, "windll", SimpleNamespace(kernel32=kern), create=True),
+                  mock.patch.object(ug, "os", SimpleNamespace(name="nt"))):
+            p.start()
+            self.addCleanup(p.stop)
+        return ug.Schreibsperre(warten=lambda: rufe.append("melden")), rufe
+
+    def test_schreibsperre_windows_fehler_beim_warten(self):
+        """WAIT_FAILED kommt sofort zurück: ohne Sperre weiter wie bei CreateMutexW, nicht endlos fragen (Prüfung 31.12.2026)"""
+        for fehler in (-1, 0xFFFFFFFF):              # ctypes liefert ohne restype die Zahl mit Vorzeichen
+            for vorher in ((), (0x102,)):            # sofort oder erst, nachdem schon gewartet wurde
+                with self.subTest(fehler=fehler, vorher=vorher):
+                    sperre, rufe = self._nachgestellt(*vorher, fehler)
+                    with sperre:
+                        rufe.append("schreiben")
+                    self.assertEqual(rufe, [*(["warten", "melden"] if vorher else []), "warten", "schliessen 77", "schreiben"])
+                    self.assertIsNone(sperre.griff)  # geschlossen wird genau einmal, freigegeben nichts
+                    self.doCleanups()
+                    self.setUp()
+
+    def test_schreibsperre_wartet_weiter_bei_zeitablauf(self):
+        for frei in (0, 0x80):                       # frei geworden oder anderes Programm abgestürzt
+            with self.subTest(frei=frei):
+                sperre, rufe = self._nachgestellt(0x102, 0x102, frei)
+                with sperre:
+                    rufe.append("schreiben")
+                self.assertEqual(rufe, ["warten", "melden", "warten", "warten", "schreiben", "freigeben 77", "schliessen 77"])
+                self.doCleanups()
+                self.setUp()
+
+    @unittest.skipUnless(os.name == "nt", "echter Fehler von WaitForSingleObject nur unter Windows")
+    def test_schreibsperre_echter_windows_fehler(self):
+        """Ungültiger Griff: Windows selbst meldet WAIT_FAILED"""
+        gefragt = []
+
+        def stopp():                                 # am alten Stand endete die Schleife sonst nie
+            gefragt.append(1)
+            return len(gefragt) > 3
+        with mock.patch.object(ctypes.windll.kernel32, "CreateMutexW", lambda *a: 0x7FFFFFF0):
+            with ug.Schreibsperre(stopp=stopp, abbruch=AssertionError, name="Local\\Fotiqueta-Test-Fehler"):
+                pass
+        self.assertEqual(gefragt, [])
 
     def test_schreibsperre_ausserhalb_windows(self):
         with ug.Schreibsperre(name=f"Local\\Fotiqueta-Test-Leer-{os.getpid()}"):

@@ -113,8 +113,8 @@ class UmbenennenUndSchreibsperre(tum.Umbenennen):
         locals()[_n] = None
 
     def _fotiqueta_schreibt(self):
-        alt = ug.Schreibsperre.__enter__
-        self.addCleanup(setattr, ug.Schreibsperre, "__enter__", alt)
+        alt = ue.Schreibsperre.__enter__
+        self.addCleanup(setattr, ue.Schreibsperre, "__enter__", alt)
         self.gewartet = []
 
         def belegt(sperre):
@@ -123,7 +123,7 @@ class UmbenennenUndSchreibsperre(tum.Umbenennen):
             if sperre.stopp():
                 raise sperre.abbruch()
             return sperre
-        ug.Schreibsperre.__enter__ = belegt
+        ue.Schreibsperre.__enter__ = belegt
 
     def test_stoppen_beim_warten_aendert_nichts(self):
         s = self.stand()

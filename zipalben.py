@@ -27,7 +27,6 @@ import shutil
 import tempfile
 import time
 import unicodedata
-import zipfile
 
 import dienst_basis as db
 import sprache
@@ -50,8 +49,8 @@ class _ZipDatei(to._Datei):
     Inhalt verschieden ist"""
     __slots__ = ("mtime", "zusatz", "crc")
 
-    def __init__(self, pfad, name, groesse, oeffnen, mtime=None, crc=None):
-        super().__init__(pfad, name, groesse, oeffnen)
+    def __init__(self, pfad, name, groesse, oeffnen, mtime=None, crc=None, in_zip=False):
+        super().__init__(pfad, name, groesse, oeffnen, in_zip)
         self.mtime, self.zusatz, self.crc = mtime, "", crc      # crc: Prüfsumme aus dem ZIP-Verzeichnis (kostet nichts)
 
     @property
@@ -141,7 +140,7 @@ def ueberschneidung(quelle, bilderordner):
         return False
     b = _norm(bilderordner)
     for p in pfade(quelle):
-        if os.path.isdir(p):                         # Ordner voller Alben: weder darin noch darüber
+        if os.path.isdir(to._lang_pfad(p)):          # Ordner voller Alben: weder darin noch darüber
             q = _norm(p)
             if q.startswith(b) or b.startswith(q):
                 return True
@@ -158,7 +157,7 @@ class ZipAlben(to.Takeout):
         return f"zipalben\n{os.path.normcase(self.quelle)}"
 
     def anmelden(self):
-        fehlt = [p for p in pfade(self.quelle) if not os.path.exists(p)] or ([] if pfade(self.quelle) else ["-"])
+        fehlt = [p for p in pfade(self.quelle) if not os.path.exists(to._lang_pfad(p))] or ([] if pfade(self.quelle) else ["-"])
         if fehlt:
             raise db.DienstFehler(T("zipalben", "quelle_fehlt", pfad=fehlt[0]))
         self._einlesen()
@@ -177,19 +176,19 @@ class ZipAlben(to.Takeout):
         """-> [(Pfad, ist_zip)]: gewählte ZIP-Dateien; bei einem Ordner seine ZIP-Dateien und Unterordner (nicht tiefer)"""
         erg = []
         for quelle in pfade(self.quelle):
-            if os.path.isfile(quelle):
+            if os.path.isfile(to._lang_pfad(quelle)):
                 if quelle.lower().endswith(".zip"):
                     erg.append((quelle, True))
                 continue
             try:
-                namen = sorted(os.listdir(quelle), key=str.lower)
+                namen = sorted(os.listdir(to._lang_pfad(quelle)), key=str.lower)
             except OSError:
                 continue
             for n in namen:
                 p = os.path.join(quelle, n)
-                if n.lower().endswith(".zip") and os.path.isfile(p):
+                if n.lower().endswith(".zip") and os.path.isfile(to._lang_pfad(p)):
                     erg.append((p, True))
-                elif os.path.isdir(p) and not n.startswith("."):
+                elif os.path.isdir(to._lang_pfad(p)) and not n.startswith("."):
                     erg.append((p, False))
         return erg
 
@@ -205,7 +204,7 @@ class ZipAlben(to.Takeout):
             if ist_zip:
                 try:
                     infos = [i for i in self._zip(p).infolist() if not i.is_dir()]
-                except (OSError, zipfile.BadZipFile):
+                except to.LESEFEHLER:                # auch eine ZIP-Datei neuerer Bauart (NotImplementedError)
                     self.hinweise.append(T("zipalben", "zip_unlesbar", name=os.path.basename(p)))
                     continue
                 gesperrt = {}                        # Fotos, die sich nicht auspacken lassen: Grund -> Anzahl
@@ -218,22 +217,22 @@ class ZipAlben(to.Takeout):
                             continue
                         eintraege.append((titel, _ZipDatei(f"{p}!{info.filename}", name, info.file_size,
                                                            lambda p=p, n=info.filename: self._zip(p).open(n), _zip_zeit(info),
-                                                           info.CRC)))
+                                                           info.CRC, True)))
                 for grund, anzahl in sorted(gesperrt.items()):
                     self.hinweise.append(T("zipalben", "zip_" + grund, name=os.path.basename(p), anzahl=anzahl))
             else:
                 try:
-                    namen = sorted(os.listdir(p))
+                    namen = sorted(os.listdir(to._lang_pfad(p)))
                 except OSError:
                     continue
                 for name in namen:
                     f = os.path.join(p, name)
-                    if name.lower().endswith(to.ENDUNGEN) and not name.startswith("._") and os.path.isfile(f):
+                    if name.lower().endswith(to.ENDUNGEN) and not name.startswith("._") and os.path.isfile(to._lang_pfad(f)):
                         try:
-                            st = os.stat(f)
+                            st = os.stat(to._lang_pfad(f))
                         except OSError:
                             continue
-                        eintraege.append((titel, _ZipDatei(f, name, st.st_size, lambda f=f: open(f, "rb"), st.st_mtime)))
+                        eintraege.append((titel, _ZipDatei(f, name, st.st_size, lambda f=f: open(to._lang_pfad(f), "rb"), st.st_mtime)))
         if ohne:
             self.hinweise.append(T("zipalben", "umbenennen", namen=", ".join(ohne)))
         eintraege = self._ohne_doppelte(eintraege)
@@ -341,7 +340,7 @@ class ZipAlben(to.Takeout):
             paket, groesse, nr = {}, 0, 0
             for schl, d in fotos.items():
                 nr += 1
-                if "!" in d.pfad or not os.path.isfile(d.pfad):
+                if d.in_zip or not os.path.isfile(d.pfad):
                     ziel = os.path.join(tmp, f"{nr}{os.path.splitext(d.name)[1]}")
                     teil = None if ganz or not d.name.lower().endswith(JPEG) else ANFANG
                     if not self._kopie(d, ziel, teil):

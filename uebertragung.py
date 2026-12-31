@@ -1,5 +1,4 @@
 """Nextcloud-Alben: Prüfen (nur lesen) und Übertragen (nur hinzufügen). Keine Oberfläche."""
-import collections
 import hashlib
 import os
 import re
@@ -226,8 +225,15 @@ GERAETENAMEN = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), 
 
 
 def _ordnername(name):
-    """Albumname als Ordnername unter Windows: verbotene Zeichen durch „_“, ohne Punkte/Leerzeichen am Ende, kein
-    Gerätename („CON“, „NUL“ …)"""
+    """Albumname als Ordnername. Mit Punkt am Anfang („... am Meer“) gälte der Ordner als versteckt, und die Fotos darin
+    würden nie mehr gefunden (album_tags.kein_fotoordner, Prüfung 31.12.2026)"""
+    n = _windows_name(name)
+    return "_" + n if at.kein_fotoordner(n) else n
+
+
+def _windows_name(name):
+    """Unter Windows erlaubter Name: verbotene Zeichen durch „_“, ohne Punkte/Leerzeichen am Ende, kein Gerätename
+    („CON“, „NUL“ …)"""
     n = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name).strip().rstrip(". ")
     if n.split(".")[0].lower() in GERAETENAMEN:
         n = "_" + n
@@ -239,7 +245,7 @@ def _dateiname(name):
     Mac dürfen „:“ und „?“ enthalten), die Endung bleibt"""
     n = name.replace("\\", "/").rsplit("/", 1)[-1]
     stamm, endung = os.path.splitext(n)
-    return _ordnername(stamm) + re.sub(r'[<>:"/\\|?*\x00-\x1f ]', "", endung)
+    return _windows_name(stamm) + re.sub(r'[<>:"/\\|?*\x00-\x1f ]', "", endung)
 
 
 def _frei(pfad, belegt):
@@ -410,24 +416,21 @@ def _inhalt_gleich(foto, sicherung):
         return False
 
 
-def _sperre(melden, stopp=lambda: False):
-    """Gemeinsame Schreibsperre mit Fotiqueta: nie beide zugleich in dieselben Fotos (uebergabe.Schreibsperre)"""
-    return uebergabe.Schreibsperre(warten=lambda: melden(T("melden", "warten_fotiqueta")), stopp=_mit_wache(stopp),
-                                   abbruch=at.Gestoppt)
+class Schreibsperre(uebergabe.Schreibsperre):
+    """Gemeinsame Schreibsperre mit Fotiqueta, strenger: uebergabe.py (in beiden Programmen gleich) schreibt ohne Sperre
+    weiter, wenn Windows sie nicht hergibt. Das kommt aber gerade dann vor, wenn Fotiqueta als Administrator läuft und
+    schreibt. Hier deshalb mit einer Meldung abbrechen; geändert ist zu diesem Zeitpunkt noch nichts (Prüfung 31.12.2026)."""
 
-
-def _mit_wache(stopp, hoechstens=50, spanne=5):
-    """Beim Warten auf die Sperre wird stopp() zweimal je Sekunde gefragt. Kommt die Frage viel öfter, meldet Windows statt
-    zu warten einen Fehler, und das Warten drehte sich endlos. uebergabe.py bleibt in beiden Programmen gleich, deshalb
-    steht die Prüfung hier: dann mit einer Meldung abbrechen; geändert ist zu diesem Zeitpunkt noch nichts."""
-    rufe = collections.deque(maxlen=hoechstens)
-
-    def fragen():
-        rufe.append(time.monotonic())
-        if len(rufe) == hoechstens and rufe[-1] - rufe[0] < spanne and not stopp():
+    def __enter__(self):
+        super().__enter__()
+        if uebergabe.os.name == "nt" and not self.griff:
             raise at.TagFehler(T("sperre_fehler"))
-        return stopp()
-    return fragen
+        return self
+
+
+def _sperre(melden, stopp=lambda: False):
+    """Nie beide Programme zugleich in dieselben Fotos"""
+    return Schreibsperre(warten=lambda: melden(T("melden", "warten_fotiqueta")), stopp=stopp, abbruch=at.Gestoppt)
 
 
 def _tags_schreiben(auftraege, sicherung_ordner, bild_ordner, vorgang, melden, stopp, zusatz=None, lauf=None):
@@ -457,7 +460,7 @@ def _tags_schreiben_gesperrt(auftraege, sicherung_ordner, bild_ordner, vorgang, 
                     lauf.sichern(f)
                     gesichert = True
                     try:
-                        asch.schreiben(f, felder)
+                        asch.schreiben(f, felder, meta["iptc_alt"])
                     except asch.SchreibFehler:
                         if _inhalt_gleich(f, si.ziel(f, lauf.ordner)):
                             lauf.verwerfen(f)        # Inhalt unverändert, die Sicherung wird nicht gebraucht
@@ -489,6 +492,7 @@ def _tags_schreiben_gesperrt(auftraege, sicherung_ordner, bild_ordner, vorgang, 
 
 def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: None, stopp=lambda: False):
     """Album-Tags der gewählten Alben in die Fotos schreiben. -> Ordner der Sicherung oder None"""
+    stand["sicherung"], stand["ausgepackt_jetzt"] = None, 0      # Angaben eines früheren Durchgangs gelten nicht mehr
     _sicherung_pruefen(sicherung_ordner, stand["ordner"], si.SicherungFehler)
     arbeit = [a for a in stand["alben"] if a["gewaehlt"] and a["neu"] and not a["unklar"]]
     je_foto = {}
@@ -506,7 +510,6 @@ def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: Non
             del je_foto[f]
     reicht, satz = platz_auspacken(stand, noetig, sicherung_ordner, [f for f in je_foto if f not in aus])
     if not reicht:                                   # vorher abbrechen statt je Foto ein Fehler bei voller Platte
-        stand["sicherung"], stand["ausgepackt_jetzt"] = None, 0
         raise si.PlatzFehlt(satz)
     for nr, f in enumerate(noetig, 1):               # fehlende Fotos erst auspacken, dann wie alle anderen taggen
         if stopp():
@@ -524,7 +527,7 @@ def schreiben_zurueck(stand, sicherung_ordner, melden=lambda text, i=0, n=0: Non
     if noetig and hasattr(stand["wolke"], "schliessen"):
         stand["wolke"].schliessen()
     # Schon jetzt: Endet der Lauf hier oder beim Warten auf Fotiqueta, nennt die Meldung, was schon ausgepackt ist
-    stand["sicherung"], stand["ausgepackt_jetzt"] = None, len(ausgepackt)
+    stand["ausgepackt_jetzt"] = len(ausgepackt)
     if stopp() and noetig:
         raise at.Gestoppt
     stand["sicherung"], erledigt, fehler, gestoppt, abbruch = _tags_schreiben(
@@ -686,7 +689,7 @@ def zuruecknehmen(basis, kennungen, zugang, melden=lambda text, i=0, n=0: None, 
     def danach(kopf):
         a = kopf.get("angaben")
         if isinstance(a, dict):                      # sind hier schon zurückgesetzt (si.zuruecknehmen)
-            bericht["angaben"] += sum(isinstance(p, str) and os.path.isfile(p) for p in a.get("dateien", []))
+            bericht["angaben"] += sum(isinstance(p, str) and os.path.isfile(si.lang_pfad(p)) for p in a.get("dateien", []))
         for neu, alt in umbenannte_alben([{"kopf": kopf}]):
             try:
                 namen = _geduldig(wolke.alben, lambda: False)
@@ -721,8 +724,13 @@ def _in_nextcloud_umbenennen(wolke, album, name, melden):
         if e.status not in NOCHMAL:
             raise
         abgebrochen = e                              # vielleicht ging nur die Antwort verloren: nachsehen
-    namen = _geduldig(wolke.alben, lambda: False)
-    if name not in namen or album["name"] in namen:
+    try:
+        namen = _geduldig(wolke.alben, lambda: False)
+    except db.DienstFehler:
+        if abgebrochen:
+            raise
+        return True                                  # umbenannt ist es, nur das Nachsehen ging nicht: Ein Fehler nähme jetzt
+    if name not in namen or album["name"] in namen:  # die Ordner-Angaben zurück, der Lauf wäre weg (Prüfung 31.12.2026)
         raise abgebrochen or nc.NcFehler(T("nc", "nicht_umbenannt"))
     return True
 

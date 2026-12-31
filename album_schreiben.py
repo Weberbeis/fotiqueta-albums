@@ -2,6 +2,7 @@
 ft_tageditor.editor_args, ft_exiftool.schreibe_mit_exiftool, Stand 17.12.2026). Es wird nur hinzugefügt.
 
 Das Sichern davor ist Sache des Aufrufers (sicherung.Lauf)."""
+import codecs
 import json
 import os
 import re
@@ -27,7 +28,7 @@ def zweig_neu():
 PFAD_FELDER = (("XMP:TagsList", "TagsList", "/", True), ("XMP-lr:HierarchicalSubject", "HierarchicalSubject", "|", True),
                ("XMP-microsoft:LastKeywordXMP", "LastKeywordXMP", "/", False),
                ("XMP-mediapro:CatalogSets", "CatalogSets", "|", False))
-LESEFELDER = ["-XMP:Subject", "-IPTC:Keywords", "-XMP:TagsList", "-XMP-lr:HierarchicalSubject",
+LESEFELDER = ["-charset", "iptc=Latin", "-XMP:Subject", "-IPTC:all", "-XMP:TagsList", "-XMP-lr:HierarchicalSubject",
               "-XMP-microsoft:LastKeywordXMP", "-XMP-mediapro:CatalogSets"]
 SCHLUESSEL = ("Subject", "Keywords", "TagsList", "HierarchicalSubject", "LastKeywordXMP", "CatalogSets")
 
@@ -46,8 +47,44 @@ def _liste(wert):
     return [str(w).strip() for w in werte if str(w).strip()]
 
 
+def _als_utf8(text):
+    """IPTC-Text, den ExifTool als Latin gelesen hat, aus denselben Bytes als UTF-8; None, wenn er wirklich Latin ist. Ein am Ende
+    abgeschnittenes Zeichen fällt weg (IPTC kürzt nach Bytes). „Café“ in Latin sieht auch wie abgeschnitten aus, enthält sonst
+    aber kein UTF-8-Zeichen."""
+    try:
+        roh = b"".join(z.encode("latin-1") if ord(z) < 256 else z.encode("cp1252") for z in text)
+        t = codecs.getincrementaldecoder("utf-8")().decode(roh)
+    except UnicodeError:
+        return None
+    return None if t.isascii() and not text.isascii() else t
+
+
+def _iptc(d):
+    """(Schlagwörter, [Felder in Latin], {gemischte Felder: Werte}). IPTC ohne Angabe des Zeichensatzes ist UTF-8 oder Latin, auch
+    beides im selben Foto (verschiedene Programme) - deshalb je Text entscheiden (Hinweis aus Fotiqueta, Schritt 568). ExifTool
+    nimmt Latin an. Beim Schreiben kommt die Angabe „UTF8“ dazu: Latin-Texte müssen dann umgeschrieben werden, sonst wäre aus
+    „Grüße“ „Gr?ße“ geworden. Und UTF-8 darf nicht als „GrÃ¼ÃŸe“ in den Schlagwörtern landen."""
+    if d.get("CodedCharacterSet") == "UTF8":
+        return _liste(d.get("Keywords")), [], {}
+    latin, gemischt, woerter = [], {}, []
+    for k, w in d.items():
+        if k == "SourceFile" or k != "Keywords" and k in SCHLUESSEL:
+            continue
+        # nicht _liste: strip() nähme „à“ das zweite Byte weg (0xA0 = Leerzeichen)
+        texte = [str(t) for t in (w if isinstance(w, list) else [w])]
+        gelesen = [_als_utf8(t) for t in texte]
+        if k == "Keywords":
+            woerter = _liste([t if g is None else g for t, g in zip(texte, gelesen)])
+        if None in gelesen:
+            if any(g is not None and not g.isascii() for g in gelesen):
+                gemischt[k] = _liste([t if g is None else g for t, g in zip(texte, gelesen)])
+            else:
+                latin.append(k)
+    return woerter, latin, gemischt
+
+
 def lesen(fotos, stopp=lambda: False):
-    """-> {Foto: {Schlüssel: [Texte]}}. JSONQ: Tags wie „24.10“ bleiben Text und werden nicht zur Zahl 24.1."""
+    """-> {Foto: {Schlüssel: [Texte], „iptc_alt“: siehe _iptc}}. JSONQ: Tags wie „24.10“ bleiben Text und werden nicht zur Zahl 24.1."""
     erg = {}
     for i in range(0, len(fotos), at.PAKET):
         paket = fotos[i:i + at.PAKET]
@@ -60,7 +97,8 @@ def lesen(fotos, stopp=lambda: False):
         for f in paket:
             d = je.get(os.path.normcase(os.path.normpath(f)))
             if d is not None:
-                erg[f] = {s: _liste(d.get(s)) for s in SCHLUESSEL}
+                woerter, *alt = _iptc(d)
+                erg[f] = {**{s: _liste(d.get(s)) for s in SCHLUESSEL}, "Keywords": woerter, "iptc_alt": alt}
     return erg
 
 
@@ -162,12 +200,17 @@ def im_abgleich(pfad):
         o = os.path.dirname(o)
 
 
-def schreiben(pfad, felder):
-    """Schreibt die geplanten Felder. Das Dateidatum bleibt (-P). Nur wenn auch die Größe gleich bliebe, rückt es um eine
+def schreiben(pfad, felder, iptc_alt=((), {})):
+    """Schreibt die geplanten Felder; iptc_alt: alte IPTC-Texte, die dabei in UTF-8 umgeschrieben werden (siehe _iptc). Das Dateidatum bleibt (-P). Nur wenn auch die Größe gleich bliebe, rückt es um eine
     Sekunde, sonst lüde der Nextcloud-Client die Änderung nicht hoch, wie in Fotiqueta."""
     lp = si.lang_pfad(pfad)
     vorher = os.stat(lp).st_size
-    args = ["-P", "-m", "-charset", "iptc=UTF8", "-codedcharacterset=utf8", "-overwrite_original"]
+    latin = [k for k in iptc_alt[0] if "IPTC:" + k not in felder]
+    felder = {**{"IPTC:" + k: werte for k, werte in iptc_alt[1].items()}, **felder}
+    args = ["-P", "-m", "-charset", "iptc=" + ("Latin" if latin else "UTF8")]
+    if latin:                                        # aus dem Foto selbst übernehmen: Zeilenumbrüche bleiben
+        args += ["-tagsfromfile", "@", *("-IPTC:" + k for k in latin)]
+    args += ["-codedcharacterset=utf8", "-overwrite_original"]
     for feld, werte in felder.items():
         args += [f"-{feld}="] + [f"-{feld}={eine_zeile(w)}" for w in werte]
     args += [f"-XMP:MetadataDate={datetime.now().strftime('%Y:%m:%d %H:%M:%S')}", pfad]

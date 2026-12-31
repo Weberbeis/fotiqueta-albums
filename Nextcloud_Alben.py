@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 import tkinter as tk
+import tkinter.font as tkfont
 import traceback
 from tkinter import filedialog, ttk
 
@@ -62,7 +63,6 @@ class App:
         breit, hoch = min(px(1232), root.winfo_screenwidth() - px(40)), min(px(860), root.winfo_screenheight() - px(90))
         # Größe wie das Fenster von Fotiqueta; mittig und ganz über der Taskleiste (Titelleiste und Taskleiste brauchen zusammen rund 80 Punkte)
         root.geometry(f"{breit}x{hoch}+{(root.winfo_screenwidth() - breit) // 2}+{max(0, (root.winfo_screenheight() - hoch - px(80)) // 2)}")
-        root.minsize(min(px(1000), root.winfo_screenwidth() - px(40)), px(600))
         root.protocol("WM_DELETE_WINDOW", self.schliessen)
         self.ordner = tk.StringVar(root)
         self._kopf()
@@ -106,13 +106,15 @@ class App:
         self.marke.pack(side="left", padx=(px(14), px(4)), pady=px(8))
         m = tk.Frame(k, bg=S.KARTE)
         m.pack(side="left", fill="x", expand=True, padx=(px(24), px(16)), pady=px(8))
-        m.columnconfigure(1, weight=1, minsize=px(240))
-        m.columnconfigure(4, weight=1)
-        ttk.Label(m, text=T("fotoordner")).grid(row=0, column=0, sticky="w", pady=3)
+        # Wird es eng, geben Ordner- und Verbindungsfeld Platz ab; Schilder, Links und Knopf rechts bleiben ganz sichtbar
+        # (Prüfung 30.12.2026: Sie waren im kleinen Fenster und bei breiten Schriften am Rand abgeschnitten)
+        m.columnconfigure(1, weight=1, minsize=px(120))
+        titel = [ttk.Label(m, text=T("fotoordner")), ttk.Label(m, text=T("nextcloud"))]
+        titel[0].grid(row=0, column=0, sticky="w", pady=3)
         ttk.Entry(m, textvariable=self.ordner, font=(S.SCHRIFT, 9), state="readonly").grid(row=0, column=1, sticky="ew", padx=6)
         self.k_ordner = ttk.Button(m, text=sprache.text("allgemein", "durchsuchen"), command=self.ordner_waehlen)
         self.k_ordner.grid(row=0, column=2, sticky="ew", pady=3)
-        ttk.Label(m, text=T("nextcloud")).grid(row=1, column=0, sticky="w", pady=3)
+        titel[1].grid(row=1, column=0, sticky="w", pady=3)
         self.auswahl = ttk.Combobox(m, state="readonly", font=(S.SCHRIFT, 9))
         self.auswahl.grid(row=1, column=1, sticky="ew", padx=6)
         self.auswahl.bind("<<ComboboxSelected>>", self._aus_liste)
@@ -120,23 +122,43 @@ class App:
             self.auswahl.bind(rad, lambda e: "break")        # das Mausrad soll nicht versehentlich die Nextcloud wechseln
         self.k_verwalten = ttk.Button(m, text=T("verwalten"), command=lambda: self.zeige("verbindungen"))
         self.k_verwalten.grid(row=1, column=2, sticky="ew", pady=3)
-        self.et_schild, self.nc_schild = tk.Label(m), tk.Label(m)
-        self.et_schild.grid(row=0, column=3, sticky="w", padx=(px(12), 0))
-        self.nc_schild.grid(row=1, column=3, sticky="w", padx=(px(12), 0))
-        z = tk.Frame(m, bg=S.KARTE)
-        z.grid(row=0, column=4, sticky="e", padx=(px(12), 0))
+        rechts = [tk.Frame(m, bg=S.KARTE) for _ in range(2)]        # je Zeile: links das Schild, rechts Links bzw. Knopf
+        for zeile, f in enumerate(rechts):
+            f.grid(row=zeile, column=3, sticky="ew", padx=(px(12), 0))
+        self.et_schild, self.nc_schild = tk.Label(rechts[0]), tk.Label(rechts[1])
+        self.et_schild.pack(side="left")
+        self.nc_schild.pack(side="left")
+        z = tk.Frame(rechts[0], bg=S.KARTE)
+        z.pack(side="right", padx=(px(12), 0))
         for schl, befehl in (("anleitung", lambda: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.anleitung()))),
                              ("neuigkeiten", lambda: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.neuigkeiten()))),
                              ("updates", self.nach_updates_suchen)):
             S.link(z, T("links", schl), befehl, T("links", schl + "_hinweis")).pack(side="left", padx=(px(12), 0))
-        z2 = tk.Frame(m, bg=S.KARTE)                 # Übergabe an Fotiqueta: nur der Bilderordner (uebergabe.py)
-        z2.grid(row=1, column=4, sticky="e", padx=(px(12), 0))
+        z2 = tk.Frame(rechts[1], bg=S.KARTE)         # Übergabe an Fotiqueta: nur der Bilderordner (uebergabe.py)
+        z2.pack(side="right", padx=(px(12), 0))
         # Nutzer 21.12.2026: deutlich sichtbarer Knopf statt Link
         self.k_fotiqueta = ttk.Button(z2, text=T("uebergabe", "oeffnen"), style="Primaer.TButton",
                                       command=self.in_fotiqueta_oeffnen)
         self.k_fotiqueta.pack(side="right")
         self.k_fotiqueta.hinweis = S.Hinweis(self.k_fotiqueta, T("uebergabe", "oeffnen_hinweis"))
+        self._mindestbreite(titel, (self.k_ordner, self.k_verwalten), z.winfo_children(), z2.winfo_children())
         self.root.bind("<F1>", lambda e: aktualisierung.oeffnen(aktualisierung.dokument(aktualisierung.anleitung())))
+
+    def _mindestbreite(self, titel, knoepfe, links, knopf):
+        """Kleinste Fensterbreite: Der Kopf muss mit dem längsten Text der Schilder ganz hineinpassen (Spanisch ist länger)"""
+        px, schrift = S.px, tkfont.Font(self.root, family=S.SCHRIFT, size=8, weight="bold")
+
+        def breit(widgets):
+            return sum(w.winfo_reqwidth() for w in widgets if w.winfo_manager()) + len(widgets) * px(12)
+
+        def schild(texte):
+            return max(schrift.measure("● " + sprache.fuellen(t, version="34.0.6", dienst="Nextcloud")) for t in texte) + 24
+        texte = sprache.eintrag("haupt", "schild")
+        exif = {k: t for k, t in texte.items() if k.startswith("exiftool")}
+        rechts = max(schild(exif.values()) + breit(links), schild(t for k, t in texte.items() if k not in exif) + breit(knopf))
+        noetig = px(S.MENUE_BREITE) + px(24) + px(16) + 4 + max(w.winfo_reqwidth() for w in titel) + px(120) + max(
+            w.winfo_reqwidth() for w in knoepfe) + px(12) + rechts
+        self.root.minsize(min(max(px(1000), noetig), self.root.winfo_screenwidth() - px(40)), px(600))
 
     def nach_updates_suchen(self):
         if self._sucht:

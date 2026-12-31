@@ -105,10 +105,10 @@ def _ab_takeout(teile):
 
 
 class _Datei:
-    __slots__ = ("pfad", "name", "groesse", "oeffnen", "angaben", "original", "_sha1")
+    __slots__ = ("pfad", "name", "groesse", "oeffnen", "angaben", "original", "_sha1", "in_zip")
 
-    def __init__(self, pfad, name, groesse, oeffnen):
-        self.pfad, self.name, self.groesse, self.oeffnen = pfad, name, groesse, oeffnen
+    def __init__(self, pfad, name, groesse, oeffnen, in_zip=False):
+        self.pfad, self.name, self.groesse, self.oeffnen, self.in_zip = pfad, name, groesse, oeffnen, in_zip
         self.angaben, self.original, self._sha1 = {}, None, None
 
     def sha1(self):
@@ -267,7 +267,7 @@ class Takeout:
 
     # ---- lesen ----------------------------------------------------------------------------------------------------
     def anmelden(self):
-        if not self.quelle or not os.path.exists(self.quelle):
+        if not self.quelle or not os.path.exists(_lang_pfad(self.quelle)):
             raise db.DienstFehler(T("takeout", "quelle_fehlt", pfad=self.quelle or "-"))
         self._einlesen()
         if not self._dateien:
@@ -301,7 +301,7 @@ class Takeout:
     def _zip(self, pfad):
         z = self._zips.get(pfad)
         if z is None:
-            z = self._zips[pfad] = zipfile.ZipFile(pfad)
+            z = self._zips[pfad] = zipfile.ZipFile(_lang_pfad(pfad))
         return z
 
     # ---- Export lesen -------------------------------------------------------------------------------------------------
@@ -309,13 +309,13 @@ class Takeout:
         """-> [(Ordnerpfad als Tupel, [_Datei], {Name: Inhalt der JSON-Dateien})] je Ordner des Exports"""
         ordner = {}
 
-        def dazu(teile, name, groesse, oeffnen, pfad):
-            ordner.setdefault(_ab_takeout(teile), []).append((name, groesse, oeffnen, pfad))
+        def dazu(teile, name, groesse, oeffnen, pfad, in_zip=False):
+            ordner.setdefault(_ab_takeout(teile), []).append((name, groesse, oeffnen, pfad, in_zip))
 
         def zip_lesen(pfad):
             try:
                 z = self._zip(pfad)
-            except (OSError, zipfile.BadZipFile):
+            except LESEFEHLER:                       # auch eine ZIP-Datei neuerer Bauart (NotImplementedError)
                 self.hinweise.append(T("takeout", "zip_unlesbar", name=os.path.basename(pfad)))
                 return
             for info in z.infolist():
@@ -323,25 +323,26 @@ class Takeout:
                     continue
                 teile = zip_name(info).replace("\\", "/").split("/")
                 dazu(teile[:-1], teile[-1], info.file_size,
-                     lambda pfad=pfad, name=info.filename: self._zip(pfad).open(name), f"{pfad}!{info.filename}")
+                     lambda pfad=pfad, name=info.filename: self._zip(pfad).open(name), f"{pfad}!{info.filename}", True)
 
-        if os.path.isfile(self.quelle):
+        if os.path.isfile(_lang_pfad(self.quelle)):
             zip_lesen(self.quelle)
         else:
-            for wurzel, dirs, files in os.walk(self.quelle):
+            lang = _lang_pfad(self.quelle)           # auch Exporte finden, die tief in Ordnern liegen (über 260 Zeichen)
+            for wurzel, dirs, files in os.walk(lang):
                 dirs.sort()
-                rel = os.path.relpath(wurzel, self.quelle)
+                rel = os.path.relpath(wurzel, lang)
                 teile = [] if rel == "." else rel.split(os.sep)
                 for n in sorted(files):
-                    p = os.path.join(wurzel, n)
+                    p = os.path.join(self.quelle, *teile, n)
                     if n.lower().endswith(".zip"):
                         zip_lesen(p)
                     else:
                         try:
-                            groesse = os.path.getsize(p)
+                            groesse = os.path.getsize(_lang_pfad(p))
                         except OSError:
                             continue
-                        dazu(teile, n, groesse, lambda p=p: open(p, "rb"), p)
+                        dazu(teile, n, groesse, lambda p=p: open(_lang_pfad(p), "rb"), p)
         return ordner
 
     def _einlesen(self):
@@ -360,7 +361,7 @@ class Takeout:
         for teile, eintraege in ordner.items():
             name_ordner = teile[-1] if teile else ""
             jsons, medien, album_titel = {}, [], None
-            for name, groesse, oeffnen, pfad in eintraege:
+            for name, groesse, oeffnen, pfad, in_zip in eintraege:
                 i += 1
                 if i % MELDEN_ALLE == 0:
                     self._weiter(i, n)
@@ -381,7 +382,7 @@ class Takeout:
                             and isinstance(inhalt.get("title"), str):
                         album_titel = inhalt["title"]
                 elif klein.endswith(ENDUNGEN):
-                    medien.append(_Datei(pfad, name, groesse, oeffnen))
+                    medien.append(_Datei(pfad, name, groesse, oeffnen, in_zip))
             if not medien:
                 continue
             # Nur Ordner, die zum Export gehören: unter „Takeout“ oder mit Google-Angaben. Sonst würden Bilderordner neben
@@ -486,7 +487,7 @@ class Takeout:
         """Liegt ein ausgepacktes Foto des Exports im Bilderordner? Dann würde es mit sich selbst verglichen, und die Tags
         kämen in den Export statt in die eigenen Fotos. ZIP-Dateien stören dort nicht."""
         b = os.path.normcase(os.path.abspath(ordner)).rstrip("\\/") + os.sep
-        return any("!" not in d.pfad and os.path.normcase(os.path.abspath(d.pfad)).startswith(b) for d in self._dateien)
+        return any(not d.in_zip and os.path.normcase(os.path.abspath(d.pfad)).startswith(b) for d in self._dateien)
 
     def groesse(self, kennung):
         """Bytes des Fotos mit dieser ID (0 = unbekannt), für die Platzprüfung vor dem Auspacken"""
@@ -578,7 +579,7 @@ class Takeout:
         def aus_speicher(f):
             e = gemerkt.get(os.path.normcase(os.path.abspath(f)))
             try:
-                if isinstance(e, dict) and e.get("id") in alle_ids and abs(os.stat(f).st_mtime_ns - int(e["zeit"])) <= 15 * 10 ** 8:
+                if isinstance(e, dict) and e.get("id") in alle_ids and abs(os.stat(_lang_pfad(f)).st_mtime_ns - int(e["zeit"])) <= 15 * 10 ** 8:
                     return e["id"]
             except (OSError, KeyError, TypeError, ValueError):
                 pass
@@ -599,14 +600,17 @@ class Takeout:
                 erg[f] = db.Fundstelle(sha) if sha else db.NOCH_NICHT
                 continue
             try:
-                groesse = os.path.getsize(f)
+                groesse = os.path.getsize(_lang_pfad(f))     # Pfade über 260 Zeichen gälten sonst als fehlend
             except OSError:
                 erg[f] = db.NOCH_NICHT
                 continue
             gleich_gross = nach_groesse.get(groesse, [])
             if gleich_gross:                         # 1. gleiche Bytes: nur Dateien gleicher Größe werden gelesen
-                sha = sha1_datei(f)
-                treffer = eindeutig([d for d in gleich_gross if d.sha1_oder_nichts() == sha])
+                try:
+                    sha = sha1_datei(_lang_pfad(f))
+                except OSError:                      # gerade gesperrt: dann gelten Name und Größe (2.) - ein einzelnes
+                    sha = None                       # Foto darf nicht den ganzen Plan abbrechen (Prüfung 30.12.2026)
+                treffer = sha and eindeutig([d for d in gleich_gross if d.sha1_oder_nichts() == sha])
                 if treffer:
                     erg[f] = db.Fundstelle(treffer)
                     continue
@@ -625,14 +629,16 @@ class Takeout:
                 sha = eindeutig(passend)
                 erg[f] = db.Fundstelle(sha) if sha else db.NOCH_NICHT
         neu = False
-        for k in [k for k in gemerkt if not os.path.exists(k)]:       # Fotos, die es nicht mehr gibt
+        # Fotos, die es nicht mehr gibt. Fehlt auch der Ordner, ist vielleicht nur das Laufwerk gerade nicht da: Dann bleibt
+        # die Zuordnung, sonst käme das Foto nach dem Anstecken ein zweites Mal (Prüfung 31.12.2026)
+        for k in [k for k in gemerkt if not os.path.exists(_lang_pfad(k)) and os.path.isdir(_lang_pfad(os.path.dirname(k)))]:
             del gemerkt[k]
             neu = True
         for f, x in erg.items():
             if isinstance(x, db.Fundstelle) and f not in online:
                 k = os.path.normcase(os.path.abspath(f))
                 try:
-                    zeit = os.stat(f).st_mtime_ns
+                    zeit = os.stat(_lang_pfad(f)).st_mtime_ns
                 except OSError:
                     continue
                 if gemerkt.get(k) != {"id": x.id, "zeit": zeit}:
@@ -646,6 +652,6 @@ class Takeout:
         if f in online:
             return False
         try:
-            return os.path.getsize(f) in nach_groesse
+            return os.path.getsize(_lang_pfad(f)) in nach_groesse
         except OSError:
             return False

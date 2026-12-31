@@ -1,5 +1,36 @@
 # Fotiqueta Albums – Notas de la versión
 
+## Versión 27.01.01
+
+### Lo más importante
+
+- **Papelera dentro de la carpeta de imágenes:** si la carpeta de imágenes es una unidad entera o una colección de digiKam, las
+  fotos eliminadas que están en la papelera ahora quedan fuera. Antes aparecían en el plan y podían recibir etiquetas de
+  álbum. También se omiten las carpetas ocultas y las del sistema, como en Fotiqueta.
+- **Acentos en descripciones antiguas:** algunos programas antiguos escribieron la descripción y el lugar en las fotos sin
+  indicar el juego de caracteres. Los acentos que contienen se conservan ahora al añadir una etiqueta de álbum. Antes podían
+  quedar ilegibles. En cualquier caso, la foto sin cambios está en la copia de seguridad.
+
+### Además
+
+- **Fotos bloqueadas al importar:** si unas fotos no se pueden leer en ese momento porque otro programa las está usando, el plan
+  continúa. Antes se interrumpía.
+- **Rutas largas:** el asistente de importación reconoce ahora también las fotos cuya ruta tiene más de 260 caracteres. Antes se
+  consideraban ausentes y podían extraerse por segunda vez. Lo mismo vale para las exportaciones de Google y las carpetas de
+  álbumes situadas a tanta profundidad. Al cambiar el nombre de un álbum, también se encuentran ahora los datos de carpeta de
+  Fotiqueta en carpetas tan profundas.
+- **Cabecera en ventanas pequeñas:** «Manual», «Novedades», «Buscar actualizaciones» y **Abrir en Fotiqueta** se ven siempre
+  completos. Si falta espacio, ceden sitio los campos de la carpeta de imágenes y de la conexión.
+- **Nunca escribir a la vez que Fotiqueta:** si Windows no puede comprobar si Fotiqueta está escribiendo en las fotos, el
+  programa no cambia nada y se lo comunica. Antes, en casos raros, escribía de todos modos.
+- **Otros casos al importar:** un archivo ZIP que no se puede abrir ya no detiene el plan. Si una unidad no está conectada
+  durante un tiempo, el programa sigue recordando qué fotos de ella ya están asignadas. Un álbum como «... en el mar» va a la
+  carpeta «_... en el mar», porque las carpetas que empiezan por un punto se consideran ocultas.
+- **Cambiar el nombre con mala conexión:** si la conexión falla justo después de que Nextcloud haya cambiado el nombre del
+  álbum, las fotos reciben ahora también el nombre nuevo. Antes conservaban el antiguo.
+- **Dirección de Nextcloud con acentos:** los acentos y las eñes de la dirección se convierten ahora igual que lo hace el
+  navegador. Antes, con una dirección así se rechazaba el inicio de sesión en el navegador.
+
 ## Versión 26.12.27
 
 ### Lo más importante

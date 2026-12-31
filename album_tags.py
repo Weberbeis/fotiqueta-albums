@@ -61,6 +61,13 @@ def version():
         return None
 
 
+def kein_fotoordner(name):
+    """Papierkorb, Systemordner und versteckte Ordner - dieselbe Regel wie in Fotiqueta (ft_gesichter.bilder_unter). Ist der
+    Bilderordner ein ganzes Laufwerk oder eine digiKam-Sammlung, lägen sonst gelöschte Fotos („$RECYCLE.BIN“, „.dtrash“)
+    mit im Plan (Code-Prüfung 30.12.2026)."""
+    return name.lower().startswith((".", "$recycle", "system volume information"))
+
+
 def fotos_suchen(ordner, stopp=lambda: False):
     """-> (Fotos am PC, Fotos „nur online“). Verknüpfte Ordner werden nicht verfolgt, nichts wird geöffnet."""
     da, online = [], []
@@ -75,7 +82,7 @@ def fotos_suchen(ordner, stopp=lambda: False):
         wurzel = ordner if wurzel == lang else os.path.join(ordner, wurzel[len(lang):].lstrip("\\/"))
         if stopp():
             raise Gestoppt
-        unter.sort(key=str.lower)
+        unter[:] = sorted((u for u in unter if not kein_fotoordner(u)), key=str.lower)
         for n in sorted(dateien, key=str.lower):
             p = os.path.join(wurzel, n)
             klein = n.lower()
@@ -155,6 +162,15 @@ def alben_von(meta):
     return erg
 
 
+def _lesbar(foto):
+    import sicherung
+    try:
+        with open(sicherung.lang_pfad(foto), "rb"):
+            return True
+    except OSError:
+        return False
+
+
 def alben_lesen(fotos, melden=lambda i, n: None, stopp=lambda: False):
     """-> ({Foto: [Album-Schlüssel]} für alle lesbaren Fotos, [nicht lesbare Fotos])"""
     erg, unlesbar, fertig = {}, [], 0
@@ -171,7 +187,9 @@ def alben_lesen(fotos, melden=lambda i, n: None, stopp=lambda: False):
                 daten = json.loads(aus, parse_float=str, parse_int=str) if aus.strip() else []    # „24.10“ bleibt Text
             except ValueError:
                 raise TagFehler(T("exiftool", "unvollstaendig")) from None
-            if not daten and len(paket) > 1:
+            # Gar keine Antwort: Entweder arbeitet ExifTool nicht, oder die Fotos dieses Pakets sind alle gerade gesperrt. Dann
+            # sind nur sie nicht lesbar - vorher brach der ganze Plan ab (Prüfung 31.12.2026)
+            if not daten and len(paket) > 1 and (not os.path.isdir(os.path.dirname(paket[0])) or any(map(_lesbar, paket))):
                 raise TagFehler(T("exiftool", "lesen", zeile=(fehler.strip().splitlines() or [T("exiftool", "keine_ausgabe")])[0][:200]))
             je_pfad = {os.path.normcase(os.path.normpath(d.get("SourceFile", ""))): d for d in daten}
             for f in paket:

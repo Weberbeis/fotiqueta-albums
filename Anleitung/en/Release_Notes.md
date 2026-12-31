@@ -1,5 +1,35 @@
 # Fotiqueta Albums – Release notes
 
+## Version 27.01.01
+
+### The most important points
+
+- **Recycle bin inside the picture folder:** if the picture folder is a whole drive or a digiKam collection, deleted photos in the
+  recycle bin are now left out. Before, they appeared in the plan and could get album tags. Hidden folders and system folders
+  are skipped, too, as in Fotiqueta.
+- **Accented letters in old photo descriptions:** some older programs wrote the description and place into the photos without
+  stating the character set. Accented letters in them are now kept when an album tag is added. Before, they could become
+  unreadable. The unchanged photo is in the backup in any case.
+
+### Also
+
+- **Locked photos during import:** if photos cannot be read at the moment because another program is using them, the plan
+  carries on. Before, it stopped.
+- **Long paths:** the import assistant now also recognises photos whose path is longer than 260 characters. Before, they counted
+  as missing and could be unpacked a second time. The same goes for Google exports and album folders that lie that deep. When
+  you rename an album, Fotiqueta's folder details are now found in such deep folders, too.
+- **Header in small windows:** “Manual”, “What's new”, “Check for updates” and **Open in Fotiqueta** can always be seen in full.
+  When space is tight, the fields for the picture folder and the connection give way.
+- **Never writing at the same time as Fotiqueta:** if Windows cannot tell whether Fotiqueta is writing to the photos, the
+  program changes nothing and tells you so. Before, in rare cases it wrote anyway.
+- **Other cases during import:** a ZIP file that cannot be opened no longer holds up the plan. If a drive is not connected for a
+  while, the program still remembers which photos on it have already been matched. An album such as “... by the sea” goes into
+  the folder “_... by the sea”, because folders starting with a dot count as hidden.
+- **Renaming with a poor connection:** if the connection fails right after Nextcloud has renamed the album, the photos now get
+  the new name, too. Before, they kept the old one.
+- **Nextcloud address with accented letters:** accented letters in the address are now rewritten the way the browser does it.
+  Before, signing in via the browser was refused with such an address.
+
 ## Version 26.12.27
 
 ### The most important points

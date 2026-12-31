@@ -1,8 +1,10 @@
 """Tests zu den kleinen Punkten 8 bis 16 aus der Durchsicht des ganzen Programms (umgesetzt 27.12.2026)."""
+import ctypes
 import os
 import threading
 import time
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 from basis import HIER  # noqa: F401  (legt die Suchpfade fest)
@@ -13,6 +15,7 @@ import test_takeout as tt
 import test_uebergabe as tue
 import test_umbenennen as tum
 import test_zipalben as tza
+import test_zurueck as tz
 import uebergabe as ug
 import uebertragung as ue
 import zipalben as za
@@ -28,7 +31,7 @@ def sperre_mit(warteschritte):
             if sperre.stopp():
                 raise sperre.abbruch()
         return sperre
-    return mock.patch.object(ug.Schreibsperre, "__enter__", rein)
+    return mock.patch.object(ue.Schreibsperre, "__enter__", rein)
 
 
 class Auspacken(tza.Grundlage):
@@ -135,14 +138,19 @@ class Zuruecknehmen(tum.Umbenennen):
 
     def test_fehler_von_windows_beim_warten(self):
         s = self.stand()
-        with sperre_mit(10 ** 6), self.assertRaises(at.TagFehler) as e:
-            self.um(s, "Reise 2019", "2020")
-        self.assertEqual(str(e.exception), ue.T("sperre_fehler"))
-        self.assertIn("Reise 2019", self.w.alben)
-        uhr = iter(range(10 ** 6))                               # gewöhnliches Warten (0,5 s je Frage) bricht nie ab
-        with mock.patch.object(ue.time, "monotonic", lambda: next(uhr) / 2):
-            fragen = ue._mit_wache(lambda: False)
-            self.assertFalse(any(fragen() for _ in range(1000)))
+        vorher = [tz.md5(self.v(i)) for i in range(3)]
+        for griff, antwort in ((77, -1), (77, 0xFFFFFFFF), (None, 0), (0, 0)):      # Warten geht nicht / Sperre nicht zu bekommen
+            with self.subTest(griff=griff, antwort=antwort):
+                kern = SimpleNamespace(CreateMutexW=lambda *a, g=griff: g, WaitForSingleObject=lambda *a, x=antwort: x,
+                                       CloseHandle=lambda g: 1, ReleaseMutex=lambda g: 1)
+                with mock.patch.object(ctypes, "windll", SimpleNamespace(kernel32=kern), create=True), \
+                        mock.patch.object(ug, "os", SimpleNamespace(name="nt")), self.assertRaises(at.TagFehler) as e:
+                    self.um(s, "Reise 2019", "2020")
+                self.assertEqual(str(e.exception), ue.T("sperre_fehler"))
+                self.assertIn("Reise 2019", self.w.alben)
+                self.assertEqual([tz.md5(self.v(i)) for i in range(3)], vorher)
+                self.assertEqual(si.laeufe(self.sich), [])
+        self.assertTrue(self.um(s, "Reise 2019", "2020")[3]["nextcloud"])           # danach geht es wieder
 
 
 class Fenster(tue.Fenster):

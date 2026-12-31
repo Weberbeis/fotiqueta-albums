@@ -67,6 +67,15 @@ class _KeineUmleitung(urllib.request.HTTPRedirectHandler):
         return None                                  # -> HTTPError 30x, das Passwort geht nirgendwo anders hin
 
 
+def _ascii_host(host):
+    """„wolke.müller.de“ -> „wolke.xn--mller-kva.de“, so wie es auch der Browser macht. Vorher ging die Anmeldung im Browser
+    bei solchen Adressen nicht, und in der Kopfzeile „Destination“ standen Umlaute (Prüfung 31.12.2026)."""
+    if host.isascii():
+        return host
+    teile = re.split(r"[.\u3002]", unicodedata.normalize("NFKC", host).lower())
+    return ".".join(t if t.isascii() else "xn--" + t.encode("punycode").decode("ascii") for t in teile)
+
+
 def server_adresse(text):
     """Eingabe des Nutzers -> „https://server[/unterordner]“. Reste aus der Adresszeile werden abgeschnitten."""
     text = (text or "").strip()
@@ -84,6 +93,7 @@ def server_adresse(text):
     if not host or teile.username or teile.password or re.search(r"\s", teile.netloc):
         raise NcFehler(T("nc", "adresse_ungueltig"))
     pfad = re.split(r"/(?:index\.php|apps|remote\.php|login|settings|s|f)(?:/|$)", teile.path + "/")[0].rstrip("/")
+    host = _ascii_host(host)
     if ":" in host:                                  # IPv6: „https://[::1]“, ohne Klammern wäre es keine Adresse
         host = f"[{host}]"
     return "https://" + host + (f":{port}" if port and port != 443 else "") + pfad

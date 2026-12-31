@@ -28,7 +28,7 @@ def _klein(album):
 
 def _lesen(pfad):
     """(Rohinhalt, Angaben). Beschädigte Dateien beachtet auch Fotiqueta nicht -> (roh, {})."""
-    with open(pfad, "rb") as f:
+    with open(sicherung.lang_pfad(pfad), "rb") as f:
         roh = f.read()
     try:
         d = json.loads(roh.decode("utf-8-sig"))
@@ -50,13 +50,14 @@ def betroffen(wurzel, album):
         if os.path.dirname(o) == o:
             break
         o = os.path.dirname(o)
-    for w, unter, dateien in os.walk(wurzel):
+    lang = sicherung.lang_pfad(wurzel)               # auch Ordner über 260 Zeichen (Prüfung 31.12.2026)
+    for w, unter, dateien in os.walk(lang):
         unter[:] = sorted(u for u in unter if not os.path.islink(os.path.join(w, u)) and not os.path.isjunction(os.path.join(w, u)))
         if DATEI in dateien:
-            pfade.append(os.path.join(w, DATEI))
+            pfade.append(os.path.join(wurzel, w[len(lang):].lstrip("\\/"), DATEI))
     erg = []
     for p in pfade:
-        if os.path.isfile(p):
+        if os.path.isfile(sicherung.lang_pfad(p)):
             try:
                 d = _lesen(p)[1]
             except OSError as e:
@@ -67,6 +68,7 @@ def betroffen(wurzel, album):
 
 
 def _schreiben(pfad, roh):
+    pfad = sicherung.lang_pfad(pfad)
     tmp = pfad + ".tmp"
     try:
         with open(tmp, "wb") as f:

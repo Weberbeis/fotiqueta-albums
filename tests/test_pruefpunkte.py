@@ -118,7 +118,7 @@ class Pruefpunkte(Umbenennen):
         echt = asch.schreiben
         self.addCleanup(setattr, asch, "schreiben", echt)
 
-        def geschrieben_aber_fehler(foto, felder):
+        def geschrieben_aber_fehler(foto, felder, _alt=None):
             echt(foto, felder)
             raise asch.SchreibFehler("Warnung")
         asch.schreiben = geschrieben_aber_fehler
@@ -126,7 +126,7 @@ class Pruefpunkte(Umbenennen):
         self.assertEqual(len(erg["fehler"]), 3)
         self.assertEqual(len(si.laeufe(self.sich)[0]["fotos"]), 3)       # alle Sicherungen da
 
-        def nichts_geschrieben(foto, felder):
+        def nichts_geschrieben(foto, felder, _alt=None):
             raise asch.SchreibFehler("nein")
         asch.schreiben = nichts_geschrieben
         self.um(self.stand(), "Karl", "Konrad")
